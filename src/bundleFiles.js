@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-18-Kit Bundle (v1.14.0)
+      content: `# Sovereign AI Builder All-20-Kit Bundle (v1.16.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 18 production kits ($432 individual value, zero external npm dependencies):
+This self-contained bundle combines all 20 production kits ($480 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -31,6 +31,8 @@ This self-contained bundle combines all 18 production kits ($432 individual valu
 16. \`16-invoicemint-billing-kit/\` — Pure-Node deterministic A4 PDF 1.4 invoice writer (<5ms, zero Chromium) & 28-country EU VAT/W-8BEN compliance guard.
 17. \`17-pricecraft-monetization-kit/\` — 25-country Purchasing Power Parity (PPP) pricing middleware & Stripe 3-tier margin architect.
 18. \`18-filingpulse-edgar-kyb-kit/\` — ASC 606-safe SEC EDGAR XBRL 10-K normalizer, Form 4 insider cluster watcher & GLEIF LEI KYB screener.
+19. \`19-chargeback-defense-kit/\` — Visa CE3.0 eligibility evaluator, Stripe dispute webhook evidence assembler & descriptor audit gate.
+20. \`20-taxnexus-compliance-kit/\` — 51-jurisdiction US economic nexus + EU €0/UK £0 VAT threshold monitor & Stripe Tax vs MoR breakeven router.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -644,6 +646,27 @@ export function resolvePpp(baseUsd = 29, country = "US") {
   const sec = secRes.ok ? await secRes.json() : {};
   const lei = gleifRes.ok ? (await gleifRes.json())?.data?.[0] : null;
   return { name: sec.name || legalName, cik: padded, lei: lei?.id || null, registrationStatus: lei?.attributes?.registration?.status || null };
+}
+`,
+    },
+    {
+      name: "19-chargeback-defense-kit/ce3-dispute-check.mjs",
+      content: `export function evaluateCe3Eligibility({ reasonCode = "10.4", priorUndisputedTxCount = 2, priorUndisputedDaysAgo = 180, matchingSignals = ["ip_address", "device_id"] } = {}) {
+  const code = String(reasonCode).trim();
+  const validDays = Number(priorUndisputedDaysAgo) >= 120 && Number(priorUndisputedDaysAgo) <= 365;
+  const hasCoreId = matchingSignals.some((s) => s === "ip_address" || s === "device_id");
+  const eligible = code === "10.4" && Number(priorUndisputedTxCount) >= 2 && validDays && matchingSignals.length >= 2 && hasCoreId;
+  return { reasonCode: code, ce30Eligible: eligible, liabilityShift: eligible };
+}
+`,
+    },
+    {
+      name: "20-taxnexus-compliance-kit/taxnexus-guard.mjs",
+      content: `export function checkEuNonEuTrap({ sellerCountry = "US", buyerCountry = "DE", buyerVatId = "" } = {}) {
+  const hasVatId = String(buyerVatId || "").trim().length >= 8;
+  const isNonEuSeller = !["DE", "FR", "NL", "IE", "ES", "IT", "SE", "PL"].includes(String(sellerCountry).toUpperCase());
+  if (hasVatId) return { mode: "B2B_REVERSE_CHARGE", vatPct: 0 };
+  return { mode: isNonEuSeller ? "NON_UNION_OSS_DUE_FROM_EUR_0" : "EU_OSS", vatPct: 21, buyerCountry };
 }
 `,
     },

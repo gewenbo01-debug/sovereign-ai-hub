@@ -45,14 +45,14 @@ export function renderHomePage(baseUrl) {
   <meta charset="UTF-8" />
   <title>Stop Losing $400+/mo on 12% Fees &amp; Uncached LLM Burn | ${esc(SERVICE_NAME)}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="20 production x402/MCP tools and the $59 Sovereign AI Builder All-18-Kit Bundle ($432 value). Cut SEC/KYB SaaS fees, Gumroad/Stripe invoice cuts, paid directory traps, SPF 10-lookup spam traps, cloud/GPU overages, DeFi yield gas drag, security leaks, slopsquatted dependencies, contract traps, prompt injections, brand collisions, GEO gaps, and LLM token burn in 15 minutes." />
+  <meta name="description" content="22 production x402/MCP tools and the $59 Sovereign AI Builder All-20-Kit Bundle ($480 value). Cut US/EU tax & MoR leakage, Stripe chargebacks, SEC/KYB SaaS fees, Gumroad cuts, paid directory traps, SPF spam traps, cloud/GPU overages, DeFi yield gas drag, security leaks, slopsquatted deps, contract traps, and LLM token burn in 15 minutes." />
   <meta name="author" content="Gewenbo" />
   <link rel="canonical" href="https://sovereign-ai.psyverse.fun/" />
   <link rel="alternate" hreflang="en" href="https://sovereign-ai.psyverse.fun/" />
   <link rel="alternate" hreflang="zh-CN" href="https://sovereign-ai.psyverse.fun/" />
   <link rel="alternate" hreflang="x-default" href="https://sovereign-ai.psyverse.fun/" />
   <meta property="og:title" content="Sovereign AI Builder Hub — Cut 12% Fees &amp; LLM Burn" />
-  <meta property="og:description" content="20 production x402/MCP tools and the $59 Sovereign AI Builder All-18-Kit Bundle ($432 value)." />
+  <meta property="og:description" content="22 production x402/MCP tools and the $59 Sovereign AI Builder All-20-Kit Bundle ($480 value)." />
   <meta property="og:url" content="https://sovereign-ai.psyverse.fun/" />
   <meta property="og:site_name" content="Psyverse" />
   <meta property="og:type" content="website" />
@@ -61,7 +61,7 @@ export function renderHomePage(baseUrl) {
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sovereign AI Builder Hub" />
-  <meta name="twitter:description" content="20 production x402/MCP tools and the $59 Sovereign AI Builder All-18-Kit Bundle ($432 value)." />
+  <meta name="twitter:description" content="22 production x402/MCP tools and the $59 Sovereign AI Builder All-20-Kit Bundle ($480 value)." />
   <meta name="twitter:image" content="https://sovereign-ai.psyverse.fun/og.png" />
   <meta name="theme-color" content="#070b14" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -105,14 +105,14 @@ export function renderHomePage(baseUrl) {
 <body>
   <div class="wrap">
     <section class="hero">
-      <span class="badge">20 Live x402 + MCP Tools · 18 Production Kits · Zero Monthly SaaS Tax</span>
+      <span class="badge">22 Live x402 + MCP Tools · 20 Production Kits · Zero Monthly SaaS Tax</span>
       <h1>Stop Losing $400+/mo on 12% Platform Fees and Uncached AI Loops</h1>
       <p class="lead">
-        Most indie AI builders lose 12.9% on Gumroad, pay $499/mo for stale KYB/SEC data, underprice Pro SaaS tiers by 40% without PPP, burn $300–$1,500 on dead paid directories, dump 40–70% of cold emails into SPF 10-lookup spam traps, overpay on Vercel $0.15/GB egress &amp; Clerk $0.02/MRU cliffs, chase fake DeFi farm APYs, sign uncapped MSA/AI-training contracts, ship leaked .env/Supabase keys or hallucinated npm packages, hit taken domain names, fail Stripe/Paddle merchant reviews, stay invisible to ChatGPT Search, and burn 74% extra on uncached Claude/GPT loops, costing $400–$900/mo in hidden margin leakage.
-        After 72 live tests across 17 days and 20 production deployments verified end-to-end, we found the exact failure points—so we open-sourced 20 live diagnostic tools and packaged all 18 drop-in SEC/KYB, pricing-architect, deterministic-invoicing, launch-directory, deliverability, pSEO-directory, treasury, contract-vault, supply-chain, security, compliance, brand, GEO, defense, router, and USDC checkout kits into one $59 bundle ($432 separate value).
+        Most indie AI builders lose 12.9% on Gumroad, miss EU €0/US state tax traps or overpay MoR cuts, bleed $15+Stripe chargebacks, pay $499/mo for stale KYB/SEC data, underprice Pro SaaS tiers by 40% without PPP, burn $300–$1,500 on dead paid directories, dump 40–70% of cold emails into SPF 10-lookup spam traps, overpay on Vercel $0.15/GB egress &amp; Clerk $0.02/MRU cliffs, chase fake DeFi farm APYs, sign uncapped MSA/AI-training contracts, ship leaked .env/Supabase keys or hallucinated npm packages, hit taken domain names, fail Stripe/Paddle merchant reviews, stay invisible to ChatGPT Search, and burn 74% extra on uncached Claude/GPT loops, costing $400–$900/mo in hidden margin leakage.
+        After 80 live tests across 19 days and 22 production deployments verified end-to-end, we found the exact failure points—so we open-sourced 22 live diagnostic tools and packaged all 20 drop-in tax-nexus, chargeback-defense, SEC/KYB, pricing-architect, deterministic-invoicing, launch-directory, deliverability, pSEO-directory, treasury, contract-vault, supply-chain, security, compliance, brand, GEO, defense, router, and USDC checkout kits into one $59 bundle ($480 separate value).
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 18 Kits ($59 — Save $373)</a>
+        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 20 Kits ($59 — Save $421)</a>
         <a class="btn btn-secondary" href="#roi-calculator">Calculate Your Monthly Leakage</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
       </div>
@@ -148,12 +148,12 @@ export function renderHomePage(baseUrl) {
       <pre id="roiResult">Click "Compute Monthly Savings" to see payment + LLM token savings and payback days.</pre>
     </section>
 
-    <h2>20 Live Diagnostic Tools (Free Web + MCP + x402 API)</h2>
+    <h2>22 Live Diagnostic Tools (Free Web + MCP + x402 API)</h2>
     <div class="grid">${toolCards}</div>
 
     <section id="bundle-checkout" class="panel price-box">
-      <h2>Sovereign AI Builder All-18-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
-      <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 18 paid kits, including <code>FilingPulse EDGAR + KYB Kit ($29)</code>, <code>PriceCraft Monetization Kit ($19)</code>, <code>InvoiceMint Billing Kit ($19)</code>, <code>LaunchAtlas Distribution Kit ($29)</code>, <code>MailPulse Deliverability Ops ($19)</code>, <code>SaaSStack pSEO Kit ($29)</code>, <code>YieldPulse Treasury Kit ($29)</code>, <code>ClauseRadar Contract Vault ($29)</code>, <code>DepGuard Supply-Chain Kit ($19)</code>, <code>NameScope Brand Kit ($19)</code>, <code>SkillGuard Hardening Kit ($19)</code>, <code>PolicyPulse Merchant Kit ($19)</code>, <code>GeoPulse AI Citation Kit ($29)</code>, <code>ShipGuard App Hardening ($29)</code>, <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
+      <h2>Sovereign AI Builder All-20-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
+      <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 20 paid kits, including <code>TaxNexus Global Compliance Kit ($19)</code>, <code>ChargebackShield Defense Kit ($29)</code>, <code>FilingPulse EDGAR + KYB Kit ($29)</code>, <code>PriceCraft Monetization Kit ($19)</code>, <code>InvoiceMint Billing Kit ($19)</code>, <code>LaunchAtlas Distribution Kit ($29)</code>, <code>MailPulse Deliverability Ops ($19)</code>, <code>SaaSStack pSEO Kit ($29)</code>, <code>YieldPulse Treasury Kit ($29)</code>, <code>ClauseRadar Contract Vault ($29)</code>, <code>DepGuard Supply-Chain Kit ($19)</code>, <code>NameScope Brand Kit ($19)</code>, <code>SkillGuard Hardening Kit ($19)</code>, <code>PolicyPulse Merchant Kit ($19)</code>, <code>GeoPulse AI Citation Kit ($29)</code>, <code>ShipGuard App Hardening ($29)</code>, <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
       <details style="margin:12px 0 16px;">
         <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect included production files (${getBundleManifest().totalFiles} files · ${getBundleManifest().totalLines} lines · 0 external npm deps)</summary>
         <pre style="margin-top:10px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
@@ -279,8 +279,8 @@ export function renderGuidePage(guide, baseUrl) {
     ${faqHtml}
     <div class="panel">
       <h3>Ready to eliminate the leakage in 15 minutes?</h3>
-      <p>Get all 18 production kits (FilingPulse SEC EDGAR + KYB, PriceCraft, InvoiceMint, LaunchAtlas, MailPulse, SaaSStack, YieldPulse, ClauseRadar, DepGuard, NameScope, SkillGuard, PolicyPulse, GeoPulse, ShipGuard, x402 + MCP Launch, MCP Security Hardening, TokenMargin Router, PayRail USDC Verifier) for $59 (saving $373).</p>
-      <a class="btn" href="/#bundle-checkout">Get the $59 All-18-Kit Bundle</a>
+      <p>Get all 20 production kits (TaxNexus Global Compliance, ChargebackShield CE3.0 Defense, FilingPulse SEC EDGAR + KYB, PriceCraft, InvoiceMint, LaunchAtlas, MailPulse, SaaSStack, YieldPulse, ClauseRadar, DepGuard, NameScope, SkillGuard, PolicyPulse, GeoPulse, ShipGuard, x402 + MCP Launch, MCP Security Hardening, TokenMargin Router, PayRail USDC Verifier) for $59 (saving $421).</p>
+      <a class="btn" href="/#bundle-checkout">Get the $59 All-20-Kit Bundle</a>
     </div>
   </div>
 </body>

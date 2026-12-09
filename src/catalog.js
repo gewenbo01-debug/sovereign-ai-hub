@@ -2,6 +2,32 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "taxnexus-x402",
+    name: "TaxNexus x402",
+    tagline: "51-jurisdiction US Economic Nexus + 9-region Global Digital VAT/GST (€0 non-EU trap), Stripe Tax vs MoR breakeven & %PDF-1.4 tax memo",
+    liveUrl: "https://taxnexus.psyverse.fun",
+    mcpUrl: "https://taxnexus.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/taxnexus-x402",
+    freeEndpoint: "/api/nexus?annualUsRevenueUsd=480000&avgTicketUsd=29&productType=saas",
+    paidEndpoint: "/api/nexus-audit",
+    paidPriceUsd: 0.01,
+    kitName: "TaxNexus Global Compliance Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "chargeback-shield-x402",
+    name: "ChargebackShield x402",
+    tagline: "Visa CE3.0 eligibility evaluator, 10-point merchant descriptor/refund audit & deterministic %PDF-1.4 Stripe dispute packet",
+    liveUrl: "https://chargeback.psyverse.fun",
+    mcpUrl: "https://chargeback.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/chargeback-shield-x402",
+    freeEndpoint: "/api/dossier-preview?reasonCode=10.4&amountUsd=149&priorUndisputedTxCount=2&priorUndisputedDaysAgo=180",
+    paidEndpoint: "/api/dispute-dossier",
+    paidPriceUsd: 0.02,
+    kitName: "ChargebackShield Defense Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "filingpulse-x402",
     name: "FilingPulse x402",
     tagline: "Live SEC EDGAR ASC 606 XBRL 10-K financials, Form 4/144 insider velocity & GLEIF LEI corporate KYB",
@@ -343,11 +369,14 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-17-Kit Bundle",
+      name: "Sovereign AI Builder All-20-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TaxNexus Global Compliance Kit", individualUsd: 19, folder: "20-taxnexus-compliance-kit/" },
+        { name: "ChargebackShield Defense Kit", individualUsd: 29, folder: "19-chargeback-defense-kit/" },
+        { name: "FilingPulse SEC EDGAR + GLEIF KYB Quant Kit", individualUsd: 29, folder: "18-filingpulse-edgar-kyb-kit/" },
         { name: "PriceCraft Monetization Kit", individualUsd: 19, folder: "17-pricecraft-monetization-kit/" },
         { name: "InvoiceMint Sovereign Billing Kit", individualUsd: 19, folder: "16-invoicemint-billing-kit/" },
         { name: "LaunchAtlas Distribution & Directory Kit", individualUsd: 29, folder: "15-launchatlas-distribution-kit/" },
