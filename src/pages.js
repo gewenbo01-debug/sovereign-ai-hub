@@ -46,12 +46,28 @@ export function renderHomePage(baseUrl) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(SERVICE_NAME)} — Stop Losing $400+/mo on 12% Fees &amp; Uncached LLM Burn</title>
   <meta name="description" content="6 production x402/MCP tools and the $59 Sovereign AI Builder All-4-Kit Bundle ($96 value). Cut Gumroad/Stripe fees and LLM token burn in 15 minutes." />
+  <meta name="author" content="Gewenbo" />
+  <link rel="canonical" href="https://sovereign-ai.psyverse.fun/" />
+  <link rel="alternate" hreflang="en" href="https://sovereign-ai.psyverse.fun/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://sovereign-ai.psyverse.fun/" />
+  <link rel="alternate" hreflang="x-default" href="https://sovereign-ai.psyverse.fun/" />
+  <meta property="og:title" content="Sovereign AI Builder Hub — Cut 12% Fees &amp; LLM Burn" />
+  <meta property="og:description" content="6 production x402/MCP tools and the $59 Sovereign AI Builder All-4-Kit Bundle ($96 value)." />
+  <meta property="og:url" content="https://sovereign-ai.psyverse.fun/" />
+  <meta property="og:site_name" content="Psyverse" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sovereign AI Builder Hub" />
+  <meta name="twitter:description" content="6 production x402/MCP tools and the $59 Sovereign AI Builder All-4-Kit Bundle." />
+  <meta name="theme-color" content="#070b14" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sovereign AI Builder Hub","url":"https://sovereign-ai.psyverse.fun/","publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}</script>
+  <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
   <style>
     :root { --bg: #070b14; --card: #0f172a; --ink: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24; --border: #1e293b; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 52px 20px 64px; }
     .hero { background: linear-gradient(135deg, #0f172a 0%, #111c33 100%); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-bottom: 28px; }
     .badge { display: inline-block; background: rgba(56,189,248,0.14); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
     h1 { font-size: 32px; line-height: 1.25; margin: 0 0 12px; }
@@ -236,11 +252,13 @@ export function renderGuidePage(guide, baseUrl) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(guide.title)} | ${esc(SERVICE_NAME)}</title>
   <meta name="description" content="${esc(guide.description)}" />
-  <link rel="canonical" href="${esc(baseUrl)}/guides/${esc(guide.slug)}" />
+  <link rel="canonical" href="https://sovereign-ai.psyverse.fun/guides/${esc(guide.slug)}" />
+  <meta property="og:site_name" content="Psyverse" />
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.65; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 52px 20px 64px; }
     .panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; margin: 16px 0; }
     a { color: #38bdf8; }
     .btn { display: inline-block; background: #34d399; color: #052e16; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; }

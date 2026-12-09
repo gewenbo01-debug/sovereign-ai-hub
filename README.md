@@ -1,5 +1,9 @@
 # Sovereign AI Builder Hub
 
+- **Live:** [sovereign-ai.psyverse.fun](https://sovereign-ai.psyverse.fun)
+- **Vercel:** [sovereign-ai-hub.vercel.app](https://sovereign-ai-hub.vercel.app)
+- **GitHub:** [github.com/gewenbo01-debug/sovereign-ai-hub](https://github.com/gewenbo01-debug/sovereign-ai-hub)
+
 Unified storefront, interactive AI stack fee & token leakage calculator, local `stdio` + remote Streamable HTTP MCP server, and instant 5-chain USDC/USDT checkout (Base, Arbitrum, Polygon, Ethereum, Optimism) for the **$59 Sovereign AI Builder All-4-Kit Bundle** ($96 value).
 
 ## Local `stdio` MCP & CLI (Zero External Dependencies)
@@ -31,12 +35,12 @@ Claude Desktop / Cursor `mcpServers` config:
 
 [![Sovereign AI Builder Hub MCP connector](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/sovereign-ai-hub/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/sovereign-ai-hub)
 
-- **MCP Shield x402**: 12-control MCP tool poisoning & SSRF scanner (`https://mcp-shield-x402.vercel.app`)
-- **x402 LaunchKit**: 10-point x402/MCP compliance auditor (`https://x402-launch-kit-omega.vercel.app`)
-- **TokenMargin Radar**: 12-model LLM pricing simulator & circuit-breaker router (`https://tokenmargin-radar.vercel.app`)
-- **PayRail Radar**: 7-rail margin comparator & on-chain USDC verifier (`https://payrail-radar.vercel.app`)
-- **AgentRead x402**: SSRF-guarded HTML-to-Markdown extractor (`https://agentread-x402.vercel.app`)
-- **ChainPulse x402**: Multi-chain EVM gas oracle & calldata decoder (`https://chainpulse-x402.vercel.app`)
+- **MCP Shield x402**: 12-control MCP tool poisoning & SSRF scanner (`https://mcp-shield.psyverse.fun`)
+- **x402 LaunchKit**: 10-point x402/MCP compliance auditor (`https://x402-kit.psyverse.fun`)
+- **TokenMargin Radar**: 12-model LLM pricing simulator & circuit-breaker router (`https://tokenmargin.psyverse.fun`)
+- **PayRail Radar**: 7-rail margin comparator & on-chain USDC verifier (`https://payrail.psyverse.fun`)
+- **AgentRead x402**: SSRF-guarded HTML-to-Markdown extractor (`https://agentread.psyverse.fun`)
+- **ChainPulse x402**: Multi-chain EVM gas oracle & calldata decoder (`https://chainpulse.psyverse.fun`)
 
 ## Endpoints
 - `GET /` — Storefront, interactive ROI calculator, live file manifest & instant USDC/USDT bundle verifier

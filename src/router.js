@@ -30,7 +30,7 @@ const ICON_PATH = path.resolve(__dirname, "../public/icon.svg");
 
 function getBaseUrl(req) {
   const proto = req.headers["x-forwarded-proto"] || "https";
-  const host = req.headers["x-forwarded-host"] || req.headers.host || "sovereign-ai-hub.vercel.app";
+  const host = req.headers["x-forwarded-host"] || req.headers.host || "sovereign-ai.psyverse.fun";
   return `${proto}://${host}`;
 }
 
