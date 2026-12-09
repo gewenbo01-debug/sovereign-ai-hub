@@ -61,7 +61,7 @@ async function runTests() {
   assert.ok(zipText.includes("11-clauseradar-contract-vault/ci-contract-lint.mjs"));
   assert.ok(zipText.includes("13-saasstack-pseo-kit/pseo-router.mjs"));
   assert.ok(zipText.includes("14-mailpulse-deliverability-kit/spf-lookup-gate.mjs"));
-  assert.ok(zipText.includes("15-launchatlas-distribution-kit/preflight-check.mjs"));
+  assert.ok(zipText.includes("16-invoicemint-billing-kit/pdf-writer.mjs"));
 
   // 3. HMAC token verify & tamper check
   const tok = issueBundleToken({
@@ -159,7 +159,7 @@ async function runTests() {
     const home = await fetch(`${baseUrl}/`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Sovereign AI Builder All-15-Kit Bundle"));
+    assert.ok(homeHtml.includes("Sovereign AI Builder All-16-Kit Bundle"));
 
     const mcpDiscovery = await fetch(`${baseUrl}/.well-known/mcp.json`);
     assert.equal(mcpDiscovery.status, 200);

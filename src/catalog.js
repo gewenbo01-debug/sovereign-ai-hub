@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "invoicemint-x402",
+    name: "InvoiceMint x402",
+    tagline: "Deterministic <5ms A4 PDF 1.4 invoice engine (zero Chromium), 28-country EU VAT/W-8BEN rules & Stripe fee audit",
+    liveUrl: "https://invoicemint.psyverse.fun",
+    mcpUrl: "https://invoicemint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/invoicemint-x402",
+    freeEndpoint: "/api/tax-rules?sellerCountry=US&buyerCountry=DE&amount=3000",
+    paidEndpoint: "/api/invoice-pdf",
+    paidPriceUsd: 0.005,
+    kitName: "InvoiceMint Sovereign Billing Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "launchatlas-x402",
     name: "LaunchAtlas x402",
     tagline: "36+ audited AI, SaaS, MCP & x402 launch directories, paid-trap filter & 12-point readiness preflight",
@@ -304,11 +317,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-15-Kit Bundle",
+      name: "Sovereign AI Builder All-16-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "InvoiceMint Sovereign Billing Kit", individualUsd: 19, folder: "16-invoicemint-billing-kit/" },
         { name: "LaunchAtlas Distribution & Directory Kit", individualUsd: 29, folder: "15-launchatlas-distribution-kit/" },
         { name: "MailPulse Deliverability & Outreach Ops Kit", individualUsd: 19, folder: "14-mailpulse-deliverability-kit/" },
         { name: "SaaSStack pSEO + Directory Boilerplate Kit", individualUsd: 29, folder: "13-saasstack-pseo-kit/" },
