@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "clauseradar-x402",
+    name: "ClauseRadar x402",
+    tagline: "Deterministic 15-rule MSA, NDA & AI-Terms red-flag analyzer + copy-paste redline counter-clauses & CLI",
+    liveUrl: "https://clauseradar.psyverse.fun",
+    mcpUrl: "https://clauseradar.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/clauseradar-x402",
+    freeEndpoint: "/api/scan?sample=saas-msa",
+    paidEndpoint: "/api/redline-audit",
+    paidPriceUsd: 0.02,
+    kitName: "ClauseRadar Founder & Agency Contract Vault",
+    kitPriceUsd: 29,
+  },
+  {
     id: "depguard-x402",
     name: "DepGuard x402",
     tagline: "AI slopsquatting, OSV.dev CVE, typosquatting & AGPL/GPL license scanner for npm & PyPI + CLI",
@@ -239,11 +252,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-10-Kit Bundle",
+      name: "Sovereign AI Builder All-11-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ClauseRadar Founder & Agency Contract Vault", individualUsd: 29, folder: "11-clauseradar-contract-vault/" },
         { name: "DepGuard Supply-Chain & Slopsquatting Kit", individualUsd: 19, folder: "10-depguard-supplychain-kit/" },
         { name: "NameScope Launch & Brand Automation Kit", individualUsd: 19, folder: "09-namescope-brand-kit/" },
         { name: "SkillGuard Hardening Kit", individualUsd: 19, folder: "08-skillguard-hardening-kit/" },

@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-10-Kit Bundle (v1.6.0)
+      content: `# Sovereign AI Builder All-11-Kit Bundle (v1.7.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 10 production kits ($230 individual value, zero external npm dependencies):
+This self-contained bundle combines all 11 production kits ($259 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -24,6 +24,7 @@ This self-contained bundle combines all 10 production kits ($230 individual valu
 8. \`08-skillguard-hardening-kit/\` — Zero-trust \`CLAUDE.md\`, \`AGENTS.md\`, \`.cursorrules\`, verified \`SKILL.md\` blueprint & CI skill supply-chain gate.
 9. \`09-namescope-brand-kit/\` — Multi-TLD RDAP domain expiry watcher & npm/PyPI/crates.io/GitHub pre-launch collision guard.
 10. \`10-depguard-supplychain-kit/\` — Zero-dependency npm/PyPI slopsquatting, OSV.dev CVE & AGPL/GPL copyleft license CI gate.
+11. \`11-clauseradar-contract-vault/\` — Balanced freelance MSA, Mutual NDA, AI data opt-out rider, 25% kill-fee addendum & CI contract redline linter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -468,6 +469,14 @@ console.log("DepGuard supply-chain gate passed.");
     {
       name: "10-depguard-supplychain-kit/license-policy.json",
       content: `{"allowed":["MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","0BSD"],"blocked":["AGPL-3.0","GPL-3.0","SSPL-1.0","CC-BY-NC-4.0"]}\n`,
+    },
+    {
+      name: "11-clauseradar-contract-vault/msa-redline-checklist.md",
+      content: `# MSA & Vendor Terms Redline Guard\n\n1. Cap aggregate liability at 12-month fees paid.\n2. Carve out Background IP & pre-existing starter repos.\n3. Add strict AI model training opt-out on inputs/outputs.\n4. Enforce Net-15 milestones + 25% convenience termination kill fee.\n`,
+    },
+    {
+      name: "11-clauseradar-contract-vault/ci-contract-lint.mjs",
+      content: `#!/usr/bin/env node\nimport fs from "node:fs";\nconst fp = process.argv[2];\nif (!fp) process.exit(0);\nconst txt = fs.readFileSync(fp, "utf8");\nfor (const [id, re] of [["UNCAPPED_LIABILITY", /unlimited\\s+liability/i], ["AI_TRAINING", /train(?:ing)?\\s+(?:ai|machine\\s+learning)\\s+models/i], ["NET_90", /net\\s*(?:60|90)/i]]) {\n  if (re.test(txt)) throw new Error(\`Contract red flag: \${id}\`);\n}\nconsole.log("ClauseRadar contract gate passed.");\n`,
     },
   ];
 }
