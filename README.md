@@ -3,6 +3,9 @@
 Unified storefront, interactive AI stack fee & token leakage calculator, and instant Base/Polygon/Ethereum USDC checkout for the **$59 Sovereign AI Builder All-4-Kit Bundle** ($96 value).
 
 ## Live Services & Kits Included
+
+[![Sovereign AI Builder Hub MCP connector](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/sovereign-ai-hub/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/sovereign-ai-hub)
+
 - **MCP Shield x402**: 12-control MCP tool poisoning & SSRF scanner (`https://mcp-shield-x402.vercel.app`)
 - **x402 LaunchKit**: 10-point x402/MCP compliance auditor (`https://x402-launch-kit-omega.vercel.app`)
 - **TokenMargin Radar**: 12-model LLM pricing simulator & circuit-breaker router (`https://tokenmargin-radar.vercel.app`)

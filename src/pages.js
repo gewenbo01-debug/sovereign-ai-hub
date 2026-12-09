@@ -163,7 +163,7 @@ export function renderHomePage(baseUrl) {
     </section>
 
     <footer>
-      Built by <a href="https://github.com/gewenbo01-debug" target="_blank" rel="noopener">gewenbo.eth</a> · Payment &amp; Consulting Portal: <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">${esc(PAYMENT_PORTAL)}</a>
+      Built by <a href="https://github.com/gewenbo01-debug" target="_blank" rel="noopener">gewenbo.eth</a> · Payment &amp; Consulting Portal: <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">${esc(PAYMENT_PORTAL)}</a> · <a href="https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/sovereign-ai-hub" target="_blank" rel="noopener">Glama MCP Connector</a>
     </footer>
   </div>
 
