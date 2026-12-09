@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-12-Kit Bundle (v1.8.0)
+      content: `# Sovereign AI Builder All-14-Kit Bundle (v1.10.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 12 production kits ($288 individual value, zero external npm dependencies):
+This self-contained bundle combines all 14 production kits ($336 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -25,7 +25,8 @@ This self-contained bundle combines all 12 production kits ($288 individual valu
 9. \`09-namescope-brand-kit/\` — Multi-TLD RDAP domain expiry watcher & npm/PyPI/crates.io/GitHub pre-launch collision guard.
 10. \`10-depguard-supplychain-kit/\` — Zero-dependency npm/PyPI slopsquatting, OSV.dev CVE & AGPL/GPL copyleft license CI gate.
 11. \`11-clauseradar-contract-vault/\` — Balanced freelance MSA, Mutual NDA, AI data opt-out rider, 25% kill-fee addendum & CI contract redline linter.
-12. \`12-yieldpulse-treasury-kit/\` — Live multi-chain DeFi/stablecoin Net-APY monitor, anti-thrashing rebalance gate & Base/Arbitrum ERC-4626 vault reader.
+13. \`13-saasstack-pseo-kit/\` — SaaS & GPU TCO calculator, affiliate minefield matrix & pSEO FAQPage JSON-LD router.
+14. \`14-mailpulse-deliverability-kit/\` — Recursive SPF CIDR flattener, cold-email spam linter & DMARC 2026 preflight gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -524,6 +525,36 @@ console.log("DepGuard supply-chain gate passed.");
     has12MonthCap: durationMonths !== null && durationMonths <= 12,
     cookieRisk: cookieDays < 60 ? "SHORT_COOKIE_RISK" : "OK",
   };
+}
+`,
+    },
+    {
+      name: "14-mailpulse-deliverability-kit/spf-lookup-gate.mjs",
+      content: `import dns from "node:dns/promises";
+export async function countSpfLookups(domain, seen = new Set(), depth = 0) {
+  if (seen.has(domain) || depth > 5) return 0;
+  seen.add(domain);
+  const txts = (await dns.resolveTxt(domain).catch(() => [])).map((c) => c.join(""));
+  const spf = txts.find((t) => /^v=spf1\\b/i.test(t));
+  if (!spf) return 0;
+  let count = 0;
+  for (const tok of spf.split(/\\s+/).slice(1)) {
+    const t = tok.replace(/^[+\\-~?]/, "").toLowerCase();
+    if (t.startsWith("include:") || t.startsWith("redirect=")) {
+      count += 1 + (await countSpfLookups(t.split(/[:=]/)[1], seen, depth + 1));
+    } else if (/^(?:a|mx|ptr|exists)(?:[:/]|$)/.test(t)) count += 1;
+  }
+  return count;
+}
+`,
+    },
+    {
+      name: "14-mailpulse-deliverability-kit/cold-copy-lint.mjs",
+      content: `export function lintCopy({ subject = "", body = "" }) {
+  const text = \`\${subject}\\n\${body}\`.toLowerCase();
+  const hits = ["100% free", "act now", "guaranteed", "risk-free", "make money fast"].filter((w) => text.includes(w));
+  const links = (text.match(/https?:\\/\\/\\S+/g) || []).length;
+  return { ok: hits.length === 0 && links <= 1 && !/bit\\.ly|tinyurl\\.com/.test(text), hits, links };
 }
 `,
     },

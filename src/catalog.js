@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "mailpulse-x402",
+    name: "MailPulse x402",
+    tagline: "Recursive RFC 7208 SPF 10-lookup trap, 16-selector DKIM, DMARC 2026, spam linter & MV3 Chrome Extension",
+    liveUrl: "https://mailpulse.psyverse.fun",
+    mcpUrl: "https://mailpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/mailpulse-x402",
+    freeEndpoint: "/api/scan?domain=resend.com",
+    paidEndpoint: "/api/deliverability-audit",
+    paidPriceUsd: 0.008,
+    kitName: "MailPulse Deliverability & Outreach Ops Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "saasstack-radar",
     name: "SaaSStack Radar",
     tagline: "16-vendor SaaS & AI GPU TCO calculator, overage cliff detector, 12 B2B affiliate minefields & pSEO Kit",
@@ -278,11 +291,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-13-Kit Bundle",
+      name: "Sovereign AI Builder All-14-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "MailPulse Deliverability & Outreach Ops Kit", individualUsd: 19, folder: "14-mailpulse-deliverability-kit/" },
         { name: "SaaSStack pSEO + Directory Boilerplate Kit", individualUsd: 29, folder: "13-saasstack-pseo-kit/" },
         { name: "Autonomous Treasury & Yield Bot Kit", individualUsd: 29, folder: "12-yieldpulse-treasury-kit/" },
         { name: "ClauseRadar Founder & Agency Contract Vault", individualUsd: 29, folder: "11-clauseradar-contract-vault/" },
