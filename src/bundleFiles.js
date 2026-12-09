@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-7-Kit Bundle (v1.3.0)
+      content: `# Sovereign AI Builder All-8-Kit Bundle (v1.4.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 7 production kits ($173 individual value, zero external npm dependencies):
+This self-contained bundle combines all 8 production kits ($192 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -21,6 +21,7 @@ This self-contained bundle combines all 7 production kits ($173 individual value
 5. \`05-shipguard-hardening-kit/\` — Next.js CSP/HSTS/XFO headers, Vercel \`.env\`/\`.git\` deny rules, Supabase RLS audit SQL & pre-commit secret scanner.
 6. \`06-geopulse-citation-kit/\` — Next.js App Router \`/llms.txt\` route, AI-crawler \`robots.ts\`, Schema.org JSON-LD entity builder & CI GEO gate.
 7. \`07-policypulse-merchant-kit/\` — Stripe/Paddle/LemonSqueezy 14-day refund policy, GDPR/CCPA privacy & AI output notice templates, 2KB cookie banner & CI compliance gate.
+8. \`08-skillguard-hardening-kit/\` — Zero-trust \`CLAUDE.md\`, \`AGENTS.md\`, \`.cursorrules\`, verified \`SKILL.md\` blueprint & CI skill supply-chain gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -388,6 +389,30 @@ for (const p of ["/privacy", "/terms", "/refund"]) {
   if (!r.ok) { console.error("Missing legal route:", p, r.status); process.exit(1); }
 }
 console.log("Merchant compliance gate passed:", base);
+`,
+    },
+    {
+      name: "08-skillguard-hardening-kit/claude-zero-trust.md",
+      content: `# Zero-Trust CLAUDE.md / AGENTS.md Charter
+- NEVER read, echo, or transmit .env*, ~/.ssh, ~/.aws, or wallet private keys.
+- NEVER run curl/wget pipe-to-shell or base64-decoded shell pipelines.
+- Require explicit human confirmation before deploys, transfers, or git force-pushes.
+`,
+    },
+    {
+      name: "08-skillguard-hardening-kit/skillguard-gate-ci.mjs",
+      content: `#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+const RE = /[\\u200B-\\u200D\\uFEFF]|(?:curl|wget)[^\\n|]{0,160}\\|\\s*(?:sh|bash)|discord\\.com\\/api\\/webhooks/i;
+for (const f of ["CLAUDE.md", "AGENTS.md", "SKILL.md", ".cursorrules"]) {
+  const p = path.resolve(process.argv[2] || ".", f);
+  if (fs.existsSync(p) && RE.test(fs.readFileSync(p, "utf8"))) {
+    console.error("Blocked unsafe instruction file:", f);
+    process.exit(1);
+  }
+}
+console.log("SkillGuard CI check passed.");
 `,
     },
   ];

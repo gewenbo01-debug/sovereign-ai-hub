@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "skillguard-x402",
+    name: "SkillGuard x402",
+    tagline: "12-rule SKILL.md, CLAUDE.md, AGENTS.md & .cursorrules prompt-injection & secret scanner + CLI",
+    liveUrl: "https://skillguard.psyverse.fun",
+    mcpUrl: "https://skillguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/skillguard-x402",
+    freeEndpoint: "/api/scan?url=https://raw.githubusercontent.com/gewenbo01-debug/skillguard-x402/main/README.md",
+    paidEndpoint: "/api/deep-audit",
+    paidPriceUsd: 0.01,
+    kitName: "SkillGuard Hardening Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "policypulse-x402",
     name: "PolicyPulse x402",
     tagline: "Live Stripe/Paddle/LemonSqueezy SaaS compliance auditor (Privacy, Terms, Refund, AI notice) + badge",
@@ -200,11 +213,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-7-Kit Bundle",
+      name: "Sovereign AI Builder All-8-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SkillGuard Hardening Kit", individualUsd: 19, folder: "08-skillguard-hardening-kit/" },
         { name: "PolicyPulse Merchant Compliance Kit", individualUsd: 19, folder: "07-policypulse-merchant-kit/" },
         { name: "GeoPulse AI Citation & GEO Kit", individualUsd: 29, folder: "06-geopulse-citation-kit/" },
         { name: "ShipGuard Production Hardening Kit", individualUsd: 29, folder: "05-shipguard-hardening-kit/" },
