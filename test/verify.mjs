@@ -41,7 +41,7 @@ async function runTests() {
   assert.ok(roi.summary.paybackDays > 0 && roi.summary.paybackDays < 10);
 
   const cat = buildFullCatalog("https://sovereign-ai.psyverse.fun");
-  assert.equal(cat.services.length, 14);
+  assert.equal(cat.services.length, 15);
   assert.equal(cat.bundle.priceUsd, 59);
 
   // 2. ZIP builder starts with PK header and includes all 8 kit folders
@@ -59,7 +59,7 @@ async function runTests() {
   assert.ok(zipText.includes("09-namescope-brand-kit/rdap-watch.mjs"));
   assert.ok(zipText.includes("10-depguard-supplychain-kit/depguard-audit.mjs"));
   assert.ok(zipText.includes("11-clauseradar-contract-vault/ci-contract-lint.mjs"));
-  assert.ok(zipText.includes("12-yieldpulse-treasury-kit/rebalance-gate.mjs"));
+  assert.ok(zipText.includes("13-saasstack-pseo-kit/pseo-router.mjs"));
 
   // 3. HMAC token verify & tamper check
   const tok = issueBundleToken({
@@ -157,7 +157,7 @@ async function runTests() {
     const home = await fetch(`${baseUrl}/`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Sovereign AI Builder All-12-Kit Bundle"));
+    assert.ok(homeHtml.includes("Sovereign AI Builder All-13-Kit Bundle"));
 
     const mcpDiscovery = await fetch(`${baseUrl}/.well-known/mcp.json`);
     assert.equal(mcpDiscovery.status, 200);

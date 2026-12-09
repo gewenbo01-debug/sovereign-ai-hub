@@ -499,5 +499,33 @@ console.log("DepGuard supply-chain gate passed.");
 }
 `,
     },
+    {
+      name: "13-saasstack-pseo-kit/pseo-router.mjs",
+      content: `export function renderCompareSchema({ slug, vendorA, vendorB, faqs = [] }) {
+  return {
+    slug,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    vendors: [vendorA, vendorB],
+  };
+}
+`,
+    },
+    {
+      name: "13-saasstack-pseo-kit/affiliate-minefield.mjs",
+      content: `export function scoreAffiliateProgram({ avgPlanUsd, ratePct, durationMonths = null, cookieDays = 30 }) {
+  const monthly = (Number(avgPlanUsd) * Number(ratePct)) / 100;
+  const horizon = durationMonths === null ? 24 : Math.min(24, Number(durationMonths));
+  return {
+    ltv24Per10CustomersUsd: Number((monthly * horizon * 10).toFixed(2)),
+    has12MonthCap: durationMonths !== null && durationMonths <= 12,
+    cookieRisk: cookieDays < 60 ? "SHORT_COOKIE_RISK" : "OK",
+  };
+}
+`,
+    },
   ];
 }

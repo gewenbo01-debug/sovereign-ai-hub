@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "saasstack-radar",
+    name: "SaaSStack Radar",
+    tagline: "16-vendor SaaS & AI GPU TCO calculator, overage cliff detector, 12 B2B affiliate minefields & pSEO Kit",
+    liveUrl: "https://saasstack.psyverse.fun",
+    mcpUrl: "https://saasstack.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/saasstack-radar",
+    freeEndpoint: "/api/stack-calc?mau=25000&egressGb=400&gpuHours=40",
+    paidEndpoint: "/api/stack-audit",
+    paidPriceUsd: 0.01,
+    kitName: "SaaSStack pSEO + Directory Boilerplate Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "yieldpulse-x402",
     name: "YieldPulse x402",
     tagline: "Live 6-chain DeFi & stablecoin Net-APY oracle (14,900+ pools, gas drag & emission trap filter) + CLI",
@@ -265,11 +278,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-12-Kit Bundle",
+      name: "Sovereign AI Builder All-13-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SaaSStack pSEO + Directory Boilerplate Kit", individualUsd: 29, folder: "13-saasstack-pseo-kit/" },
         { name: "Autonomous Treasury & Yield Bot Kit", individualUsd: 29, folder: "12-yieldpulse-treasury-kit/" },
         { name: "ClauseRadar Founder & Agency Contract Vault", individualUsd: 29, folder: "11-clauseradar-contract-vault/" },
         { name: "DepGuard Supply-Chain & Slopsquatting Kit", individualUsd: 19, folder: "10-depguard-supplychain-kit/" },
