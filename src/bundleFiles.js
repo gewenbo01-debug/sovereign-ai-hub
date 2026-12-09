@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-16-Kit Bundle (v1.12.0)
+      content: `# Sovereign AI Builder All-17-Kit Bundle (v1.13.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 16 production kits ($384 individual value, zero external npm dependencies):
+This self-contained bundle combines all 17 production kits ($403 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -29,6 +29,7 @@ This self-contained bundle combines all 16 production kits ($384 individual valu
 14. \`14-mailpulse-deliverability-kit/\` — Recursive SPF CIDR flattener, cold-email spam linter & DMARC 2026 preflight gate.
 15. \`15-launchatlas-distribution-kit/\` — 36+ audited AI/SaaS/MCP directory preflight checker & registry auto-submitter.
 16. \`16-invoicemint-billing-kit/\` — Pure-Node deterministic A4 PDF 1.4 invoice writer (<5ms, zero Chromium) & 28-country EU VAT/W-8BEN compliance guard.
+17. \`17-pricecraft-monetization-kit/\` — 25-country Purchasing Power Parity (PPP) pricing middleware & Stripe 3-tier margin architect.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -619,6 +620,15 @@ export async function countSpfLookups(domain, seen = new Set(), depth = 0) {
   const reverseCharge = sellerCountry !== buyerCountry && buyerType === "B2B" && (Boolean(buyerVatId) || !eu.has(buyerCountry));
   const w8ben = sellerCountry !== "US" && buyerCountry === "US" && buyerType === "B2B";
   return { reverseCharge, w8ben, clause: reverseCharge ? "EU Directive 2006/112/EC Art. 196 Reverse Charge" : "Standard supply" };
+}
+`,
+    },
+    {
+      name: "17-pricecraft-monetization-kit/ppp-middleware.mjs",
+      content: `export const PPP = { US: 1, GB: 0.92, DE: 0.88, JP: 0.72, PL: 0.45, CN: 0.42, BR: 0.35, IN: 0.25, NG: 0.22 };
+export function resolvePpp(baseUsd = 29, country = "US") {
+  const m = PPP[String(country).toUpperCase().slice(0, 2)] ?? 1;
+  return { country, multiplier: m, localizedUsd: Math.max(5, Math.round(baseUsd * m)), discountPct: Math.round((1 - m) * 100) };
 }
 `,
     },

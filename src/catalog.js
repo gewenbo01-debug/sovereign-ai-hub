@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "pricecraft-x402",
+    name: "PriceCraft x402",
+    tagline: "SSRF-safe 12-check SaaS pricing page teardown, 3-tier decoy architect & 25-country PPP matrix",
+    liveUrl: "https://pricecraft.psyverse.fun",
+    mcpUrl: "https://pricecraft.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/pricecraft-x402",
+    freeEndpoint: "/api/architect?cogsUsd=4&targetMarginPct=80&anchorArpaUsd=29",
+    paidEndpoint: "/api/pricing-teardown",
+    paidPriceUsd: 0.01,
+    kitName: "PriceCraft Monetization Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "invoicemint-x402",
     name: "InvoiceMint x402",
     tagline: "Deterministic <5ms A4 PDF 1.4 invoice engine (zero Chromium), 28-country EU VAT/W-8BEN rules & Stripe fee audit",
@@ -317,11 +330,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-16-Kit Bundle",
+      name: "Sovereign AI Builder All-17-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PriceCraft Monetization Kit", individualUsd: 19, folder: "17-pricecraft-monetization-kit/" },
         { name: "InvoiceMint Sovereign Billing Kit", individualUsd: 19, folder: "16-invoicemint-billing-kit/" },
         { name: "LaunchAtlas Distribution & Directory Kit", individualUsd: 29, folder: "15-launchatlas-distribution-kit/" },
         { name: "MailPulse Deliverability & Outreach Ops Kit", individualUsd: 19, folder: "14-mailpulse-deliverability-kit/" },

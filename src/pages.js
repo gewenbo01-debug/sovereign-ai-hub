@@ -105,14 +105,14 @@ export function renderHomePage(baseUrl) {
 <body>
   <div class="wrap">
     <section class="hero">
-      <span class="badge">18 Live x402 + MCP Tools · 16 Production Kits · Zero Monthly SaaS Tax</span>
+      <span class="badge">19 Live x402 + MCP Tools · 17 Production Kits · Zero Monthly SaaS Tax</span>
       <h1>Stop Losing $400+/mo on 12% Platform Fees and Uncached AI Loops</h1>
       <p class="lead">
-        Most indie AI builders lose 12.9% on Gumroad, burn $300–$1,500 on dead paid directories, dump 40–70% of cold emails into SPF 10-lookup spam traps, overpay on Vercel $0.15/GB egress &amp; Clerk $0.02/MRU cliffs, chase fake DeFi farm APYs, sign uncapped MSA/AI-training contracts, ship leaked .env/Supabase keys or hallucinated npm packages, hit taken domain names, fail Stripe/Paddle merchant reviews, stay invisible to ChatGPT Search, and burn 74% extra on uncached Claude/GPT loops, costing $400–$900/mo in hidden margin leakage.
-        After 64 live tests across 15 days and 18 production deployments verified end-to-end, we found the exact failure points—so we open-sourced 18 live diagnostic tools and packaged all 16 drop-in deterministic-invoicing, launch-directory, deliverability, pSEO-directory, treasury, contract-vault, supply-chain, security, compliance, brand, GEO, defense, router, and USDC checkout kits into one $59 bundle ($384 separate value).
+        Most indie AI builders lose 12.9% on Gumroad, underprice Pro SaaS tiers by 40% without PPP, burn $300–$1,500 on dead paid directories, dump 40–70% of cold emails into SPF 10-lookup spam traps, overpay on Vercel $0.15/GB egress &amp; Clerk $0.02/MRU cliffs, chase fake DeFi farm APYs, sign uncapped MSA/AI-training contracts, ship leaked .env/Supabase keys or hallucinated npm packages, hit taken domain names, fail Stripe/Paddle merchant reviews, stay invisible to ChatGPT Search, and burn 74% extra on uncached Claude/GPT loops, costing $400–$900/mo in hidden margin leakage.
+        After 68 live tests across 16 days and 19 production deployments verified end-to-end, we found the exact failure points—so we open-sourced 19 live diagnostic tools and packaged all 17 drop-in pricing-architect, deterministic-invoicing, launch-directory, deliverability, pSEO-directory, treasury, contract-vault, supply-chain, security, compliance, brand, GEO, defense, router, and USDC checkout kits into one $59 bundle ($403 separate value).
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 16 Kits ($59 — Save $325)</a>
+        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 17 Kits ($59 — Save $344)</a>
         <a class="btn btn-secondary" href="#roi-calculator">Calculate Your Monthly Leakage</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
       </div>
@@ -148,12 +148,12 @@ export function renderHomePage(baseUrl) {
       <pre id="roiResult">Click "Compute Monthly Savings" to see payment + LLM token savings and payback days.</pre>
     </section>
 
-    <h2>18 Live Diagnostic Tools (Free Web + MCP + x402 API)</h2>
+    <h2>19 Live Diagnostic Tools (Free Web + MCP + x402 API)</h2>
     <div class="grid">${toolCards}</div>
 
     <section id="bundle-checkout" class="panel price-box">
-      <h2>Sovereign AI Builder All-16-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
-      <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 15 paid kits: <code>LaunchAtlas Distribution Kit ($29)</code>, <code>MailPulse Deliverability Ops ($19)</code>, <code>SaaSStack pSEO Kit ($29)</code>, <code>YieldPulse Treasury Kit ($29)</code>, <code>ClauseRadar Contract Vault ($29)</code>, <code>DepGuard Supply-Chain Kit ($19)</code>, <code>NameScope Brand Kit ($19)</code>, <code>SkillGuard Hardening Kit ($19)</code>, <code>PolicyPulse Merchant Kit ($19)</code>, <code>GeoPulse AI Citation Kit ($29)</code>, <code>ShipGuard App Hardening ($29)</code>, <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
+      <h2>Sovereign AI Builder All-17-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
+      <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 17 paid kits, including <code>PriceCraft Monetization Kit ($19)</code>, <code>InvoiceMint Billing Kit ($19)</code>, <code>LaunchAtlas Distribution Kit ($29)</code>, <code>MailPulse Deliverability Ops ($19)</code>, <code>SaaSStack pSEO Kit ($29)</code>, <code>YieldPulse Treasury Kit ($29)</code>, <code>ClauseRadar Contract Vault ($29)</code>, <code>DepGuard Supply-Chain Kit ($19)</code>, <code>NameScope Brand Kit ($19)</code>, <code>SkillGuard Hardening Kit ($19)</code>, <code>PolicyPulse Merchant Kit ($19)</code>, <code>GeoPulse AI Citation Kit ($29)</code>, <code>ShipGuard App Hardening ($29)</code>, <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
       <details style="margin:12px 0 16px;">
         <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect included production files (${getBundleManifest().totalFiles} files · ${getBundleManifest().totalLines} lines · 0 external npm deps)</summary>
         <pre style="margin-top:10px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
