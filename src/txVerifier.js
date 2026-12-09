@@ -1,10 +1,10 @@
 /**
- * Real On-Chain EVM USDC Transfer Receipt Verifier + HMAC-SHA256 Bundle License Issuer
+ * Real On-Chain EVM USDC/USDT Transfer Receipt Verifier + HMAC-SHA256 Bundle License Issuer
  * + Zero-Dependency Pure-Node ZIP Builder for Sovereign AI Builder All-4-Kit Bundle ($59).
  */
 
 import crypto from "node:crypto";
-import { EVM_USDC_CHAINS, LICENSE_SIGNING_SECRET, PAY_TO_ADDRESS, PRICING } from "./config.js";
+import { EVM_PAYMENT_CHAINS, LICENSE_SIGNING_SECRET, PAY_TO_ADDRESS, PRICING } from "./config.js";
 import { buildAll4BundleFiles } from "./bundleFiles.js";
 
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
@@ -92,6 +92,23 @@ export function buildZipBuffer(files = buildAll4BundleFiles(), rootDir = "sovere
   return Buffer.concat([...localParts, centralBuf, eocd]);
 }
 
+export function getBundleManifest() {
+  const files = buildAll4BundleFiles();
+  return {
+    sku: "SOVEREIGN-BUNDLE-V1",
+    priceUsd: PRICING.bundleUsd,
+    individualTotalUsd: PRICING.individualTotalUsd,
+    totalFiles: files.length,
+    totalBytes: files.reduce((acc, f) => acc + Buffer.byteLength(f.content, "utf8"), 0),
+    totalLines: files.reduce((acc, f) => acc + f.content.split("\n").length, 0),
+    files: files.map((f) => ({
+      path: f.name,
+      bytes: Buffer.byteLength(f.content, "utf8"),
+      lines: f.content.split("\n").length,
+    })),
+  };
+}
+
 export function isValidTxHash(hash) {
   return typeof hash === "string" && /^0x[0-9a-fA-F]{64}$/.test(hash.trim());
 }
@@ -136,17 +153,23 @@ export function verifyBundleToken(token) {
   }
 }
 
-export function extractUsdcTransferToRecipient(receipt, usdcContract, recipient, decimals = 6) {
+export function extractStablecoinTransferToRecipient(receipt, tokensMap, recipient, decimals = 6) {
   if (!receipt || receipt.status !== "0x1" || !Array.isArray(receipt.logs)) {
     return { matched: false, reason: "tx_not_confirmed_or_reverted" };
   }
-  const targetToken = usdcContract.toLowerCase();
+  const normalizedMap =
+    typeof tokensMap === "string"
+      ? { USDC: tokensMap.toLowerCase() }
+      : Object.fromEntries(Object.entries(tokensMap || {}).map(([sym, addr]) => [sym, String(addr).toLowerCase()]));
+  const addrToSymbol = Object.fromEntries(Object.entries(normalizedMap).map(([sym, addr]) => [addr, sym]));
   const targetTo = "0x" + recipient.toLowerCase().replace(/^0x/, "").padStart(64, "0");
 
-  let totalRaw = 0n;
+  const totalsByToken = {};
   let sender = null;
   for (const log of receipt.logs) {
-    if (!log || String(log.address || "").toLowerCase() !== targetToken) continue;
+    const logAddr = String(log?.address || "").toLowerCase();
+    const sym = addrToSymbol[logAddr];
+    if (!sym) continue;
     const topics = log.topics || [];
     if (topics.length < 3) continue;
     if (String(topics[0]).toLowerCase() !== TRANSFER_TOPIC) continue;
@@ -154,15 +177,36 @@ export function extractUsdcTransferToRecipient(receipt, usdcContract, recipient,
 
     const val = BigInt(log.data || "0x0");
     if (val > 0n) {
-      totalRaw += val;
+      totalsByToken[sym] = (totalsByToken[sym] || 0n) + val;
       sender = "0x" + String(topics[1]).slice(-40);
     }
   }
 
-  if (totalRaw === 0n) {
-    return { matched: false, reason: "no_matching_usdc_transfer_to_sovereign_wallet" };
+  let bestSymbol = null;
+  let bestRaw = 0n;
+  for (const [sym, raw] of Object.entries(totalsByToken)) {
+    if (raw > bestRaw) {
+      bestRaw = raw;
+      bestSymbol = sym;
+    }
   }
-  return { matched: true, sender, amountUsdc: Number(totalRaw) / 10 ** decimals, rawAtomic: totalRaw.toString() };
+
+  if (bestRaw === 0n) {
+    return { matched: false, reason: "no_matching_stablecoin_transfer_to_sovereign_wallet" };
+  }
+  const amountUsd = Number(bestRaw) / 10 ** decimals;
+  return {
+    matched: true,
+    tokenSymbol: bestSymbol,
+    sender,
+    amountUsd,
+    amountUsdc: amountUsd,
+    rawAtomic: bestRaw.toString(),
+  };
+}
+
+export function extractUsdcTransferToRecipient(receipt, usdcContract, recipient, decimals = 6) {
+  return extractStablecoinTransferToRecipient(receipt, usdcContract, recipient, decimals);
 }
 
 async function defaultRpcGetReceipt(rpcUrl, txHash) {
@@ -183,9 +227,9 @@ export async function verifyOnChainBundleOrder({
   rpcGetReceipt = defaultRpcGetReceipt,
 }) {
   const chainKey = String(chain || "base").toLowerCase();
-  const cfg = EVM_USDC_CHAINS[chainKey];
+  const cfg = EVM_PAYMENT_CHAINS[chainKey];
   if (!cfg) {
-    return { ok: false, status: 400, reason: "unsupported_chain", supported: Object.keys(EVM_USDC_CHAINS) };
+    return { ok: false, status: 400, reason: "unsupported_chain", supported: Object.keys(EVM_PAYMENT_CHAINS) };
   }
   if (!isValidTxHash(txHash)) {
     return { ok: false, status: 400, reason: "invalid_tx_hash_format" };
@@ -196,16 +240,17 @@ export async function verifyOnChainBundleOrder({
     if (!receipt) {
       return { ok: false, status: 404, reason: "tx_not_found_on_chain", chain: cfg.name };
     }
-    const parsed = extractUsdcTransferToRecipient(receipt, cfg.usdc, PAY_TO_ADDRESS, cfg.decimals);
+    const parsed = extractStablecoinTransferToRecipient(receipt, cfg.tokens, PAY_TO_ADDRESS, cfg.decimals);
     if (!parsed.matched) {
       return { ok: false, status: 400, reason: parsed.reason, chain: cfg.name };
     }
-    if (parsed.amountUsdc < minUsdc) {
+    if (parsed.amountUsd < minUsdc) {
       return {
         ok: false,
         status: 402,
         reason: "insufficient_usdc_amount",
-        paidUsdc: parsed.amountUsdc,
+        tokenSymbol: parsed.tokenSymbol,
+        paidUsdc: parsed.amountUsd,
         requiredUsdc: minUsdc,
         chain: cfg.name,
       };
@@ -215,7 +260,7 @@ export async function verifyOnChainBundleOrder({
       payer: parsed.sender,
       chain: chainKey,
       txHash: txHash.trim(),
-      amountUsdc: parsed.amountUsdc,
+      amountUsdc: parsed.amountUsd,
     });
 
     return {
@@ -223,10 +268,11 @@ export async function verifyOnChainBundleOrder({
       status: 200,
       sku: "SOVEREIGN-BUNDLE-V1",
       chain: cfg.name,
+      tokenSymbol: parsed.tokenSymbol,
       txHash: txHash.trim(),
       explorerUrl: `${cfg.explorer}${txHash.trim()}`,
       payer: parsed.sender,
-      paidUsdc: parsed.amountUsdc,
+      paidUsdc: parsed.amountUsd,
       token,
       downloadUrl: `/api/download-bundle?token=${encodeURIComponent(token)}`,
     };

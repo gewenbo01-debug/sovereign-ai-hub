@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
 import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildFullCatalog, calculateStackRoi } from "../src/catalog.js";
-import { BASE_USDC_ADDRESS, PAY_TO_ADDRESS, PRICING } from "../src/config.js";
+import { BASE_USDC_ADDRESS, EVM_PAYMENT_CHAINS, PAY_TO_ADDRESS, PRICING } from "../src/config.js";
 import { routeRequest } from "../src/router.js";
 import {
   buildZipBuffer,
@@ -10,6 +13,8 @@ import {
   verifyBundleToken,
   verifyOnChainBundleOrder,
 } from "../src/txVerifier.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
@@ -109,6 +114,31 @@ async function runTests() {
   assert.equal(mockOrderLow.ok, false);
   assert.equal(mockOrderLow.reason, "insufficient_usdc_amount");
 
+  // 4b. Multi-chain Arbitrum USDT & Optimism USDC verification
+  const arbUsdtReceipt = {
+    status: "0x1",
+    logs: [
+      {
+        address: EVM_PAYMENT_CHAINS.arbitrum.tokens.USDT,
+        topics: [
+          TRANSFER_TOPIC,
+          encodeAddrTopic("0x2222222222222222222222222222222222222222"),
+          encodeAddrTopic(PAY_TO_ADDRESS),
+        ],
+        data: encodeUint256Hex(59_000_000n),
+      },
+    ],
+  };
+  const arbOrder = await verifyOnChainBundleOrder({
+    chain: "arbitrum",
+    txHash: "0x" + "d".repeat(64),
+    minUsdc: PRICING.bundleUsd,
+    rpcGetReceipt: async () => arbUsdtReceipt,
+  });
+  assert.equal(arbOrder.ok, true);
+  assert.equal(arbOrder.tokenSymbol, "USDT");
+  assert.equal(arbOrder.chain, "Arbitrum One");
+
   // 5. Full HTTP router tests
   const server = http.createServer((req, res) => routeRequest(req, res));
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -126,6 +156,12 @@ async function runTests() {
 
     const headSitemap = await fetch(`${baseUrl}/sitemap.xml`, { method: "HEAD" });
     assert.equal(headSitemap.status, 200);
+
+    const manifestRes = await fetch(`${baseUrl}/api/bundle-manifest`);
+    assert.equal(manifestRes.status, 200);
+    const manifestJson = await manifestRes.json();
+    assert.ok(manifestJson.totalFiles >= 8);
+    assert.ok(manifestJson.totalLines > 50);
 
     const brief402 = await fetch(`${baseUrl}/api/stack-brief`);
     assert.equal(brief402.status, 402);
@@ -167,6 +203,24 @@ async function runTests() {
   } finally {
     server.close();
   }
+
+  // 6. Stdio MCP roundtrip test
+  const cliPath = path.resolve(__dirname, "../bin/cli.mjs");
+  const stdioOut = await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [cliPath, "--stdio"], { stdio: ["pipe", "pipe", "pipe"] });
+    let out = "";
+    child.stdout.on("data", (d) => {
+      out += d.toString("utf8");
+      if (out.split("\n").filter(Boolean).length >= 2) child.kill();
+    });
+    child.on("error", reject);
+    child.on("close", () => resolve(out));
+    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize" }) + "\n");
+    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }) + "\n");
+  });
+  const lines = stdioOut.trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(lines[0].result.serverInfo.name, "io.github.gewenbo01-debug/sovereign-ai-hub");
+  assert.equal(lines[1].result.tools.length, 3);
 
   console.log("ALL SOVEREIGN AI HUB TESTS PASSED");
 }

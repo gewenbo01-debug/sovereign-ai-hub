@@ -1,4 +1,5 @@
 import { LIVE_SUITE } from "./catalog.js";
+import { getBundleManifest } from "./txVerifier.js";
 import {
   ENS_NAME,
   GUIDE_PAGES,
@@ -133,18 +134,24 @@ export function renderHomePage(baseUrl) {
     <section id="bundle-checkout" class="panel price-box">
       <h2>Sovereign AI Builder All-4-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
       <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 4 paid kits: <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
+      <details style="margin:12px 0 16px;">
+        <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect included production files (${getBundleManifest().totalFiles} files · ${getBundleManifest().totalLines} lines · 0 external npm deps)</summary>
+        <pre style="margin-top:10px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
+      </details>
       <div class="cta-row" style="margin-bottom:18px;">
         <a class="btn btn-primary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
         <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
       </div>
-      <p><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.bundleUsd} USDC</code> on <strong>Base</strong>, <strong>Polygon</strong>, or <strong>Ethereum</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
+      <p><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.bundleUsd} USDC or USDT</code> on <strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Ethereum</strong>, or <strong>Optimism</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
       <div class="form-grid">
         <div>
-          <label for="chain">Network</label>
+          <label for="chain">Network (USDC / USDT)</label>
           <select id="chain">
-            <option value="base">Base Mainnet USDC</option>
-            <option value="polygon">Polygon PoS USDC</option>
-            <option value="ethereum">Ethereum Mainnet USDC</option>
+            <option value="base">Base Mainnet (USDC)</option>
+            <option value="arbitrum">Arbitrum One (USDC / USDT)</option>
+            <option value="polygon">Polygon PoS (USDC / USDT)</option>
+            <option value="ethereum">Ethereum Mainnet (USDC / USDT)</option>
+            <option value="optimism">Optimism (USDC / USDT)</option>
           </select>
         </div>
         <div>
@@ -153,7 +160,7 @@ export function renderHomePage(baseUrl) {
         </div>
       </div>
       <button class="btn btn-primary" type="button" onclick="verifyBundleTx()">Verify On-Chain &amp; Unlock ZIP</button>
-      <pre id="verifyResult">Awaiting transaction hash verification via public Base/Polygon/Ethereum RPC...</pre>
+      <pre id="verifyResult">Awaiting transaction hash verification via public 5-chain EVM RPC...</pre>
     </section>
 
     <section class="panel">
@@ -197,7 +204,7 @@ export function renderHomePage(baseUrl) {
       });
       const data = await res.json();
       if (data.ok && data.downloadUrl) {
-        el.innerHTML = 'VERIFIED! Paid: $' + data.paidUsdc + ' USDC. <a href="' + data.downloadUrl + '" style="color:#34d399;font-weight:bold;">Download sovereign-ai-builder-bundle-v1.0.zip</a>';
+        el.innerHTML = 'VERIFIED! Paid: $' + data.paidUsdc + ' ' + (data.tokenSymbol || 'USDC') + ' (' + data.chain + '). <a href="' + data.downloadUrl + '" style="color:#34d399;font-weight:bold;">Download sovereign-ai-builder-bundle-v1.0.zip</a>';
       } else {
         el.textContent = JSON.stringify(data, null, 2);
       }

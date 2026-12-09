@@ -14,6 +14,7 @@ import { handleMcpRequest } from "./mcp.js";
 import { renderGuidePage, renderHomePage } from "./pages.js";
 import {
   buildZipBuffer,
+  getBundleManifest,
   verifyBundleToken,
   verifyOnChainBundleOrder,
 } from "./txVerifier.js";
@@ -97,6 +98,10 @@ export async function routeRequest(req, res) {
 
   if (pathname === "/api/catalog" && method === "GET") {
     return sendJson(res, 200, buildFullCatalog(baseUrl), {}, isHead);
+  }
+
+  if (pathname === "/api/bundle-manifest" && method === "GET") {
+    return sendJson(res, 200, getBundleManifest(), {}, isHead);
   }
 
   if (pathname === "/api/roi-calc" && rawMethod === "POST") {

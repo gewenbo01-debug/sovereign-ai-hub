@@ -23,21 +23,41 @@ export const PRICING = {
   bundleSavingsUsd: 37,
 };
 
-export const EVM_USDC_CHAINS = {
+export const EVM_PAYMENT_CHAINS = {
   base: {
     id: "base",
     chainId: 8453,
     name: "Base Mainnet",
     rpc: process.env.BASE_RPC_URL || "https://mainnet.base.org",
+    tokens: {
+      USDC: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    },
     usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     decimals: 6,
     explorer: "https://basescan.org/tx/",
+  },
+  arbitrum: {
+    id: "arbitrum",
+    chainId: 42161,
+    name: "Arbitrum One",
+    rpc: process.env.ARBITRUM_RPC_URL || "https://arb1.arbitrum.io/rpc",
+    tokens: {
+      USDC: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      USDT: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+    },
+    usdc: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+    decimals: 6,
+    explorer: "https://arbiscan.io/tx/",
   },
   polygon: {
     id: "polygon",
     chainId: 137,
     name: "Polygon PoS",
     rpc: process.env.POLYGON_RPC_URL || "https://polygon-bor-rpc.publicnode.com",
+    tokens: {
+      USDC: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      USDT: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+    },
     usdc: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
     decimals: 6,
     explorer: "https://polygonscan.com/tx/",
@@ -47,11 +67,30 @@ export const EVM_USDC_CHAINS = {
     chainId: 1,
     name: "Ethereum Mainnet",
     rpc: process.env.ETH_RPC_URL || "https://ethereum-rpc.publicnode.com",
+    tokens: {
+      USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    },
     usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     decimals: 6,
     explorer: "https://etherscan.io/tx/",
   },
+  optimism: {
+    id: "optimism",
+    chainId: 10,
+    name: "Optimism",
+    rpc: process.env.OPTIMISM_RPC_URL || "https://mainnet.optimism.io",
+    tokens: {
+      USDC: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      USDT: "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58",
+    },
+    usdc: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+    decimals: 6,
+    explorer: "https://optimistic.etherscan.io/tx/",
+  },
 };
+
+export const EVM_USDC_CHAINS = EVM_PAYMENT_CHAINS;
 
 export const GUIDE_PAGES = [
   {
