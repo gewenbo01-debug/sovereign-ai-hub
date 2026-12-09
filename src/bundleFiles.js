@@ -9,15 +9,16 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-4-Kit Bundle (v1.0.0)
+      content: `# Sovereign AI Builder All-5-Kit Bundle (v1.1.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 4 production kits (zero external npm dependencies):
+This self-contained bundle combines all 5 production kits ($125 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
 3. \`03-tokenmargin-router-kit/\` — Node.js & Python LLM token cost guard, daily USD circuit breaker, prompt-caching calculator & 12-model matrix.
-4. \`04-payrail-sovereign-kit/\` — 7-rail margin fee comparator + real Base/Polygon/Ethereum ERC-20 USDC receipt verifier & HMAC-SHA256 license issuer.
+4. \`04-payrail-sovereign-kit/\` — 7-rail margin fee comparator + real Base/Polygon/Ethereum/Arbitrum/Optimism ERC-20 USDC/USDT receipt verifier & HMAC-SHA256 license issuer.
+5. \`05-shipguard-hardening-kit/\` — Next.js CSP/HSTS/XFO headers, Vercel \`.env\`/\`.git\` deny rules, Supabase RLS audit SQL & pre-commit secret scanner.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -254,6 +255,68 @@ export function signLicense(payload, secret) {
   const sig = crypto.createHmac("sha256", secret).update(b64).digest("base64url");
   return \`SOVEREIGN.\${b64}.\${sig}\`;
 }
+`,
+    },
+    {
+      name: "05-shipguard-hardening-kit/next-security-headers.mjs",
+      content: `// Drop-in Next.js CSP, HSTS & X-Frame-Options config
+export const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  {
+    key: "Content-Security-Policy",
+    value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-ancestors 'none'; base-uri 'self';"
+  }
+];
+
+export default {
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  }
+};
+`,
+    },
+    {
+      name: "05-shipguard-hardening-kit/vercel-hardening.json",
+      content: JSON.stringify(
+        {
+          rewrites: [
+            { source: "/.env(.*)", destination: "/404" },
+            { source: "/.git/(.*)", destination: "/404" },
+          ],
+        },
+        null,
+        2
+      ),
+    },
+    {
+      name: "05-shipguard-hardening-kit/supabase-rls-audit.sql",
+      content: `-- Flag any public table missing Row-Level Security (RLS) or policies
+SELECT n.nspname AS schema_name, c.relname AS table_name, c.relrowsecurity AS rls_enabled, COUNT(p.polname) AS policy_count
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+LEFT JOIN pg_policy p ON p.polrelid = c.oid
+WHERE n.nspname = 'public' AND c.relkind = 'r'
+GROUP BY n.nspname, c.relname, c.relrowsecurity
+HAVING c.relrowsecurity = false OR COUNT(p.polname) = 0;
+`,
+    },
+    {
+      name: "05-shipguard-hardening-kit/precommit-secret-scan.sh",
+      content: `#!/usr/bin/env bash
+set -euo pipefail
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  [ -f "$f" ] || continue
+  if grep -qE '(sk_live_[0-9a-zA-Z]{16,}|sk-proj-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,})' "$f"; then
+    echo "BLOCKED: potential secret in $f"
+    exit 1
+  fi
+done
 `,
     },
   ];

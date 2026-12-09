@@ -5,6 +5,7 @@ import { buildFullCatalog, calculateStackRoi } from "./catalog.js";
 import { GUIDE_PAGES, PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import {
   buildLlmsTxt,
+  buildMcpDiscovery,
   buildOpenApiSpec,
   buildRobotsTxt,
   buildSitemapXml,
@@ -125,6 +126,10 @@ export async function routeRequest(req, res) {
 
   if ((pathname === "/.well-known/x402.json" || pathname === "/.well-known/x402") && method === "GET") {
     return sendJson(res, 200, buildX402Discovery(baseUrl), {}, isHead);
+  }
+
+  if (pathname === "/.well-known/mcp.json" && method === "GET") {
+    return sendJson(res, 200, buildMcpDiscovery(baseUrl), {}, isHead);
   }
 
   if (pathname === "/openapi.json" && method === "GET") {

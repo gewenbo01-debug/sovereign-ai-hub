@@ -10,7 +10,7 @@ export const MCP_TOOLS = [
   {
     name: "list_sovereign_tools",
     description:
-      "FREE. List all 6 live Sovereign AI Builder tools, MCP endpoints, x402 paid routes, and the $59 All-4-Kit Bundle manifest.",
+      "FREE. List all 7 live Sovereign AI Builder tools, MCP endpoints, x402 paid routes, and the $59 All-5-Kit Bundle manifest ($125 value).",
     annotations: {
       title: "List Sovereign AI Builder Suite",
       readOnlyHint: true,

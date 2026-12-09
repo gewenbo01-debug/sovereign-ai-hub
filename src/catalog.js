@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "shipguard-x402",
+    name: "ShipGuard x402",
+    tagline: "Live .env/.git leak, Supabase service_role JWT & CORS/CSP scanner + SVG badge",
+    liveUrl: "https://shipguard.psyverse.fun",
+    mcpUrl: "https://shipguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/shipguard-x402",
+    freeEndpoint: "/api/scan?url=https://sovereign-ai.psyverse.fun",
+    paidEndpoint: "/api/deep-audit",
+    paidPriceUsd: 0.01,
+    kitName: "ShipGuard Production Hardening Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "mcp-shield-x402",
     name: "MCP Shield x402",
     tagline: "12-control MCP tool-poisoning, zero-width injection & SSRF scanner",
@@ -161,11 +174,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-4-Kit Bundle",
+      name: "Sovereign AI Builder All-5-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ShipGuard Production Hardening Kit", individualUsd: 29, folder: "05-shipguard-hardening-kit/" },
         { name: "x402 + Remote MCP Launch Kit", individualUsd: 29, folder: "01-x402-mcp-launch-kit/" },
         { name: "MCP Security Hardening Kit", individualUsd: 29, folder: "02-mcp-security-hardening-kit/" },
         { name: "TokenMargin Pro Router Kit", individualUsd: 19, folder: "03-tokenmargin-router-kit/" },

@@ -15,11 +15,12 @@ export function buildX402Discovery(baseUrl) {
     version: 2,
     service: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 6 live x402/MCP tools, AI stack fee & token leakage calculator, and $59 All-4-Kit Bundle checkout.",
+      "Unified Sovereign AI Builder Hub: 7 live x402/MCP tools, AI stack fee & token leakage calculator, and $59 All-5-Kit Bundle checkout ($125 value).",
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,
     mcp_endpoint: `${baseUrl}/mcp`,
+    mcp_discovery: `${baseUrl}/.well-known/mcp.json`,
     openapi: `${baseUrl}/openapi.json`,
     resources: [
       {
@@ -121,9 +122,23 @@ export function buildOpenApiSpec(baseUrl) {
   };
 }
 
+export function buildMcpDiscovery(baseUrl) {
+  return {
+    mcpVersion: "2024-11-05",
+    name: SERVICE_NAME,
+    serverId: "io.github.gewenbo01-debug/sovereign-ai-hub",
+    version: SERVICE_VERSION,
+    transport: "streamable-http",
+    endpoint: `${baseUrl}/mcp`,
+    openapi: `${baseUrl}/openapi.json`,
+    x402: `${baseUrl}/.well-known/x402.json`,
+    tools: ["list_sovereign_tools", "calculate_stack_leakage", "audit_stack_brief"],
+  };
+}
+
 export function buildLlmsTxt(baseUrl) {
   return `# ${SERVICE_NAME}
-> Unified storefront, AI stack fee/token leakage calculator, and $59 All-4-Kit Bundle checkout for indie AI builders.
+> Unified storefront, AI stack fee/token leakage calculator, and $59 All-5-Kit Bundle checkout ($125 value) for indie AI builders.
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
@@ -131,6 +146,7 @@ export function buildLlmsTxt(baseUrl) {
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
 - Paid x402 Stack Brief ($0.01 Base USDC): ${baseUrl}/api/stack-brief
 - MCP Streamable HTTP: ${baseUrl}/mcp
+- MCP Discovery: ${baseUrl}/.well-known/mcp.json
 - OpenAPI 3.1 Spec: ${baseUrl}/openapi.json
 - x402 Discovery: ${baseUrl}/.well-known/x402.json
 - Sovereign Payment Portal: ${PAYMENT_PORTAL}
