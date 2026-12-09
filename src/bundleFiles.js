@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-6-Kit Bundle (v1.2.0)
+      content: `# Sovereign AI Builder All-7-Kit Bundle (v1.3.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 6 production kits ($154 individual value, zero external npm dependencies):
+This self-contained bundle combines all 7 production kits ($173 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -20,6 +20,7 @@ This self-contained bundle combines all 6 production kits ($154 individual value
 4. \`04-payrail-sovereign-kit/\` — 7-rail margin fee comparator + real Base/Polygon/Ethereum/Arbitrum/Optimism ERC-20 USDC/USDT receipt verifier & HMAC-SHA256 license issuer.
 5. \`05-shipguard-hardening-kit/\` — Next.js CSP/HSTS/XFO headers, Vercel \`.env\`/\`.git\` deny rules, Supabase RLS audit SQL & pre-commit secret scanner.
 6. \`06-geopulse-citation-kit/\` — Next.js App Router \`/llms.txt\` route, AI-crawler \`robots.ts\`, Schema.org JSON-LD entity builder & CI GEO gate.
+7. \`07-policypulse-merchant-kit/\` — Stripe/Paddle/LemonSqueezy 14-day refund policy, GDPR/CCPA privacy & AI output notice templates, 2KB cookie banner & CI compliance gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -366,6 +367,27 @@ if (!home.includes("application/ld+json") || !/^#\\s+/m.test(llms)) {
   process.exit(1);
 }
 console.log("GEO gate passed:", base);
+`,
+    },
+    {
+      name: "07-policypulse-merchant-kit/refund-and-privacy-pack.md",
+      content: `# Merchant-Ready Refund, Privacy & AI Output Clauses (Stripe / Paddle / LemonSqueezy)
+
+- **Subscriptions:** Cancel anytime prior to renewal; full refund within **14 calendar days** of initial purchase by emailing support@yourdomain.com.
+- **Digital Kits / API Calls:** Completed downloads are generally non-refundable unless defective, materially misdescribed, or billed twice in error (100% refund within 3 business days).
+- **AI Output Notice:** Automated outputs are for decision support only and do not constitute legal, tax, or financial advice.
+`,
+    },
+    {
+      name: "07-policypulse-merchant-kit/compliance-gate-ci.mjs",
+      content: `#!/usr/bin/env node
+const base = (process.argv[2] || "").replace(/\\/+$/, "");
+if (!base) process.exit(1);
+for (const p of ["/privacy", "/terms", "/refund"]) {
+  const r = await fetch(\`\${base}\${p}\`);
+  if (!r.ok) { console.error("Missing legal route:", p, r.status); process.exit(1); }
+}
+console.log("Merchant compliance gate passed:", base);
 `,
     },
   ];

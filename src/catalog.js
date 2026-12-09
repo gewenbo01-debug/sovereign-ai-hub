@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "policypulse-x402",
+    name: "PolicyPulse x402",
+    tagline: "Live Stripe/Paddle/LemonSqueezy SaaS compliance auditor (Privacy, Terms, Refund, AI notice) + badge",
+    liveUrl: "https://policypulse.psyverse.fun",
+    mcpUrl: "https://policypulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/policypulse-x402",
+    freeEndpoint: "/api/scan?url=https://sovereign-ai.psyverse.fun",
+    paidEndpoint: "/api/deep-audit",
+    paidPriceUsd: 0.01,
+    kitName: "PolicyPulse Merchant Compliance Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "geopulse-x402",
     name: "GeoPulse x402",
     tagline: "Live AI search & GEO auditor (8 crawlers, /llms.txt, JSON-LD, SSR) + auto-fix generator",
@@ -187,11 +200,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-6-Kit Bundle",
+      name: "Sovereign AI Builder All-7-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PolicyPulse Merchant Compliance Kit", individualUsd: 19, folder: "07-policypulse-merchant-kit/" },
         { name: "GeoPulse AI Citation & GEO Kit", individualUsd: 29, folder: "06-geopulse-citation-kit/" },
         { name: "ShipGuard Production Hardening Kit", individualUsd: 29, folder: "05-shipguard-hardening-kit/" },
         { name: "x402 + Remote MCP Launch Kit", individualUsd: 29, folder: "01-x402-mcp-launch-kit/" },
