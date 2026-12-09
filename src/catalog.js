@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "leadpulse-x402",
+    name: "LeadPulse x402",
+    tagline: "Zero-API-key B2B company enrichment, 28-signature tech stack & ATS hiring radar, DoH MX/DMARC, RDAP age & cold-email hooks",
+    liveUrl: "https://leadpulse.psyverse.fun",
+    mcpUrl: "https://leadpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/leadpulse-x402",
+    freeEndpoint: "/api/enrich?domain=linear.app",
+    paidEndpoint: "/api/prospect-dossier",
+    paidPriceUsd: 0.015,
+    kitName: "LeadPulse B2B Enrichment & Outbound Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "taxnexus-x402",
     name: "TaxNexus x402",
     tagline: "51-jurisdiction US Economic Nexus + 9-region Global Digital VAT/GST (€0 non-EU trap), Stripe Tax vs MoR breakeven & %PDF-1.4 tax memo",
@@ -369,11 +382,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-20-Kit Bundle",
+      name: "Sovereign AI Builder All-21-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "LeadPulse B2B Enrichment & Outbound Kit", individualUsd: 29, folder: "21-leadpulse-enrichment-kit/" },
         { name: "TaxNexus Global Compliance Kit", individualUsd: 19, folder: "20-taxnexus-compliance-kit/" },
         { name: "ChargebackShield Defense Kit", individualUsd: 29, folder: "19-chargeback-defense-kit/" },
         { name: "FilingPulse SEC EDGAR + GLEIF KYB Quant Kit", individualUsd: 29, folder: "18-filingpulse-edgar-kyb-kit/" },

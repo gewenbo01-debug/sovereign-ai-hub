@@ -670,5 +670,26 @@ export function resolvePpp(baseUsd = 29, country = "US") {
 }
 `,
     },
+    {
+      name: "21-leadpulse-enrichment-kit/leadpulse-probe.mjs",
+      content: `export async function quickDomainSignals(domain = "linear.app") {
+  const host = String(domain).trim().replace(/^https?:\\/\\//i, "").split("/")[0].toLowerCase();
+  const [web, mx] = await Promise.all([
+    fetch(\`https://\${host}/\`, { headers: { "User-Agent": "LeadPulse-Kit/1.0" } }),
+    fetch(\`https://cloudflare-dns.com/dns-query?name=\${encodeURIComponent(host)}&type=MX\`, { headers: { Accept: "application/dns-json" } }),
+  ]);
+  const html = (await web.text()).slice(0, 120000);
+  const mxJson = mx.ok ? await mx.json() : { Answer: [] };
+  const mxStr = (mxJson.Answer || []).map((a) => a.data).join(" ").toLowerCase();
+  return {
+    domain: host,
+    status: web.status,
+    emailProvider: mxStr.includes("google") ? "Google Workspace" : mxStr.includes("outlook") ? "Microsoft 365" : "Other",
+    hasStripe: /js\\.stripe\\.com/i.test(html),
+    hasAts: /greenhouse\\.io|lever\\.co|ashbyhq\\.com/i.test(html),
+  };
+}
+`,
+    },
   ];
 }
