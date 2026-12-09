@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "yieldpulse-x402",
+    name: "YieldPulse x402",
+    tagline: "Live 6-chain DeFi & stablecoin Net-APY oracle (14,900+ pools, gas drag & emission trap filter) + CLI",
+    liveUrl: "https://yieldpulse.psyverse.fun",
+    mcpUrl: "https://yieldpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/yieldpulse-x402",
+    freeEndpoint: "/api/yields?chain=Base&asset=USDC&capital=5000&days=30",
+    paidEndpoint: "/api/yield-oracle",
+    paidPriceUsd: 0.01,
+    kitName: "Autonomous Treasury & Yield Bot Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "clauseradar-x402",
     name: "ClauseRadar x402",
     tagline: "Deterministic 15-rule MSA, NDA & AI-Terms red-flag analyzer + copy-paste redline counter-clauses & CLI",
@@ -252,11 +265,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-11-Kit Bundle",
+      name: "Sovereign AI Builder All-12-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "Autonomous Treasury & Yield Bot Kit", individualUsd: 29, folder: "12-yieldpulse-treasury-kit/" },
         { name: "ClauseRadar Founder & Agency Contract Vault", individualUsd: 29, folder: "11-clauseradar-contract-vault/" },
         { name: "DepGuard Supply-Chain & Slopsquatting Kit", individualUsd: 19, folder: "10-depguard-supplychain-kit/" },
         { name: "NameScope Launch & Brand Automation Kit", individualUsd: 19, folder: "09-namescope-brand-kit/" },

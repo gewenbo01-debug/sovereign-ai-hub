@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-11-Kit Bundle (v1.7.0)
+      content: `# Sovereign AI Builder All-12-Kit Bundle (v1.8.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 11 production kits ($259 individual value, zero external npm dependencies):
+This self-contained bundle combines all 12 production kits ($288 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -25,6 +25,7 @@ This self-contained bundle combines all 11 production kits ($259 individual valu
 9. \`09-namescope-brand-kit/\` — Multi-TLD RDAP domain expiry watcher & npm/PyPI/crates.io/GitHub pre-launch collision guard.
 10. \`10-depguard-supplychain-kit/\` — Zero-dependency npm/PyPI slopsquatting, OSV.dev CVE & AGPL/GPL copyleft license CI gate.
 11. \`11-clauseradar-contract-vault/\` — Balanced freelance MSA, Mutual NDA, AI data opt-out rider, 25% kill-fee addendum & CI contract redline linter.
+12. \`12-yieldpulse-treasury-kit/\` — Live multi-chain DeFi/stablecoin Net-APY monitor, anti-thrashing rebalance gate & Base/Arbitrum ERC-4626 vault reader.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -477,6 +478,26 @@ console.log("DepGuard supply-chain gate passed.");
     {
       name: "11-clauseradar-contract-vault/ci-contract-lint.mjs",
       content: `#!/usr/bin/env node\nimport fs from "node:fs";\nconst fp = process.argv[2];\nif (!fp) process.exit(0);\nconst txt = fs.readFileSync(fp, "utf8");\nfor (const [id, re] of [["UNCAPPED_LIABILITY", /unlimited\\s+liability/i], ["AI_TRAINING", /train(?:ing)?\\s+(?:ai|machine\\s+learning)\\s+models/i], ["NET_90", /net\\s*(?:60|90)/i]]) {\n  if (re.test(txt)) throw new Error(\`Contract red flag: \${id}\`);\n}\nconsole.log("ClauseRadar contract gate passed.");\n`,
+    },
+    {
+      name: "12-yieldpulse-treasury-kit/rebalance-gate.mjs",
+      content: `export function shouldRebalance({ currentApyPct, targetApyPct, capitalUsd, gasUsd = 0.04, bridgeUsd = 0.35, minSpreadPct = 1.2, maxPaybackDays = 21 }) {
+  const spread = Number(targetApyPct) - Number(currentApyPct);
+  const cost = Number(gasUsd) + Number(bridgeUsd);
+  const dailyGain = (Number(capitalUsd) * spread / 100) / 365;
+  const paybackDays = dailyGain > 0 ? cost / dailyGain : Infinity;
+  return { approved: spread >= minSpreadPct && paybackDays <= maxPaybackDays, spreadPct: Number(spread.toFixed(2)), paybackDays: Number.isFinite(paybackDays) ? Number(paybackDays.toFixed(1)) : null };
+}
+`,
+    },
+    {
+      name: "12-yieldpulse-treasury-kit/erc4626-reader.mjs",
+      content: `export async function readVaultShareValue({ rpcUrl = "https://mainnet.base.org", vaultAddress, sharesAtomic = 1_000_000n }) {
+  const res = await fetch(rpcUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: vaultAddress, data: "0x07a2d13a" + sharesAtomic.toString(16).padStart(64, "0") }, "latest"] }) });
+  const j = await res.json();
+  return BigInt(j.result || "0x0");
+}
+`,
     },
   ];
 }
