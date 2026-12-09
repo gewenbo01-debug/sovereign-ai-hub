@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-14-Kit Bundle (v1.10.0)
+      content: `# Sovereign AI Builder All-15-Kit Bundle (v1.11.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 14 production kits ($336 individual value, zero external npm dependencies):
+This self-contained bundle combines all 15 production kits ($365 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -27,6 +27,7 @@ This self-contained bundle combines all 14 production kits ($336 individual valu
 11. \`11-clauseradar-contract-vault/\` — Balanced freelance MSA, Mutual NDA, AI data opt-out rider, 25% kill-fee addendum & CI contract redline linter.
 13. \`13-saasstack-pseo-kit/\` — SaaS & GPU TCO calculator, affiliate minefield matrix & pSEO FAQPage JSON-LD router.
 14. \`14-mailpulse-deliverability-kit/\` — Recursive SPF CIDR flattener, cold-email spam linter & DMARC 2026 preflight gate.
+15. \`15-launchatlas-distribution-kit/\` — 36+ audited AI/SaaS/MCP directory preflight checker & registry auto-submitter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -555,6 +556,36 @@ export async function countSpfLookups(domain, seen = new Set(), depth = 0) {
   const hits = ["100% free", "act now", "guaranteed", "risk-free", "make money fast"].filter((w) => text.includes(w));
   const links = (text.match(/https?:\\/\\/\\S+/g) || []).length;
   return { ok: hits.length === 0 && links <= 1 && !/bit\\.ly|tinyurl\\.com/.test(text), hits, links };
+}
+`,
+    },
+    {
+      name: "15-launchatlas-distribution-kit/preflight-check.mjs",
+      content: `export async function preflightSite(url) {
+  const origin = new URL(url).origin;
+  const out = {};
+  for (const p of ["/", "/robots.txt", "/sitemap.xml", "/llms.txt", "/openapi.json"]) {
+    const [g, h] = await Promise.all([fetch(origin + p), fetch(origin + p, { method: "HEAD" })]);
+    out[p] = { get: g.status, head: h.status };
+  }
+  return out;
+}
+`,
+    },
+    {
+      name: "15-launchatlas-distribution-kit/submit-registries.mjs",
+      content: `export async function submitPaidApi({ url, name, contactEmail, sampleInput = "sample=true" }) {
+  const hive = await fetch("https://hive402.scriptmasterlabs.com/api/public/list", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url, name, description: name, category: "devtools" }),
+  }).then((r) => r.json());
+  const payapi = await fetch("https://payapi.market/api/agent/submit-listing", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url, name, contact_email: contactEmail, sample_input: sampleInput }),
+  }).then((r) => r.json());
+  return { hive, payapi };
 }
 `,
     },

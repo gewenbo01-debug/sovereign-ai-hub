@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "launchatlas-x402",
+    name: "LaunchAtlas x402",
+    tagline: "36+ audited AI, SaaS, MCP & x402 launch directories, paid-trap filter & 12-point readiness preflight",
+    liveUrl: "https://launchatlas.psyverse.fun",
+    mcpUrl: "https://launchatlas.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/launchatlas-x402",
+    freeEndpoint: "/api/scan?sample=1",
+    paidEndpoint: "/api/launch-audit",
+    paidPriceUsd: 0.01,
+    kitName: "LaunchAtlas Distribution & Directory Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "mailpulse-x402",
     name: "MailPulse x402",
     tagline: "Recursive RFC 7208 SPF 10-lookup trap, 16-selector DKIM, DMARC 2026, spam linter & MV3 Chrome Extension",
@@ -291,11 +304,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-14-Kit Bundle",
+      name: "Sovereign AI Builder All-15-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "LaunchAtlas Distribution & Directory Kit", individualUsd: 29, folder: "15-launchatlas-distribution-kit/" },
         { name: "MailPulse Deliverability & Outreach Ops Kit", individualUsd: 19, folder: "14-mailpulse-deliverability-kit/" },
         { name: "SaaSStack pSEO + Directory Boilerplate Kit", individualUsd: 29, folder: "13-saasstack-pseo-kit/" },
         { name: "Autonomous Treasury & Yield Bot Kit", individualUsd: 29, folder: "12-yieldpulse-treasury-kit/" },

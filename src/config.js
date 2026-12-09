@@ -19,8 +19,8 @@ export const PRICING = {
   stackBriefUsd: 0.01,
   stackBriefAtomic: "10000", // 0.01 USDC (6 decimals)
   bundleUsd: 59,
-  individualTotalUsd: 336,
-  bundleSavingsUsd: 277,
+  individualTotalUsd: 365,
+  bundleSavingsUsd: 306,
 };
 
 export const EVM_PAYMENT_CHAINS = {
