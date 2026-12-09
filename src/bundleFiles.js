@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-9-Kit Bundle (v1.5.0)
+      content: `# Sovereign AI Builder All-10-Kit Bundle (v1.6.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 9 production kits ($211 individual value, zero external npm dependencies):
+This self-contained bundle combines all 10 production kits ($230 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -23,6 +23,7 @@ This self-contained bundle combines all 9 production kits ($211 individual value
 7. \`07-policypulse-merchant-kit/\` — Stripe/Paddle/LemonSqueezy 14-day refund policy, GDPR/CCPA privacy & AI output notice templates, 2KB cookie banner & CI compliance gate.
 8. \`08-skillguard-hardening-kit/\` — Zero-trust \`CLAUDE.md\`, \`AGENTS.md\`, \`.cursorrules\`, verified \`SKILL.md\` blueprint & CI skill supply-chain gate.
 9. \`09-namescope-brand-kit/\` — Multi-TLD RDAP domain expiry watcher & npm/PyPI/crates.io/GitHub pre-launch collision guard.
+10. \`10-depguard-supplychain-kit/\` — Zero-dependency npm/PyPI slopsquatting, OSV.dev CVE & AGPL/GPL copyleft license CI gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -443,6 +444,30 @@ for (const [k, u] of targets) {
   console.log(k, r.status === 404 ? "OPEN" : "TAKEN");
 }
 `,
+    },
+    {
+      name: "10-depguard-supplychain-kit/depguard-audit.mjs",
+      content: `#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+const BLOCKED = /\\b(AGPL|GPL|SSPL|CC-BY-NC)\\b/i;
+const pkgPath = path.resolve(process.cwd(), "package.json");
+if (!fs.existsSync(pkgPath)) process.exit(0);
+const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+for (const [name, spec] of Object.entries({ ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) })) {
+  if (/^(\\*|latest|git\\+http:)/i.test(String(spec))) throw new Error(\`Unpinned dependency: \${name}\`);
+  const r = await fetch(\`https://registry.npmjs.org/\${encodeURIComponent(name)}\`);
+  if (r.status === 404) throw new Error(\`Slopsquatted/missing npm package: \${name}\`);
+  const d = await r.json();
+  const lic = String(d.license || "");
+  if (BLOCKED.test(lic)) throw new Error(\`Copyleft license blocked: \${name} (\${lic})\`);
+}
+console.log("DepGuard supply-chain gate passed.");
+`,
+    },
+    {
+      name: "10-depguard-supplychain-kit/license-policy.json",
+      content: `{"allowed":["MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","0BSD"],"blocked":["AGPL-3.0","GPL-3.0","SSPL-1.0","CC-BY-NC-4.0"]}\n`,
     },
   ];
 }

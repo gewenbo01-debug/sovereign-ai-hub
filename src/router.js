@@ -42,6 +42,7 @@ function send(res, status, contentType, body, extraHeaders = {}, isHead = false)
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS, HEAD",
     "Access-Control-Allow-Headers": "Content-Type, PAYMENT-SIGNATURE, X-PAYMENT, Authorization",
+    "Access-Control-Expose-Headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE",
     ...extraHeaders,
   });
   res.end(isHead ? "" : body);
@@ -251,7 +252,7 @@ export async function routeRequest(req, res) {
       return sendJson(res, 400, { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
     }
     const out = await handleMcpRequest({ body, headers: req.headers, baseUrl });
-    return sendJson(res, out.status, out.body);
+    return sendJson(res, out.status, out.body, out.extraHeaders || {});
   }
 
   return sendJson(res, 404, { error: "not_found", path: pathname }, {}, isHead);

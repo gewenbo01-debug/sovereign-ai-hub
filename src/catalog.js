@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "depguard-x402",
+    name: "DepGuard x402",
+    tagline: "AI slopsquatting, OSV.dev CVE, typosquatting & AGPL/GPL license scanner for npm & PyPI + CLI",
+    liveUrl: "https://depguard.psyverse.fun",
+    mcpUrl: "https://depguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/depguard-x402",
+    freeEndpoint: "/api/scan?repo=gewenbo01-debug/depguard-x402",
+    paidEndpoint: "/api/deep-audit",
+    paidPriceUsd: 0.01,
+    kitName: "DepGuard Supply-Chain & Slopsquatting Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "namescope-x402",
     name: "NameScope x402",
     tagline: "14-surface RDAP multi-TLD domain (.com/.ai/.io/.dev/.fun) + npm/PyPI/crates.io/GitHub/Bluesky collision check + CLI",
@@ -226,11 +239,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-9-Kit Bundle",
+      name: "Sovereign AI Builder All-10-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "DepGuard Supply-Chain & Slopsquatting Kit", individualUsd: 19, folder: "10-depguard-supplychain-kit/" },
         { name: "NameScope Launch & Brand Automation Kit", individualUsd: 19, folder: "09-namescope-brand-kit/" },
         { name: "SkillGuard Hardening Kit", individualUsd: 19, folder: "08-skillguard-hardening-kit/" },
         { name: "PolicyPulse Merchant Compliance Kit", individualUsd: 19, folder: "07-policypulse-merchant-kit/" },
