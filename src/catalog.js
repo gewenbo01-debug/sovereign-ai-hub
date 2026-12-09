@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "tokenrisk-x402",
+    name: "TokenRisk x402",
+    tagline: "Multi-oracle EVM & Base token honeypot, rug-pull, buy/sell tax, bytecode & DEX liquidity guard ($0.005 Base USDC)",
+    liveUrl: "https://tokenrisk.psyverse.fun",
+    mcpUrl: "https://tokenrisk.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/tokenrisk-x402",
+    freeEndpoint: "/api/token-quick?chain=base&address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    paidEndpoint: "/api/token-risk",
+    paidPriceUsd: 0.005,
+    kitName: "TokenRisk DeFi Bot Pre-Trade Guard Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "rivalwatch-x402",
     name: "RivalWatch x402",
     tagline: "Live multi-competitor pricing, positioning diff, enterprise gate & trust gap scanner + Markdown sales battlecards",
@@ -395,11 +408,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-22-Kit Bundle",
+      name: "Sovereign AI Builder All-23-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TokenRisk DeFi Bot Pre-Trade Guard Kit", individualUsd: 29, folder: "23-tokenrisk-bot-guard-kit/" },
         { name: "RivalWatch Multi-Competitor Battlecard Kit", individualUsd: 29, folder: "22-rivalwatch-battlecard-kit/" },
         { name: "LeadPulse B2B Enrichment & Outbound Kit", individualUsd: 29, folder: "21-leadpulse-enrichment-kit/" },
         { name: "TaxNexus Global Compliance Kit", individualUsd: 19, folder: "20-taxnexus-compliance-kit/" },

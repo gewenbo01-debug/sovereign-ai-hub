@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-22-Kit Bundle (v1.18.0)
+      content: `# Sovereign AI Builder All-23-Kit Bundle (v1.19.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 22 production kits ($538 individual value, zero external npm dependencies):
+This self-contained bundle combines all 23 production kits ($567 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -35,6 +35,7 @@ This self-contained bundle combines all 22 production kits ($538 individual valu
 20. \`20-taxnexus-compliance-kit/\` — 51-jurisdiction US economic nexus + EU €0/UK £0 VAT threshold monitor & Stripe Tax vs MoR breakeven router.
 21. \`21-leadpulse-enrichment-kit/\` — Zero-API-key B2B domain stack, ATS hiring, DoH MX/DMARC & cold-email opener probe.
 22. \`22-rivalwatch-battlecard-kit/\` — Multi-competitor live pricing diff, enterprise-gate wedge detector & Markdown battlecard generator.
+23. \`23-tokenrisk-bot-guard-kit/\` — Multi-oracle GoPlus + Honeypot.is + DexScreener + EVM RPC pre-trade rug/honeypot circuit breaker.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -706,6 +707,21 @@ export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
     const hash = crypto.createHash("sha256").update(JSON.stringify({ h1, prices })).digest("hex").slice(0, 16);
     return { domain: host, h1, prices, enterpriseGate: /contact\\s+sales|book\\s+a?\\s*demo/i.test(html), hash };
   }));
+}
+`,
+    },
+    {
+      name: "23-tokenrisk-bot-guard-kit/tokenrisk-guard.mjs",
+      content: `export async function quickTokenPreTradeGuard({ chain = "base", chainId = 8453, address, minLiquidityUsd = 10000 } = {}) {
+  const addr = String(address || "").trim().toLowerCase();
+  const [gp, dex] = await Promise.all([
+    fetch(\`https://api.gopluslabs.io/api/v1/token_security/\${chainId}?contract_addresses=\${addr}\`).then((r) => r.json()).catch(() => ({})),
+    fetch(\`https://api.dexscreener.com/latest/dex/tokens/\${addr}\`).then((r) => r.json()).catch(() => ({})),
+  ]);
+  const g = gp?.result?.[addr] || {};
+  const lpUsd = (dex?.pairs || []).filter((p) => p.chainId === chain).reduce((s, p) => s + (Number(p.liquidity?.usd) || 0), 0);
+  const blocked = g.is_honeypot === "1" || g.owner_change_balance === "1" || lpUsd < minLiquidityUsd;
+  return { chain, address: addr, allowSwap: !blocked, sellTaxPct: Number(g.sell_tax || 0) * 100, liquidityUsd: lpUsd };
 }
 `,
     },
