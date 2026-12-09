@@ -87,8 +87,14 @@ export function buildOpenApiSpec(baseUrl) {
           summary: "Paid x402 Sovereign AI Stack rollout blueprint ($0.01 Base USDC)",
           "x-payment-info": {
             protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
-            price: { mode: "fixed", amount: PRICING.stackBriefUsd, currency: "USD" },
+            price: { mode: "fixed", amount: String(PRICING.stackBriefUsd), currency: "USD" },
           },
+          parameters: [
+            { name: "monthlyGmvUsd", in: "query", required: false, schema: { type: "number" } },
+            { name: "monthlyInputTokensM", in: "query", required: false, schema: { type: "number" } },
+            { name: "monthlyOutputTokensM", in: "query", required: false, schema: { type: "number" } },
+            { name: "currentRail", in: "query", required: false, schema: { type: "string" } },
+          ],
           responses: {
             "200": { description: "Rollout blueprint JSON" },
             "402": { description: "x402 Payment Required challenge" },
