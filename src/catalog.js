@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "namescope-x402",
+    name: "NameScope x402",
+    tagline: "14-surface RDAP multi-TLD domain (.com/.ai/.io/.dev/.fun) + npm/PyPI/crates.io/GitHub/Bluesky collision check + CLI",
+    liveUrl: "https://namescope.psyverse.fun",
+    mcpUrl: "https://namescope.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/namescope-x402",
+    freeEndpoint: "/api/check?name=namescope-demo",
+    paidEndpoint: "/api/deep-check",
+    paidPriceUsd: 0.01,
+    kitName: "NameScope Launch & Brand Automation Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "skillguard-x402",
     name: "SkillGuard x402",
     tagline: "12-rule SKILL.md, CLAUDE.md, AGENTS.md & .cursorrules prompt-injection & secret scanner + CLI",
@@ -213,11 +226,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-8-Kit Bundle",
+      name: "Sovereign AI Builder All-9-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "NameScope Launch & Brand Automation Kit", individualUsd: 19, folder: "09-namescope-brand-kit/" },
         { name: "SkillGuard Hardening Kit", individualUsd: 19, folder: "08-skillguard-hardening-kit/" },
         { name: "PolicyPulse Merchant Compliance Kit", individualUsd: 19, folder: "07-policypulse-merchant-kit/" },
         { name: "GeoPulse AI Citation & GEO Kit", individualUsd: 29, folder: "06-geopulse-citation-kit/" },

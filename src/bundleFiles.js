@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-8-Kit Bundle (v1.4.0)
+      content: `# Sovereign AI Builder All-9-Kit Bundle (v1.5.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 8 production kits ($192 individual value, zero external npm dependencies):
+This self-contained bundle combines all 9 production kits ($211 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -22,6 +22,7 @@ This self-contained bundle combines all 8 production kits ($192 individual value
 6. \`06-geopulse-citation-kit/\` — Next.js App Router \`/llms.txt\` route, AI-crawler \`robots.ts\`, Schema.org JSON-LD entity builder & CI GEO gate.
 7. \`07-policypulse-merchant-kit/\` — Stripe/Paddle/LemonSqueezy 14-day refund policy, GDPR/CCPA privacy & AI output notice templates, 2KB cookie banner & CI compliance gate.
 8. \`08-skillguard-hardening-kit/\` — Zero-trust \`CLAUDE.md\`, \`AGENTS.md\`, \`.cursorrules\`, verified \`SKILL.md\` blueprint & CI skill supply-chain gate.
+9. \`09-namescope-brand-kit/\` — Multi-TLD RDAP domain expiry watcher & npm/PyPI/crates.io/GitHub pre-launch collision guard.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -413,6 +414,34 @@ for (const f of ["CLAUDE.md", "AGENTS.md", "SKILL.md", ".cursorrules"]) {
   }
 }
 console.log("SkillGuard CI check passed.");
+`,
+    },
+    {
+      name: "09-namescope-brand-kit/rdap-watch.mjs",
+      content: `#!/usr/bin/env node
+const [slug = "namescope", ...tlds] = process.argv.slice(2);
+for (const tld of (tlds.length ? tlds : ["com", "ai", "io", "dev", "fun"])) {
+  const domain = \`\${slug}.\${tld}\`;
+  const url = tld === "com" ? \`https://rdap.verisign.com/com/v1/domain/\${domain}\` : \`https://rdap.org/domain/\${domain}\`;
+  const r = await fetch(url, { headers: { Accept: "application/rdap+json" } });
+  console.log(domain, r.status === 404 ? "AVAILABLE" : "TAKEN");
+}
+`,
+    },
+    {
+      name: "09-namescope-brand-kit/registry-collision-guard.mjs",
+      content: `#!/usr/bin/env node
+const slug = process.argv[2] || "namescope";
+const targets = [
+  ["npm", \`https://registry.npmjs.org/\${slug}\`],
+  ["pypi", \`https://pypi.org/pypi/\${slug}/json\`],
+  ["crates", \`https://crates.io/api/v1/crates/\${slug}\`],
+  ["github", \`https://api.github.com/users/\${slug}\`],
+];
+for (const [k, u] of targets) {
+  const r = await fetch(u, { headers: { "User-Agent": "NameScope-Guard/1.0" } });
+  console.log(k, r.status === 404 ? "OPEN" : "TAKEN");
+}
 `,
     },
   ];
