@@ -56,9 +56,13 @@ export function renderHomePage(baseUrl) {
   <meta property="og:url" content="https://sovereign-ai.psyverse.fun/" />
   <meta property="og:site_name" content="Psyverse" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sovereign-ai.psyverse.fun/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sovereign AI Builder Hub" />
   <meta name="twitter:description" content="6 production x402/MCP tools and the $59 Sovereign AI Builder All-4-Kit Bundle." />
+  <meta name="twitter:image" content="https://sovereign-ai.psyverse.fun/og.png" />
   <meta name="theme-color" content="#070b14" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sovereign AI Builder Hub","url":"https://sovereign-ai.psyverse.fun/","publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}</script>
@@ -254,6 +258,9 @@ export function renderGuidePage(guide, baseUrl) {
   <meta name="description" content="${esc(guide.description)}" />
   <link rel="canonical" href="https://sovereign-ai.psyverse.fun/guides/${esc(guide.slug)}" />
   <meta property="og:site_name" content="Psyverse" />
+  <meta property="og:image" content="https://sovereign-ai.psyverse.fun/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sovereign-ai.psyverse.fun/og.png" />
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
   <style>
