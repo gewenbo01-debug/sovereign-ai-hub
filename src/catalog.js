@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "filingpulse-x402",
+    name: "FilingPulse x402",
+    tagline: "Live SEC EDGAR ASC 606 XBRL 10-K financials, Form 4/144 insider velocity & GLEIF LEI corporate KYB",
+    liveUrl: "https://filingpulse.psyverse.fun",
+    mcpUrl: "https://filingpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/filingpulse-x402",
+    freeEndpoint: "/api/lookup?q=NVDA",
+    paidEndpoint: "/api/company-dossier",
+    paidPriceUsd: 0.02,
+    kitName: "FilingPulse SEC EDGAR + GLEIF KYB Quant Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "pricecraft-x402",
     name: "PriceCraft x402",
     tagline: "SSRF-safe 12-check SaaS pricing page teardown, 3-tier decoy architect & 25-country PPP matrix",

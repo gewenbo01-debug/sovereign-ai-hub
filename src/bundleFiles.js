@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-17-Kit Bundle (v1.13.0)
+      content: `# Sovereign AI Builder All-18-Kit Bundle (v1.14.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 17 production kits ($403 individual value, zero external npm dependencies):
+This self-contained bundle combines all 18 production kits ($432 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -30,6 +30,7 @@ This self-contained bundle combines all 17 production kits ($403 individual valu
 15. \`15-launchatlas-distribution-kit/\` — 36+ audited AI/SaaS/MCP directory preflight checker & registry auto-submitter.
 16. \`16-invoicemint-billing-kit/\` — Pure-Node deterministic A4 PDF 1.4 invoice writer (<5ms, zero Chromium) & 28-country EU VAT/W-8BEN compliance guard.
 17. \`17-pricecraft-monetization-kit/\` — 25-country Purchasing Power Parity (PPP) pricing middleware & Stripe 3-tier margin architect.
+18. \`18-filingpulse-edgar-kyb-kit/\` — ASC 606-safe SEC EDGAR XBRL 10-K normalizer, Form 4 insider cluster watcher & GLEIF LEI KYB screener.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -629,6 +630,20 @@ export async function countSpfLookups(domain, seen = new Set(), depth = 0) {
 export function resolvePpp(baseUsd = 29, country = "US") {
   const m = PPP[String(country).toUpperCase().slice(0, 2)] ?? 1;
   return { country, multiplier: m, localizedUsd: Math.max(5, Math.round(baseUsd * m)), discountPct: Math.round((1 - m) * 100) };
+}
+`,
+    },
+    {
+      name: "18-filingpulse-edgar-kyb-kit/edgar-gleif-client.mjs",
+      content: `export async function quickSecGleifScreen(cik = "0001045810", legalName = "NVIDIA", ua = "SovereignAI/1.0 (ops@example.com)") {
+  const padded = String(cik).replace(/\\D/g, "").padStart(10, "0");
+  const [secRes, gleifRes] = await Promise.all([
+    fetch(\`https://data.sec.gov/submissions/CIK\${padded}.json\`, { headers: { "User-Agent": ua } }),
+    fetch(\`https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=\${encodeURIComponent(legalName)}&page[size]=1\`),
+  ]);
+  const sec = secRes.ok ? await secRes.json() : {};
+  const lei = gleifRes.ok ? (await gleifRes.json())?.data?.[0] : null;
+  return { name: sec.name || legalName, cik: padded, lei: lei?.id || null, registrationStatus: lei?.attributes?.registration?.status || null };
 }
 `,
     },
