@@ -1,0 +1,187 @@
+import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./config.js";
+
+export const LIVE_SUITE = [
+  {
+    id: "mcp-shield-x402",
+    name: "MCP Shield x402",
+    tagline: "12-control MCP tool-poisoning, zero-width injection & SSRF scanner",
+    liveUrl: "https://mcp-shield-x402.vercel.app",
+    mcpUrl: "https://mcp-shield-x402.vercel.app/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/mcp-shield-x402",
+    freeEndpoint: "/api/scan-lite?url=https://payrail-radar.vercel.app/mcp",
+    paidEndpoint: "/api/deep-scan",
+    paidPriceUsd: 0.01,
+    kitName: "MCP Security Hardening Kit",
+    kitPriceUsd: 29,
+  },
+  {
+    id: "x402-launch-kit",
+    name: "x402 LaunchKit",
+    tagline: "10-point x402 & MCP readiness auditor + Bazaar compliance grader",
+    liveUrl: "https://x402-launch-kit-omega.vercel.app",
+    mcpUrl: "https://x402-launch-kit-omega.vercel.app/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/x402-launch-kit",
+    freeEndpoint: "/api/audit-lite?url=https://tokenmargin-radar.vercel.app",
+    paidEndpoint: "/api/audit-deep",
+    paidPriceUsd: 0.01,
+    kitName: "x402 + Remote MCP Launch Kit",
+    kitPriceUsd: 29,
+  },
+  {
+    id: "tokenmargin-radar",
+    name: "TokenMargin Radar",
+    tagline: "12-model LLM pricing simulator, prompt caching & multi-tier router",
+    liveUrl: "https://tokenmargin-radar.vercel.app",
+    mcpUrl: "https://tokenmargin-radar.vercel.app/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/tokenmargin-radar",
+    freeEndpoint: "/api/estimate?model=claude-sonnet-4&inputTokens=100000&outputTokens=20000&cachedRatio=0.7",
+    paidEndpoint: "/api/route-optimize",
+    paidPriceUsd: 0.005,
+    kitName: "TokenMargin Pro Router Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "payrail-radar",
+    name: "PayRail Radar",
+    tagline: "7-rail net take-home margin calculator (Stripe vs MoR vs Base USDC)",
+    liveUrl: "https://payrail-radar.vercel.app",
+    mcpUrl: "https://payrail-radar.vercel.app/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/payrail-radar",
+    freeEndpoint: "/api/compare?amount=29&orders=50",
+    paidEndpoint: "/api/pricing-audit",
+    paidPriceUsd: 0.005,
+    kitName: "PayRail Sovereign Checkout Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "agentread-x402",
+    name: "AgentRead x402",
+    tagline: "SSRF-guarded HTML-to-Markdown extractor & DNS/AI-readiness probe",
+    liveUrl: "https://agentread-x402.vercel.app",
+    mcpUrl: "https://agentread-x402.vercel.app/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/agentread-x402",
+    freeEndpoint: "/api/ai-ready?url=https://payrail-radar.vercel.app",
+    paidEndpoint: "/api/extract",
+    paidPriceUsd: 0.005,
+    kitName: null,
+    kitPriceUsd: 0,
+  },
+  {
+    id: "chainpulse-x402",
+    name: "ChainPulse x402",
+    tagline: "Multi-chain EVM gas oracle, calldata risk decoder & wallet audit",
+    liveUrl: "https://chainpulse-x402.vercel.app",
+    mcpUrl: "https://chainpulse-x402.vercel.app/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/chainpulse-x402",
+    freeEndpoint: "/api/gas?chain=base",
+    paidEndpoint: "/api/wallet-audit",
+    paidPriceUsd: 0.01,
+    kitName: null,
+    kitPriceUsd: 0,
+  },
+];
+
+const RAIL_FEES = {
+  gumroad: { label: "Gumroad (10% + processing)", pct: 0.129, fixedUsd: 0.3 },
+  lemonsqueezy: { label: "Lemon Squeezy (5% + $0.50)", pct: 0.05, fixedUsd: 0.5 },
+  paddle: { label: "Paddle (5% + $0.50)", pct: 0.05, fixedUsd: 0.5 },
+  stripe: { label: "Stripe Standard (2.9% + $0.30)", pct: 0.029, fixedUsd: 0.3 },
+  paypal: { label: "PayPal Cross-border (4.4% + $0.30)", pct: 0.044, fixedUsd: 0.3 },
+  base_usdc: { label: "Direct Base USDC (0% platform cut)", pct: 0, fixedUsd: 0.001 },
+};
+
+export function calculateStackRoi({
+  monthlyGmvUsd = 3000,
+  avgTicketUsd = 29,
+  monthlyInputTokensM = 50,
+  monthlyOutputTokensM = 10,
+  cacheHitRatio = 0.6,
+  currentRail = "gumroad",
+} = {}) {
+  const gmv = Math.max(0, Number(monthlyGmvUsd) || 0);
+  const ticket = Math.max(1, Number(avgTicketUsd) || 29);
+  const orders = gmv / ticket;
+  const rail = RAIL_FEES[currentRail] || RAIL_FEES.gumroad;
+
+  const currentFeeUsd = Number((gmv * rail.pct + orders * rail.fixedUsd).toFixed(2));
+  const blendedSovereignFeeUsd = Number((gmv * 0.3 * 0.039 + orders * 0.3 * 0.3 + orders * 0.7 * 0.001).toFixed(2));
+  const monthlyPaymentSavedUsd = Number(Math.max(0, currentFeeUsd - blendedSovereignFeeUsd).toFixed(2));
+
+  const inM = Math.max(0, Number(monthlyInputTokensM) || 0);
+  const outM = Math.max(0, Number(monthlyOutputTokensM) || 0);
+  const hit = Math.min(0.95, Math.max(0, Number(cacheHitRatio) || 0));
+
+  // Baseline uncached Claude Sonnet 4 ($3/1M in, $15/1M out) vs Tiered (70% Flash $0.15/$0.60 + 30% Cached Sonnet)
+  const uncachedBaselineUsd = Number((inM * 3 + outM * 15).toFixed(2));
+  const tieredInCost =
+    inM * 0.7 * 0.15 + inM * 0.3 * ((1 - hit) * 3 + hit * 0.3);
+  const tieredOutCost = outM * 0.7 * 0.6 + outM * 0.3 * 15;
+  const optimizedLlmUsd = Number((tieredInCost + tieredOutCost).toFixed(2));
+  const monthlyLlmSavedUsd = Number(Math.max(0, uncachedBaselineUsd - optimizedLlmUsd).toFixed(2));
+
+  const totalMonthlySavedUsd = Number((monthlyPaymentSavedUsd + monthlyLlmSavedUsd).toFixed(2));
+  const paybackDays = totalMonthlySavedUsd > 0 ? Number(((PRICING.bundleUsd / totalMonthlySavedUsd) * 30).toFixed(1)) : null;
+
+  return {
+    inputs: {
+      monthlyGmvUsd: gmv,
+      avgTicketUsd: ticket,
+      estimatedOrders: Number(orders.toFixed(1)),
+      monthlyInputTokensM: inM,
+      monthlyOutputTokensM: outM,
+      cacheHitRatio: hit,
+      currentRail: rail.label,
+    },
+    paymentSavings: {
+      currentFeeUsd,
+      sovereignHybridFeeUsd: blendedSovereignFeeUsd,
+      monthlySavedUsd: monthlyPaymentSavedUsd,
+    },
+    llmSavings: {
+      uncachedBaselineUsd,
+      optimizedTieredUsd: optimizedLlmUsd,
+      monthlySavedUsd: monthlyLlmSavedUsd,
+    },
+    summary: {
+      totalMonthlySavedUsd,
+      annualSavedUsd: Number((totalMonthlySavedUsd * 12).toFixed(2)),
+      bundlePriceUsd: PRICING.bundleUsd,
+      paybackDays,
+    },
+    checkout: {
+      usdcWallet: PAY_TO_ADDRESS,
+      paypalUrl: PAYPAL_BUNDLE_URL,
+      paymentPortal: PAYMENT_PORTAL,
+    },
+  };
+}
+
+export function buildFullCatalog(baseUrl) {
+  return {
+    hub: baseUrl,
+    bundle: {
+      sku: "SOVEREIGN-BUNDLE-V1",
+      name: "Sovereign AI Builder All-4-Kit Bundle",
+      priceUsd: PRICING.bundleUsd,
+      individualTotalUsd: PRICING.individualTotalUsd,
+      savingsUsd: PRICING.bundleSavingsUsd,
+      includedKits: [
+        { name: "x402 + Remote MCP Launch Kit", individualUsd: 29, folder: "01-x402-mcp-launch-kit/" },
+        { name: "MCP Security Hardening Kit", individualUsd: 29, folder: "02-mcp-security-hardening-kit/" },
+        { name: "TokenMargin Pro Router Kit", individualUsd: 19, folder: "03-tokenmargin-router-kit/" },
+        { name: "PayRail Sovereign Checkout Kit", individualUsd: 19, folder: "04-payrail-sovereign-kit/" },
+      ],
+      paymentMethods: {
+        cryptoUsdc: {
+          chains: ["base", "polygon", "ethereum"],
+          payTo: PAY_TO_ADDRESS,
+          minUsdc: PRICING.bundleUsd,
+          instantVerifyEndpoint: `${baseUrl}/api/verify-bundle-tx`,
+        },
+        paypal: PAYPAL_BUNDLE_URL,
+        wechatAndAlipay: PAYMENT_PORTAL,
+      },
+    },
+    services: LIVE_SUITE,
+  };
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/sovereign-ai-hub",
+  "title": "Sovereign AI Builder Hub",
+  "description": "6 live x402/MCP tools, AI stack fee & token leakage calculator, and $59 All-4-Kit Bundle.",
+  "version": "1.0.0",
+  "websiteUrl": "https://sovereign-ai-hub.vercel.app",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/sovereign-ai-hub",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://sovereign-ai-hub.vercel.app/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sovereign-ai-hub.vercel.app/mcp"
+    }
+  ]
+}

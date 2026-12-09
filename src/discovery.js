@@ -1,0 +1,157 @@
+import {
+  BASE_USDC_ADDRESS,
+  GUIDE_PAGES,
+  PAYMENT_PORTAL,
+  PAY_TO_ADDRESS,
+  PRICING,
+  SERVICE_NAME,
+  SERVICE_VERSION,
+} from "./config.js";
+import { buildPaymentRequiredBody } from "./x402.js";
+
+export function buildX402Discovery(baseUrl) {
+  const briefUrl = `${baseUrl}/api/stack-brief`;
+  return {
+    version: 2,
+    service: SERVICE_NAME,
+    description:
+      "Unified Sovereign AI Builder Hub: 6 live x402/MCP tools, AI stack fee & token leakage calculator, and $59 All-4-Kit Bundle checkout.",
+    wallet: PAY_TO_ADDRESS,
+    ens: "gewenbo.eth",
+    human_payment_portal: PAYMENT_PORTAL,
+    mcp_endpoint: `${baseUrl}/mcp`,
+    openapi: `${baseUrl}/openapi.json`,
+    resources: [
+      {
+        url: briefUrl,
+        method: "GET",
+        priceUsd: PRICING.stackBriefUsd,
+        network: "eip155:8453",
+        asset: BASE_USDC_ADDRESS,
+        payTo: PAY_TO_ADDRESS,
+        description: "Sovereign AI Stack ROI & rollout blueprint ($0.01 Base USDC).",
+        paymentRequiredSample: buildPaymentRequiredBody({
+          amountAtomic: PRICING.stackBriefAtomic,
+          resourceUrl: briefUrl,
+          description: "Sovereign AI Stack ROI & rollout blueprint ($0.01 Base USDC).",
+        }),
+      },
+    ],
+  };
+}
+
+export function buildOpenApiSpec(baseUrl) {
+  return {
+    openapi: "3.1.0",
+    info: {
+      title: `${SERVICE_NAME} API`,
+      version: SERVICE_VERSION,
+      description:
+        "Catalog of 6 live x402/MCP tools, free AI stack fee & token leakage calculator, and instant Base/Polygon/ETH USDC checkout for the $59 All-4-Kit Bundle.",
+      "x-guidance":
+        "Use FREE GET /api/catalog and POST /api/roi-calc first. Use PAID GET /api/stack-brief ($0.01 Base USDC via x402) for a machine-readable rollout blueprint.",
+      contact: {
+        name: "GeWenbo (gewenbo.eth)",
+        url: PAYMENT_PORTAL,
+      },
+    },
+    servers: [{ url: baseUrl }],
+    paths: {
+      "/api/health": {
+        get: {
+          operationId: "healthCheck",
+          summary: "Service health check",
+          security: [],
+          responses: { "200": { description: "Healthy JSON payload" } },
+        },
+      },
+      "/api/catalog": {
+        get: {
+          operationId: "getSovereignCatalog",
+          summary: "Full catalog of 6 live x402/MCP tools and the $59 All-4-Kit Bundle",
+          security: [],
+          responses: { "200": { description: "Catalog JSON" } },
+        },
+      },
+      "/api/roi-calc": {
+        post: {
+          operationId: "calculateStackRoi",
+          summary: "Calculate monthly payment fee & LLM token leakage",
+          security: [],
+          responses: { "200": { description: "ROI calculation result" } },
+        },
+      },
+      "/api/stack-brief": {
+        get: {
+          operationId: "getPaidStackBrief",
+          summary: "Paid x402 Sovereign AI Stack rollout blueprint ($0.01 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: PRICING.stackBriefUsd, currency: "USD" },
+          },
+          responses: {
+            "200": { description: "Rollout blueprint JSON" },
+            "402": { description: "x402 Payment Required challenge" },
+          },
+        },
+      },
+      "/api/verify-bundle-tx": {
+        post: {
+          operationId: "verifyBundleUsdcOrder",
+          summary: "Verify Base/Polygon/Ethereum >= $59 USDC TX hash and issue instant ZIP download token",
+          security: [],
+          responses: { "200": { description: "Signed download token and ZIP URL" } },
+        },
+      },
+      "/mcp": {
+        post: {
+          operationId: "mcpStreamableHttp",
+          summary: "Streamable HTTP MCP JSON-RPC 2.0 endpoint",
+          security: [],
+          responses: { "200": { description: "JSON-RPC 2.0 response" } },
+        },
+      },
+    },
+  };
+}
+
+export function buildLlmsTxt(baseUrl) {
+  return `# ${SERVICE_NAME}
+> Unified storefront, AI stack fee/token leakage calculator, and $59 All-4-Kit Bundle checkout for indie AI builders.
+
+## Key Links
+- Storefront & Calculator: ${baseUrl}/
+- Full Tool Catalog (JSON): ${baseUrl}/api/catalog
+- Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
+- Paid x402 Stack Brief ($0.01 Base USDC): ${baseUrl}/api/stack-brief
+- MCP Streamable HTTP: ${baseUrl}/mcp
+- OpenAPI 3.1 Spec: ${baseUrl}/openapi.json
+- x402 Discovery: ${baseUrl}/.well-known/x402.json
+- Sovereign Payment Portal: ${PAYMENT_PORTAL}
+`;
+}
+
+export function buildRobotsTxt(baseUrl) {
+  return `User-agent: *
+Allow: /
+
+Sitemap: ${baseUrl}/sitemap.xml
+`;
+}
+
+export function buildSitemapXml(baseUrl) {
+  const urls = ["/", ...GUIDE_PAGES.map((g) => `/guides/${g.slug}`)];
+  const entries = urls
+    .map(
+      (u) => `  <url>
+    <loc>${baseUrl}${u}</loc>
+    <changefreq>weekly</changefreq>
+  </url>`
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`;
+}

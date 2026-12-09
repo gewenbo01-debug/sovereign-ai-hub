@@ -1,0 +1,22 @@
+{
+  "name": "sovereign-ai-hub",
+  "version": "1.0.0",
+  "description": "Unified Storefront, AI Stack ROI Calculator, $59 Sovereign AI Builder All-4-Kit Bundle Checkout & Paid x402/MCP Stack Brief.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "x402",
+    "mcp",
+    "ai-agent",
+    "usdc",
+    "base",
+    "llm-cost-optimization",
+    "payment-rails",
+    "digital-products"
+  ],
+  "license": "MIT"
+}

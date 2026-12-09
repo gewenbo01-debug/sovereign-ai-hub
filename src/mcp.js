@@ -1,0 +1,177 @@
+/**
+ * Streamable HTTP MCP Server (JSON-RPC 2.0) for Sovereign AI Builder Hub.
+ */
+
+import { buildFullCatalog, calculateStackRoi } from "./catalog.js";
+import { PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
+import { buildPaymentRequiredBody, extractPaymentHeader, verifyAndSettleX402 } from "./x402.js";
+
+export const MCP_TOOLS = [
+  {
+    name: "list_sovereign_tools",
+    description:
+      "FREE. List all 6 live Sovereign AI Builder tools, MCP endpoints, x402 paid routes, and the $59 All-4-Kit Bundle manifest.",
+    annotations: {
+      title: "List Sovereign AI Builder Suite",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "calculate_stack_leakage",
+    description:
+      "FREE. Compute monthly payment fee leakage (Gumroad/Stripe/Paddle vs Base USDC) and uncached LLM burn vs tiered routing.",
+    annotations: {
+      title: "Calculate AI Stack Fee & Token Leakage",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: "object",
+      properties: {
+        monthlyGmvUsd: { type: "number", description: "Monthly sales volume in USD" },
+        avgTicketUsd: { type: "number", description: "Average order ticket in USD" },
+        monthlyInputTokensM: { type: "number", description: "Monthly LLM input tokens in millions" },
+        monthlyOutputTokensM: { type: "number", description: "Monthly LLM output tokens in millions" },
+        cacheHitRatio: { type: "number", description: "Prompt cache hit ratio (0 to 0.95)" },
+        currentRail: { type: "string", description: "gumroad | stripe | paddle | lemonsqueezy | paypal" },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "audit_stack_brief",
+    description:
+      "PAID ($0.01 USDC on Base via x402). Generate an executive Sovereign AI Stack ROI & rollout blueprint.",
+    annotations: {
+      title: "Paid Sovereign Stack Rollout Blueprint",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: "object",
+      properties: {
+        monthlyGmvUsd: { type: "number" },
+        monthlyInputTokensM: { type: "number" },
+        monthlyOutputTokensM: { type: "number" },
+        currentRail: { type: "string" },
+      },
+      additionalProperties: false,
+    },
+  },
+];
+
+function okJsonRpc(id, result) {
+  return { status: 200, body: { jsonrpc: "2.0", id: id ?? null, result } };
+}
+
+function errJsonRpc(id, code, message, data = undefined, httpStatus = 200) {
+  return {
+    status: httpStatus,
+    body: {
+      jsonrpc: "2.0",
+      id: id ?? null,
+      error: { code, message, ...(data !== undefined ? { data } : {}) },
+    },
+  };
+}
+
+export async function handleMcpRequest({ body, headers, baseUrl }) {
+  if (!body || typeof body !== "object" || body.jsonrpc !== "2.0" || !body.method) {
+    return errJsonRpc(body?.id, -32600, "Invalid JSON-RPC 2.0 Request", undefined, 400);
+  }
+
+  const { id, method, params } = body;
+
+  if (method === "initialize") {
+    return okJsonRpc(id, {
+      protocolVersion: "2024-11-05",
+      capabilities: { tools: { listChanged: false } },
+      serverInfo: { name: SERVICE_ID, version: SERVICE_VERSION },
+    });
+  }
+
+  if (method === "notifications/initialized" || method === "ping") {
+    return okJsonRpc(id, {});
+  }
+
+  if (method === "tools/list") {
+    return okJsonRpc(id, { tools: MCP_TOOLS });
+  }
+
+  if (method === "tools/call") {
+    const toolName = params?.name;
+    const args = params?.arguments || {};
+    const meta = params?._meta || null;
+
+    if (toolName === "list_sovereign_tools") {
+      const data = buildFullCatalog(baseUrl);
+      return okJsonRpc(id, {
+        content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+        structuredContent: data,
+      });
+    }
+
+    if (toolName === "calculate_stack_leakage") {
+      const data = calculateStackRoi(args);
+      return okJsonRpc(id, {
+        content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+        structuredContent: data,
+      });
+    }
+
+    if (toolName === "audit_stack_brief") {
+      const resourceUrl = `${baseUrl}/api/stack-brief`;
+      const paymentPayload = extractPaymentHeader(headers, meta);
+      if (!paymentPayload) {
+        const reqBody = buildPaymentRequiredBody({
+          amountAtomic: PRICING.stackBriefAtomic,
+          resourceUrl,
+          description: "Sovereign AI Stack ROI & rollout blueprint ($0.01 Base USDC).",
+        });
+        return errJsonRpc(id, 402, "Payment Required ($0.01 USDC on Base via x402)", reqBody, 200);
+      }
+
+      const settled = await verifyAndSettleX402({
+        paymentPayload,
+        amountAtomic: PRICING.stackBriefAtomic,
+        resourceUrl,
+        description: "Sovereign AI Stack ROI & rollout blueprint ($0.01 Base USDC).",
+      });
+
+      if (!settled.ok) {
+        return errJsonRpc(id, 402, `Payment settlement failed: ${settled.reason}`, settled.detail, 200);
+      }
+
+      const roi = calculateStackRoi(args);
+      const data = {
+        ...roi,
+        rolloutSequence: [
+          "1. Run MCP Shield & x402 LaunchKit audit on public endpoints.",
+          "2. Switch routine LLM tasks to Flash/DeepSeek + enable prompt caching.",
+          "3. Add Base USDC direct checkout alongside PayPal to eliminate 10% platform tax.",
+        ],
+        x402_settlement: settled.settlement,
+      };
+      return okJsonRpc(id, {
+        content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+        structuredContent: data,
+      });
+    }
+
+    return errJsonRpc(id, -32601, `Unknown tool: ${toolName}`);
+  }
+
+  return errJsonRpc(id, -32601, `Method not found: ${method}`);
+}
