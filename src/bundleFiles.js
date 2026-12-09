@@ -9,16 +9,17 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-5-Kit Bundle (v1.1.0)
+      content: `# Sovereign AI Builder All-6-Kit Bundle (v1.2.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 5 production kits ($125 individual value, zero external npm dependencies):
+This self-contained bundle combines all 6 production kits ($154 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
 3. \`03-tokenmargin-router-kit/\` — Node.js & Python LLM token cost guard, daily USD circuit breaker, prompt-caching calculator & 12-model matrix.
 4. \`04-payrail-sovereign-kit/\` — 7-rail margin fee comparator + real Base/Polygon/Ethereum/Arbitrum/Optimism ERC-20 USDC/USDT receipt verifier & HMAC-SHA256 license issuer.
 5. \`05-shipguard-hardening-kit/\` — Next.js CSP/HSTS/XFO headers, Vercel \`.env\`/\`.git\` deny rules, Supabase RLS audit SQL & pre-commit secret scanner.
+6. \`06-geopulse-citation-kit/\` — Next.js App Router \`/llms.txt\` route, AI-crawler \`robots.ts\`, Schema.org JSON-LD entity builder & CI GEO gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -317,6 +318,54 @@ for f in $(git diff --cached --name-only --diff-filter=ACM); do
     exit 1
   fi
 done
+`,
+    },
+    {
+      name: "06-geopulse-citation-kit/nextjs-llms-txt-route.ts",
+      content: `// Place at src/app/llms.txt/route.ts
+export const dynamic = "force-static";
+export function GET() {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+  return new Response([
+    "# Product Name",
+    "",
+    "> Concise factual summary for AI search and agent discovery.",
+    "",
+    \`- [Homepage](\${site}/)\`,
+    \`- [Documentation](\${site}/docs)\`,
+  ].join("\\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
+`,
+    },
+    {
+      name: "06-geopulse-citation-kit/ai-crawler-robots.ts",
+      content: `// Explicit allowlist for live AI citation crawlers
+export default function robots() {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+  return {
+    rules: [
+      { userAgent: "*", allow: "/" },
+      { userAgent: "OAI-SearchBot", allow: "/" },
+      { userAgent: "PerplexityBot", allow: "/" },
+      { userAgent: "ClaudeBot", allow: "/" },
+      { userAgent: "GPTBot", allow: "/" },
+    ],
+    sitemap: \`\${site}/sitemap.xml\`,
+  };
+}
+`,
+    },
+    {
+      name: "06-geopulse-citation-kit/ci-geo-gate.mjs",
+      content: `#!/usr/bin/env node
+const base = (process.argv[2] || "").replace(/\\/+$/, "");
+if (!base) process.exit(1);
+const [home, llms] = await Promise.all([fetch(base).then((r) => r.text()), fetch(\`\${base}/llms.txt\`).then((r) => r.text())]);
+if (!home.includes("application/ld+json") || !/^#\\s+/m.test(llms)) {
+  console.error("GEO check failed: missing JSON-LD or /llms.txt");
+  process.exit(1);
+}
+console.log("GEO gate passed:", base);
 `,
     },
   ];

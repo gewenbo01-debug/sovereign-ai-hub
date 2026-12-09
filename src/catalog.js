@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "geopulse-x402",
+    name: "GeoPulse x402",
+    tagline: "Live AI search & GEO auditor (8 crawlers, /llms.txt, JSON-LD, SSR) + auto-fix generator",
+    liveUrl: "https://geopulse.psyverse.fun",
+    mcpUrl: "https://geopulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/geopulse-x402",
+    freeEndpoint: "/api/scan?url=https://sovereign-ai.psyverse.fun",
+    paidEndpoint: "/api/geo-audit",
+    paidPriceUsd: 0.01,
+    kitName: "GeoPulse AI Citation & GEO Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "shipguard-x402",
     name: "ShipGuard x402",
     tagline: "Live .env/.git leak, Supabase service_role JWT & CORS/CSP scanner + SVG badge",
@@ -174,11 +187,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-5-Kit Bundle",
+      name: "Sovereign AI Builder All-6-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "GeoPulse AI Citation & GEO Kit", individualUsd: 29, folder: "06-geopulse-citation-kit/" },
         { name: "ShipGuard Production Hardening Kit", individualUsd: 29, folder: "05-shipguard-hardening-kit/" },
         { name: "x402 + Remote MCP Launch Kit", individualUsd: 29, folder: "01-x402-mcp-launch-kit/" },
         { name: "MCP Security Hardening Kit", individualUsd: 29, folder: "02-mcp-security-hardening-kit/" },
