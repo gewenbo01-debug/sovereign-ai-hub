@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "rivalwatch-x402",
+    name: "RivalWatch x402",
+    tagline: "Live multi-competitor pricing, positioning diff, enterprise gate & trust gap scanner + Markdown sales battlecards",
+    liveUrl: "https://rivalwatch.psyverse.fun",
+    mcpUrl: "https://rivalwatch.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/rivalwatch-x402",
+    freeEndpoint: "/api/compare?rivals=linear.app,asana.com",
+    paidEndpoint: "/api/battlecard",
+    paidPriceUsd: 0.02,
+    kitName: "RivalWatch Multi-Competitor Battlecard Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "leadpulse-x402",
     name: "LeadPulse x402",
     tagline: "Zero-API-key B2B company enrichment, 28-signature tech stack & ATS hiring radar, DoH MX/DMARC, RDAP age & cold-email hooks",
@@ -382,11 +395,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-21-Kit Bundle",
+      name: "Sovereign AI Builder All-22-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "RivalWatch Multi-Competitor Battlecard Kit", individualUsd: 29, folder: "22-rivalwatch-battlecard-kit/" },
         { name: "LeadPulse B2B Enrichment & Outbound Kit", individualUsd: 29, folder: "21-leadpulse-enrichment-kit/" },
         { name: "TaxNexus Global Compliance Kit", individualUsd: 19, folder: "20-taxnexus-compliance-kit/" },
         { name: "ChargebackShield Defense Kit", individualUsd: 29, folder: "19-chargeback-defense-kit/" },

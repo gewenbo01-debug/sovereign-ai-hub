@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-20-Kit Bundle (v1.16.0)
+      content: `# Sovereign AI Builder All-22-Kit Bundle (v1.18.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 20 production kits ($480 individual value, zero external npm dependencies):
+This self-contained bundle combines all 22 production kits ($538 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -33,6 +33,8 @@ This self-contained bundle combines all 20 production kits ($480 individual valu
 18. \`18-filingpulse-edgar-kyb-kit/\` — ASC 606-safe SEC EDGAR XBRL 10-K normalizer, Form 4 insider cluster watcher & GLEIF LEI KYB screener.
 19. \`19-chargeback-defense-kit/\` — Visa CE3.0 eligibility evaluator, Stripe dispute webhook evidence assembler & descriptor audit gate.
 20. \`20-taxnexus-compliance-kit/\` — 51-jurisdiction US economic nexus + EU €0/UK £0 VAT threshold monitor & Stripe Tax vs MoR breakeven router.
+21. \`21-leadpulse-enrichment-kit/\` — Zero-API-key B2B domain stack, ATS hiring, DoH MX/DMARC & cold-email opener probe.
+22. \`22-rivalwatch-battlecard-kit/\` — Multi-competitor live pricing diff, enterprise-gate wedge detector & Markdown battlecard generator.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -688,6 +690,22 @@ export function resolvePpp(baseUsd = 29, country = "US") {
     hasStripe: /js\\.stripe\\.com/i.test(html),
     hasAts: /greenhouse\\.io|lever\\.co|ashbyhq\\.com/i.test(html),
   };
+}
+`,
+    },
+    {
+      name: "22-rivalwatch-battlecard-kit/rival-diff-quick.mjs",
+      content: `import crypto from "node:crypto";
+export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
+  return Promise.all(domains.slice(0, 3).map(async (raw) => {
+    const host = String(raw).replace(/^https?:\\/\\//i, "").split("/")[0].toLowerCase();
+    const res = await fetch(\`https://\${host}/\`, { headers: { "User-Agent": "RivalWatch-Kit/1.0" } });
+    const html = (await res.text()).slice(0, 140000);
+    const prices = [...new Set((html.match(/(?:\\$|€|£)\\s?\\d{1,4}/g) || []).slice(0, 8))];
+    const h1 = (html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)?.[1] || "").replace(/<[^>]+>/g, "").trim();
+    const hash = crypto.createHash("sha256").update(JSON.stringify({ h1, prices })).digest("hex").slice(0, 16);
+    return { domain: host, h1, prices, enterpriseGate: /contact\\s+sales|book\\s+a?\\s*demo/i.test(html), hash };
+  }));
 }
 `,
     },
