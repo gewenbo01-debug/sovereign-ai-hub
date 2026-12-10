@@ -126,13 +126,38 @@ export function extractPaymentHeader(headers, meta = null) {
 }
 
 export async function verifyAndSettleX402({ paymentPayload, amountAtomic, resourceUrl, description }) {
-  const paymentRequirements = buildPaymentRequirements({ amountAtomic, resourceUrl, description });
+  const v2Requirements = buildPaymentRequirements({ amountAtomic, resourceUrl, description });
+  const version = Number(paymentPayload?.x402Version || (paymentPayload?.network === "base" ? 1 : 2));
+  const paymentRequirements =
+    version === 1
+      ? {
+          scheme: "exact",
+          network: "base",
+          maxAmountRequired: String(amountAtomic),
+          resource: resourceUrl,
+          description,
+          mimeType: "application/json",
+          payTo: PAY_TO_ADDRESS,
+          maxTimeoutSeconds: 120,
+          asset: BASE_USDC_ADDRESS,
+          extra: { name: "USD Coin", version: "2" },
+        }
+      : v2Requirements;
+  const normalizedPayload =
+    version === 1
+      ? { ...paymentPayload, x402Version: 1 }
+      : {
+          ...paymentPayload,
+          x402Version: 2,
+          accepted: {
+            ...v2Requirements,
+            ...(paymentPayload?.accepted || {}),
+            amount: String(paymentPayload?.accepted?.amount || v2Requirements.amount),
+          },
+        };
   const body = {
-    x402Version: paymentPayload?.x402Version || 2,
-    paymentPayload: {
-      ...paymentPayload,
-      accepted: paymentPayload?.accepted || paymentRequirements,
-    },
+    x402Version: version,
+    paymentPayload: normalizedPayload,
     paymentRequirements,
   };
 
