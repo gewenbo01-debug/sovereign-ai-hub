@@ -1,4 +1,4 @@
-import { LIVE_SUITE } from "./catalog.js";
+import { LIVE_SUITE, buildMcpClientConfig } from "./catalog.js";
 import { getBundleManifest } from "./txVerifier.js";
 import {
   ENS_NAME,
@@ -108,14 +108,40 @@ export function renderHomePage(baseUrl) {
       <span class="badge">30 Live x402 + MCP Tools · 28 Production Kits · Zero Monthly SaaS Tax</span>
       <h1>Stop Losing $400+/mo on 12% Platform Fees and Uncached AI Loops</h1>
       <p class="lead">
-        Most indie AI builders burn 140 hours building zero-demand products, waste $380/mo feeding raw HTML into LLMs instead of typed JSON, overpay $629/mo on Vercel $0.15/GB egress &amp; AWS NAT Gateway taxes, waste $1,100+/mo on idle H100 GPUs, lose 12.9% on Gumroad, overpay 300+ bps on thin Polymarket CLOB midpoints, risk $500+ swaps on hidden honeypot tokens, pay $1,200/mo for Klue/Crayon CI, burn $349/mo on Clearbit/Apollo B2B data seats, miss EU €0/US state tax traps or overpay MoR cuts, bleed $15+Stripe chargebacks, pay $499/mo for stale KYB/SEC data, underprice Pro SaaS tiers by 40% without PPP, burn $300–$1,500 on dead paid directories, dump 40–70% of cold emails into SPF 10-lookup spam traps, chase fake DeFi farm APYs, sign uncapped MSA/AI-training contracts, ship leaked .env/Supabase keys or hallucinated npm packages, hit taken domain names, fail Stripe/Paddle merchant reviews, stay invisible to ChatGPT Search, and burn 74% extra on uncached Claude/GPT loops, costing $400–$900/mo in hidden margin leakage.
-        After 110 live tests across 25 days and 30 production deployments verified end-to-end, we found the exact failure points—so we open-sourced 30 live diagnostic tools and packaged all 28 drop-in web-extraction, cloud/GPU FinOps, unit-economics, market-validation, prediction-market quant, token-risk, rival-watch, B2B-enrichment, tax-nexus, chargeback-defense, SEC/KYB, pricing-architect, deterministic-invoicing, launch-directory, deliverability, pSEO-directory, treasury, contract-vault, supply-chain, security, compliance, brand, GEO, defense, router, and USDC checkout kits into one $59 bundle ($682 separate value).
+        Most indie AI builders burn $380/mo feeding raw HTML into uncached Opus/Sonnet loops and lose 12.9% on Gumroad, <strong>costing $400–$900/mo in hidden margin leakage</strong>.
+        After 110 live tests across 25 days and 30 production deployments verified end-to-end, we found the exact leakage points — <strong>so</strong> we open-sourced 30 diagnostic MCP/x402 tools and packaged all 28 zero-dependency Node/Python kits ($682 value) into one $59 bundle.
       </p>
+      <div class="grid" style="margin:18px 0 6px;">
+        <div class="card" style="padding:14px 16px;">
+          <strong style="color:#38bdf8;">1. Free Live MCP &amp; CLI ($0)</strong>
+          <p style="font-size:13px;margin:6px 0 0;">Connect all 30 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <strong style="color:#34d399;">2. All-28-Kit Bundle ($59 · Save $623)</strong>
+          <p style="font-size:13px;margin:6px 0 0;">Instant 5-chain USDC/USDT self-checkout ZIP (48 production files) or PayPal $59.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <strong style="color:#fbbf24;">3. 1v1 Architecture Setup ($499 / 2hr)</strong>
+          <p style="font-size:13px;margin:6px 0 0;">Done-for-you x402 + MCP monetization deployment via <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener" style="color:#fbbf24;">psyverse.fun/payment</a>.</p>
+        </div>
+      </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#bundle-checkout">Unlock All 28 Kits ($59 — Save $623)</a>
-        <a class="btn btn-secondary" href="#roi-calculator">Calculate Your Monthly Leakage</a>
+        <a class="btn btn-secondary" href="#mcp-config-builder">Copy Cursor / Claude MCP Config</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
       </div>
+    </section>
+
+    <section id="mcp-config-builder" class="panel">
+      <h2>1-Click MCP Config Builder (Cursor · Claude Desktop · Claude Code)</h2>
+      <p>Pick your client and preset to connect our live zero-auth Streamable HTTP MCP servers in 5 seconds (live API: <code>GET /api/mcp-config</code>):</p>
+      <div class="cta-row" style="margin:0 0 12px;">
+        <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('core','cursor')">Top 7 Core (.cursor/mcp.json)</button>
+        <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('all','cursor')">All 31 Servers (.cursor/mcp.json)</button>
+        <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('core','claude_code')">Claude Code CLI Commands</button>
+        <button class="btn btn-primary" type="button" onclick="copyMcpConfig()">Copy Config</button>
+      </div>
+      <pre id="mcpConfigOut">${esc(JSON.stringify({ mcpServers: buildMcpClientConfig({ baseUrl, tools: "core", client: "cursor" }).mcpServers }, null, 2))}</pre>
     </section>
 
     <section id="roi-calculator" class="panel">
@@ -186,7 +212,7 @@ export function renderHomePage(baseUrl) {
     <section class="panel">
       <h2>Engineering Playbooks &amp; Machine Endpoints</h2>
       <ul>${guideLinks}</ul>
-      <p>Agent endpoints: <a href="/llms.txt">/llms.txt</a> · <a href="/openapi.json">/openapi.json</a> · <a href="/.well-known/x402.json">/.well-known/x402.json</a> · <a href="/api/catalog">/api/catalog</a> · <code>POST /mcp</code> · <code>GET /api/stack-brief</code> ($0.01 Base USDC)</p>
+      <p>Agent endpoints: <a href="/llms.txt">/llms.txt</a> · <a href="/openapi.json">/openapi.json</a> · <a href="/.well-known/agent.json">/.well-known/agent.json</a> · <a href="/.well-known/x402.json">/.well-known/x402.json</a> · <a href="/api/catalog">/api/catalog</a> · <a href="/api/mcp-config">/api/mcp-config</a> · <code>POST /mcp</code> · <code>GET /api/stack-brief</code> ($0.01 Base USDC) · <code>GET /api/starter-pack</code> ($0.50 Base USDC)</p>
     </section>
 
     <footer>
@@ -195,6 +221,25 @@ export function renderHomePage(baseUrl) {
   </div>
 
   <script>
+    async function loadMcpConfig(tools, client) {
+      const el = document.getElementById('mcpConfigOut');
+      el.textContent = 'Generating MCP config...';
+      const res = await fetch('/api/mcp-config?tools=' + encodeURIComponent(tools) + '&client=' + encodeURIComponent(client));
+      const data = await res.json();
+      if (client === 'claude_code') {
+        el.textContent = data.claudeCodeCommands.join('\n');
+      } else {
+        el.textContent = JSON.stringify({ mcpServers: data.mcpServers }, null, 2);
+      }
+    }
+
+    async function copyMcpConfig() {
+      const txt = document.getElementById('mcpConfigOut').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+      }
+    }
+
     async function runCalc() {
       const res = await fetch('/api/roi-calc', {
         method: 'POST',

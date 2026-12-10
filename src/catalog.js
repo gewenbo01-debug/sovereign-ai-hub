@@ -521,3 +521,61 @@ export function buildFullCatalog(baseUrl) {
     services: LIVE_SUITE,
   };
 }
+
+const CORE_FLAGSHIP_IDS = [
+  "schemapulse-x402",
+  "cloudpulse-x402",
+  "shipguard-x402",
+  "mcp-shield-x402",
+  "tokenmargin-radar",
+  "payrail-radar",
+];
+
+/**
+ * Build copy-pasteable MCP client configurations (Cursor / Claude Desktop / Claude Code CLI)
+ * for selected tools or the entire 30-server Sovereign AI Hub suite.
+ */
+export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor" } = {}) {
+  const normalizedTools = String(tools || "core").trim().toLowerCase();
+  const normalizedClient = String(client || "cursor").trim().toLowerCase();
+
+  let selected = [];
+  if (normalizedTools === "all") {
+    selected = LIVE_SUITE;
+  } else if (normalizedTools === "core" || !normalizedTools) {
+    selected = LIVE_SUITE.filter((s) => CORE_FLAGSHIP_IDS.includes(s.id));
+  } else {
+    const requested = new Set(
+      normalizedTools
+        .split(",")
+        .map((id) => id.trim())
+        .filter(Boolean)
+    );
+    selected = LIVE_SUITE.filter((s) => requested.has(s.id));
+    if (selected.length === 0) {
+      selected = LIVE_SUITE.filter((s) => CORE_FLAGSHIP_IDS.includes(s.id));
+    }
+  }
+
+  const mcpServers = {
+    "sovereign-ai-hub": { url: `${baseUrl}/mcp` },
+    ...Object.fromEntries(selected.map((s) => [s.id, { url: s.mcpUrl }])),
+  };
+
+  const claudeCodeCommands = Object.entries(mcpServers).map(
+    ([name, cfg]) => `claude mcp add --transport http ${name} ${cfg.url}`
+  );
+
+  return {
+    ok: true,
+    client: normalizedClient,
+    serverCount: Object.keys(mcpServers).length,
+    configFile:
+      normalizedClient === "claude_desktop"
+        ? "~/Library/Application Support/Claude/claude_desktop_config.json"
+        : ".cursor/mcp.json",
+    mcpServers,
+    claudeCodeCommands,
+    stdioCommand: "npx -y github:gewenbo01-debug/sovereign-ai-hub --stdio",
+  };
+}

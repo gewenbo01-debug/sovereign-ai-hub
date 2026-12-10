@@ -170,11 +170,32 @@ async function runTests() {
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
     assert.ok(homeHtml.includes("Sovereign AI Builder All-28-Kit Bundle"));
+    assert.ok(homeHtml.includes("mcpConfigOut"));
+    assert.ok(homeHtml.includes("1v1 Architecture Setup"));
 
     const mcpDiscovery = await fetch(`${baseUrl}/.well-known/mcp.json`);
     assert.equal(mcpDiscovery.status, 200);
     const mcpDoc = await mcpDiscovery.json();
     assert.equal(mcpDoc.transport, "streamable-http");
+
+    const agentCardRes = await fetch(`${baseUrl}/.well-known/agent.json`);
+    assert.equal(agentCardRes.status, 200);
+    const agentCard = await agentCardRes.json();
+    assert.equal(agentCard.payment.protocol, "x402");
+    assert.ok(agentCard.capabilities.extensions[0].uri.includes("a2a-x402"));
+
+    const agentCardAlias = await fetch(`${baseUrl}/.well-known/agent-card.json`);
+    assert.equal(agentCardAlias.status, 200);
+
+    const mcpCfgCore = await fetch(`${baseUrl}/api/mcp-config?tools=core&client=cursor`);
+    assert.equal(mcpCfgCore.status, 200);
+    const mcpCfgCoreJson = await mcpCfgCore.json();
+    assert.equal(mcpCfgCoreJson.serverCount, 7);
+
+    const mcpCfgAll = await fetch(`${baseUrl}/api/mcp-config?tools=all&client=claude_code`);
+    assert.equal(mcpCfgAll.status, 200);
+    const mcpCfgAllJson = await mcpCfgAll.json();
+    assert.equal(mcpCfgAllJson.serverCount, 31);
 
     const headHome = await fetch(`${baseUrl}/`, { method: "HEAD" });
     assert.equal(headHome.status, 200);

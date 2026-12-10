@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildFullCatalog, calculateStackRoi } from "./catalog.js";
+import { buildFullCatalog, buildMcpClientConfig, calculateStackRoi } from "./catalog.js";
 import { GUIDE_PAGES, PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import {
+  buildAgentCard,
   buildLlmsTxt,
   buildMcpDiscovery,
   buildOpenApiSpec,
@@ -111,6 +112,16 @@ export async function routeRequest(req, res) {
     return sendJson(res, 200, getBundleManifest(), {}, isHead);
   }
 
+  if (pathname === "/api/mcp-config" && method === "GET") {
+    return sendJson(
+      res,
+      200,
+      buildMcpClientConfig({ baseUrl, tools: query.tools, client: query.client }),
+      {},
+      isHead
+    );
+  }
+
   if (pathname === "/api/roi-calc" && rawMethod === "POST") {
     let body = {};
     try {
@@ -131,6 +142,10 @@ export async function routeRequest(req, res) {
 
   if (pathname === "/.well-known/mcp.json" && method === "GET") {
     return sendJson(res, 200, buildMcpDiscovery(baseUrl), {}, isHead);
+  }
+
+  if ((pathname === "/.well-known/agent.json" || pathname === "/.well-known/agent-card.json") && method === "GET") {
+    return sendJson(res, 200, buildAgentCard(baseUrl), {}, isHead);
   }
 
   if (pathname === "/openapi.json" && method === "GET") {
@@ -237,9 +252,7 @@ export async function routeRequest(req, res) {
     }
 
     const catalog = buildFullCatalog(baseUrl);
-    const mcpServers = Object.fromEntries(
-      catalog.services.map((s) => [s.id, { url: s.mcpUrl }])
-    );
+    const { mcpServers } = buildMcpClientConfig({ baseUrl, tools: "all", client: "cursor" });
     const receiptHeader = encodeBase64Json({ success: true, payer: settled.payer, settlement: settled.settlement });
     return sendJson(
       res,

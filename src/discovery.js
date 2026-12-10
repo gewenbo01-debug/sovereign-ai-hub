@@ -97,6 +97,18 @@ export function buildOpenApiSpec(baseUrl) {
           responses: { "200": { description: "ROI calculation result" } },
         },
       },
+      "/api/mcp-config": {
+        get: {
+          operationId: "getMcpClientConfig",
+          summary: "Generate ready-to-paste Cursor / Claude Desktop / Claude Code MCP config for core or all 30 servers",
+          security: [],
+          parameters: [
+            { name: "tools", in: "query", required: false, schema: { type: "string", default: "core" } },
+            { name: "client", in: "query", required: false, schema: { type: "string", default: "cursor" } },
+          ],
+          responses: { "200": { description: "MCP client configuration JSON" } },
+        },
+      },
       "/api/stack-brief": {
         get: {
           operationId: "getPaidStackBrief",
@@ -172,15 +184,68 @@ export function buildLlmsTxt(baseUrl) {
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
+- 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
 - Paid x402 Stack Brief ($0.01 Base USDC): ${baseUrl}/api/stack-brief
 - Paid x402 MCP Starter Pack ($0.50 Base USDC): ${baseUrl}/api/starter-pack
+- A2A Agent Card: ${baseUrl}/.well-known/agent.json
 - MCP Streamable HTTP: ${baseUrl}/mcp
 - MCP Discovery: ${baseUrl}/.well-known/mcp.json
 - OpenAPI 3.1 Spec: ${baseUrl}/openapi.json
 - x402 Discovery: ${baseUrl}/.well-known/x402.json
 - Sovereign Payment Portal: ${PAYMENT_PORTAL}
 `;
+}
+
+export function buildAgentCard(baseUrl) {
+  return {
+    name: SERVICE_NAME,
+    description:
+      "Unified Sovereign AI Builder Hub: 30 live x402/MCP diagnostic tools, free stack leakage & ROI calculator, $0.50 All-30 MCP starter pack, and $59 All-28-Kit Builder Bundle.",
+    url: `${baseUrl}/api/stack-brief`,
+    version: SERVICE_VERSION,
+    provider: {
+      organization: "Psyverse",
+      url: "https://psyverse.fun",
+    },
+    documentationUrl: `${baseUrl}/llms.txt`,
+    capabilities: {
+      streaming: false,
+      pushNotifications: false,
+      extensions: [
+        {
+          uri: "https://github.com/google-agentic-commerce/a2a-x402/blob/main/spec/v0.1",
+          description: "x402 v2 Base USDC micropayments",
+          required: false,
+        },
+      ],
+    },
+    defaultInputModes: ["application/json", "text/plain"],
+    defaultOutputModes: ["application/json"],
+    skills: [
+      {
+        id: "calculate-stack-leakage",
+        name: "AI Stack Fee & LLM Token Leakage Blueprint",
+        description: "Compute monthly payment-rail fee drag, LLM token burn, and prioritized rollout blueprint via Base USDC x402.",
+        tags: ["finops", "llm-routing", "x402", "payment-rails", "roi"],
+        examples: ["monthlyGmvUsd=3000&monthlyInputTokensM=50&currentRail=gumroad"],
+      },
+      {
+        id: "get-mcp-starter-pack",
+        name: "All-30 MCP Client Config Starter Pack",
+        description: "Retrieve a complete Cursor / Claude Desktop configuration bundle for all 30 live Sovereign AI x402 MCP endpoints.",
+        tags: ["mcp", "cursor", "claude", "starter-pack"],
+        examples: ["GET /api/starter-pack"],
+      },
+    ],
+    payment: {
+      protocol: "x402",
+      priceUsd: PRICING.stackBriefUsd,
+      network: "eip155:8453",
+      asset: BASE_USDC_ADDRESS,
+      payTo: PAY_TO_ADDRESS,
+    },
+  };
 }
 
 export function buildRobotsTxt(baseUrl) {
