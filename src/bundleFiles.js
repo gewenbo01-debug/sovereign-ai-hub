@@ -744,5 +744,15 @@ export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
 }
 `,
     },
+    {
+      name: "25-nichepulse-validation-kit/niche-opportunity-scorer.mjs",
+      content: `export function scoreNicheOpportunity({ totalAppRatings = 0, appIncumbentCount = 0, weakIncumbents = 0, hnEngagement = 0, recentHn180d = 0, npmTotal = 0 }) {
+  const demand = Math.min(100, Math.log10(Math.max(1, totalAppRatings) + 1) * 9.5 + Math.log10(Math.max(1, hnEngagement) + 1) * 10.5 + Math.min(20, recentHn180d * 3.2));
+  const saturation = Math.min(100, (appIncumbentCount / 15) * 28 + Math.log10(Math.max(1, npmTotal) + 1) * 9.5);
+  const opp = Math.round(Math.max(5, Math.min(98, 50 + (demand - saturation) * 0.55 + Math.min(15, weakIncumbents * 5))));
+  return { demandScore: Math.round(demand), saturationScore: Math.round(saturation), opportunityScore: opp };
+}
+`,
+    },
   ];
 }

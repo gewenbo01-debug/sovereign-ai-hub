@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "nichepulse-x402",
+    name: "NichePulse x402",
+    tagline: "Zero-API-key market demand & saturation oracle: Apple App Store ratings, Hacker News launch velocity & npm OSS supply ($0.015 Base USDC)",
+    liveUrl: "https://nichepulse.psyverse.fun",
+    mcpUrl: "https://nichepulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/nichepulse-x402",
+    freeEndpoint: "/api/market-quick?query=invoice%20pdf&country=us",
+    paidEndpoint: "/api/market-validate",
+    paidPriceUsd: 0.015,
+    kitName: "NichePulse Market Validation & GTM Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "oddspulse-x402",
     name: "OddsPulse x402",
     tagline: "Real-time Polymarket L2 CLOB slippage, multi-outcome Dutch-book arbitrage, Kalshi spread & resolution-bond APY oracle ($0.015 Base USDC)",
@@ -421,11 +434,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-24-Kit Bundle",
+      name: "Sovereign AI Builder All-25-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "NichePulse Market Validation & GTM Kit", individualUsd: 29, folder: "25-nichepulse-validation-kit/" },
         { name: "OddsPulse Prediction Market Quant & Arb Kit", individualUsd: 29, folder: "24-oddspulse-quant-kit/" },
         { name: "TokenRisk DeFi Bot Pre-Trade Guard Kit", individualUsd: 29, folder: "23-tokenrisk-bot-guard-kit/" },
         { name: "RivalWatch Multi-Competitor Battlecard Kit", individualUsd: 29, folder: "22-rivalwatch-battlecard-kit/" },
