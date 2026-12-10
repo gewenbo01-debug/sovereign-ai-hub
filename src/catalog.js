@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "oddspulse-x402",
+    name: "OddsPulse x402",
+    tagline: "Real-time Polymarket L2 CLOB slippage, multi-outcome Dutch-book arbitrage, Kalshi spread & resolution-bond APY oracle ($0.015 Base USDC)",
+    liveUrl: "https://oddspulse.psyverse.fun",
+    mcpUrl: "https://oddspulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/oddspulse-x402",
+    freeEndpoint: "/api/market-quick?tradeSizeUsd=2500",
+    paidEndpoint: "/api/market-audit",
+    paidPriceUsd: 0.015,
+    kitName: "OddsPulse Quant & Arbitrage Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "tokenrisk-x402",
     name: "TokenRisk x402",
     tagline: "Multi-oracle EVM & Base token honeypot, rug-pull, buy/sell tax, bytecode & DEX liquidity guard ($0.005 Base USDC)",
@@ -408,11 +421,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-23-Kit Bundle",
+      name: "Sovereign AI Builder All-24-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "OddsPulse Prediction Market Quant & Arb Kit", individualUsd: 29, folder: "24-oddspulse-quant-kit/" },
         { name: "TokenRisk DeFi Bot Pre-Trade Guard Kit", individualUsd: 29, folder: "23-tokenrisk-bot-guard-kit/" },
         { name: "RivalWatch Multi-Competitor Battlecard Kit", individualUsd: 29, folder: "22-rivalwatch-battlecard-kit/" },
         { name: "LeadPulse B2B Enrichment & Outbound Kit", individualUsd: 29, folder: "21-leadpulse-enrichment-kit/" },

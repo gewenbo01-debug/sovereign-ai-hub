@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-23-Kit Bundle (v1.19.0)
+      content: `# Sovereign AI Builder All-24-Kit Bundle (v1.20.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 23 production kits ($567 individual value, zero external npm dependencies):
+This self-contained bundle combines all 24 production kits ($596 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -36,6 +36,7 @@ This self-contained bundle combines all 23 production kits ($567 individual valu
 21. \`21-leadpulse-enrichment-kit/\` — Zero-API-key B2B domain stack, ATS hiring, DoH MX/DMARC & cold-email opener probe.
 22. \`22-rivalwatch-battlecard-kit/\` — Multi-competitor live pricing diff, enterprise-gate wedge detector & Markdown battlecard generator.
 23. \`23-tokenrisk-bot-guard-kit/\` — Multi-oracle GoPlus + Honeypot.is + DexScreener + EVM RPC pre-trade rug/honeypot circuit breaker.
+24. \`24-oddspulse-quant-kit/\` — Live Polymarket L2 CLOB slippage simulator, NegRisk Dutch-book overround scanner & resolution-bond APY screener.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -722,6 +723,24 @@ export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
   const lpUsd = (dex?.pairs || []).filter((p) => p.chainId === chain).reduce((s, p) => s + (Number(p.liquidity?.usd) || 0), 0);
   const blocked = g.is_honeypot === "1" || g.owner_change_balance === "1" || lpUsd < minLiquidityUsd;
   return { chain, address: addr, allowSwap: !blocked, sellTaxPct: Number(g.sell_tax || 0) * 100, liquidityUsd: lpUsd };
+}
+`,
+    },
+    {
+      name: "24-oddspulse-quant-kit/oddspulse-clob-arb.mjs",
+      content: `export function simulateClobFill(asks = [], usdBudget = 2500) {
+  const sorted = asks.map((l) => ({ p: Number(l.price), s: Number(l.size) })).filter((l) => l.p > 0 && l.s > 0).sort((a, b) => a.p - b.p);
+  let rem = usdBudget, shares = 0, spent = 0;
+  for (const lvl of sorted) {
+    if (rem <= 0) break;
+    const take = Math.min(rem, lvl.p * lvl.s);
+    shares += take / lvl.p;
+    spent += take;
+    rem -= take;
+  }
+  const bestAsk = sorted[0]?.p ?? 1;
+  const avgPrice = shares > 0 ? spent / shares : bestAsk;
+  return { bestAsk, avgFillPrice: Number(avgPrice.toFixed(4)), slippageBps: Math.max(0, Math.round(((avgPrice - bestAsk) / bestAsk) * 10000)), unfilledUsd: Number(Math.max(0, rem).toFixed(2)) };
 }
 `,
     },
