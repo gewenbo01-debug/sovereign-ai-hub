@@ -1,4 +1,4 @@
-import { LIVE_SUITE, buildMcpClientConfig } from "./catalog.js";
+import { LIVE_SUITE, TOOL_TO_KIT_FOLDER, buildMcpClientConfig, getAdjacentTools } from "./catalog.js";
 import { getBundleManifest } from "./txVerifier.js";
 import {
   ENS_NAME,
@@ -28,6 +28,7 @@ export function renderHomePage(baseUrl) {
         </div>
         <p>${esc(item.tagline)}</p>
         <div class="meta-links">
+          <a href="/tools/${esc(item.id)}">Sandbox &amp; Specs</a>
           <a href="${esc(item.liveUrl)}" target="_blank" rel="noopener">Open Tool</a>
           <a href="${esc(item.liveUrl + item.freeEndpoint)}" target="_blank" rel="noopener">Free Endpoint</a>
           <a href="${esc(item.repoUrl)}" target="_blank" rel="noopener">GitHub</a>
@@ -328,6 +329,200 @@ export function renderGuidePage(guide, baseUrl) {
       <a class="btn" href="/#bundle-checkout">Get the $59 All-28-Kit Bundle</a>
     </div>
   </div>
+</body>
+</html>`;
+}
+
+export function renderToolPage(tool, baseUrl) {
+  const canonicalUrl = `https://sovereign-ai.psyverse.fun/tools/${tool.id}`;
+  const kitFolder = TOOL_TO_KIT_FOLDER[tool.id] || "01-x402-mcp-launch-kit/";
+  const manifest = getBundleManifest();
+  const kitFiles = manifest.files.filter((f) => f.path.startsWith(kitFolder));
+  const kitFileList = kitFiles.length
+    ? kitFiles.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n")
+    : `${kitFolder} (included in All-28-Kit Bundle)`;
+
+  const mcpSnippet = JSON.stringify({ mcpServers: { [tool.id]: { url: tool.mcpUrl } } }, null, 2);
+  const claudeCmd = `claude mcp add --transport http ${tool.id} ${tool.mcpUrl}`;
+  const npxCmd = `npx -y github:gewenbo01-debug/${tool.id}`;
+  const freeLiveUrl = `${tool.liveUrl}${tool.freeEndpoint}`;
+  const paidLiveUrl = `${tool.liveUrl}${tool.paidEndpoint}`;
+  const { prev, next, related } = getAdjacentTools(tool.id);
+  const kitPriceText = tool.kitPriceUsd ? `$${tool.kitPriceUsd}` : "$19-$29";
+
+  const faqs = [
+    {
+      q: `How do I run ${tool.name} for free without an API key?`,
+      a: `Call GET ${freeLiveUrl} directly over HTTPS, connect ${tool.mcpUrl} in Cursor or Claude Code, or run ${npxCmd} locally.`,
+    },
+    {
+      q: `What does the paid x402 endpoint (${tool.paidEndpoint}) cost?`,
+      a: `Each automated x402 call settles $${tool.paidPriceUsd} USDC on Base (eip155:8453) with zero API keys or subscriptions.`,
+    },
+    {
+      q: `What is included in the ${tool.kitName || "production kit"} inside the $59 Sovereign Bundle?`,
+      a: `You get zero-dependency Node.js/Python source modules (${kitFiles.length || 1}+ files in ${kitFolder}) plus all 27 sibling kits (${manifest.totalFiles} files total, $${PRICING.individualTotalUsd} individual value) for $${PRICING.bundleUsd}, saving $${PRICING.bundleSavingsUsd}.`,
+    },
+  ];
+
+  const softwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.name,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Any (HTTP, MCP, Node.js)",
+    url: canonicalUrl,
+    sameAs: [tool.liveUrl, tool.repoUrl],
+    description: tool.tagline,
+    offers: [
+      { "@type": "Offer", name: "Free Live Endpoint & MCP", price: "0", priceCurrency: "USD" },
+      { "@type": "Offer", name: "x402 Per-Call Base USDC", price: String(tool.paidPriceUsd), priceCurrency: "USD" },
+      { "@type": "Offer", name: "Sovereign AI Builder All-28-Kit Bundle", price: String(PRICING.bundleUsd), priceCurrency: "USD" },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  const relatedLinks = related
+    .map((r) => `<a class="btn btn-secondary" href="/tools/${esc(r.id)}">${esc(r.name)}</a>`)
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(tool.name)} — Free Live Sandbox, MCP &amp; x402 API | ${esc(SERVICE_NAME)}</title>
+  <meta name="description" content="${esc(tool.tagline)} Free web sandbox, 1-click Cursor/Claude MCP config, and ${esc(kitPriceText)} source kit included in the $59 All-28-Kit Bundle." />
+  <meta name="author" content="Gewenbo" />
+  <link rel="canonical" href="${esc(canonicalUrl)}" />
+  <meta property="og:title" content="${esc(tool.name)} — Live Sandbox &amp; MCP" />
+  <meta property="og:description" content="${esc(tool.tagline)}" />
+  <meta property="og:url" content="${esc(canonicalUrl)}" />
+  <meta property="og:site_name" content="Psyverse" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sovereign-ai.psyverse.fun/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sovereign-ai.psyverse.fun/og.png" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">${JSON.stringify(softwareSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
+  <style>
+    :root { --bg: #070b14; --card: #0f172a; --ink: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24; --border: #1e293b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 52px 20px 64px; }
+    .hero, .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+    .price-box { border-color: #22c55e66; background: linear-gradient(135deg, #0b1914 0%, #0f172a 100%); }
+    .badge { display: inline-block; background: rgba(56,189,248,0.14); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 0 0 10px; }
+    h2 { font-size: 20px; margin: 0 0 10px; }
+    h3 { font-size: 16px; margin: 0 0 8px; }
+    p { color: var(--muted); margin: 0 0 12px; }
+    .lead { color: #e2e8f0; }
+    a { color: var(--accent); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-size: 14px; }
+    .btn-primary { background: var(--green); color: #052e16; }
+    .btn-secondary { background: #1e293b; color: var(--ink); border: 1px solid #334155; }
+    input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0b1120; color: var(--ink); font-size: 14px; margin-bottom: 10px; }
+    pre { background: #0b1120; border: 1px solid var(--border); padding: 14px; border-radius: 10px; overflow-x: auto; font-size: 13px; color: #cbd5e1; margin: 10px 0 0; }
+    code { color: var(--amber); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="/">← All ${LIVE_SUITE.length} Sovereign AI Tools</a> · <a href="${esc(tool.liveUrl)}" target="_blank" rel="noopener">Standalone App (${esc(tool.liveUrl)})</a></p>
+
+    <section class="hero">
+      <span class="badge">Free Live API + MCP + $${esc(tool.paidPriceUsd)} x402 · Included in $59 Bundle</span>
+      <h1>${esc(tool.name)}</h1>
+      <p class="lead">
+        Blind manual checks cost indie builders $400+/mo in leaked SaaS/LLM margin and failed audits across 25 days and 30 live tests — <strong>so</strong> ${esc(tool.name)} delivers deterministic checks in one HTTP or MCP call: ${esc(tool.tagline)}.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/#bundle-checkout">Unlock All 28 Kits ($59 · Save $623)</a>
+        <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
+        <a class="btn btn-secondary" href="${esc(tool.repoUrl)}" target="_blank" rel="noopener">GitHub Source</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Free Endpoint Sandbox (Zero Auth)</h2>
+      <p>Test <code>${esc(tool.name)}</code> directly from your browser or inspect the paid x402 route (<code>${esc(paidLiveUrl)}</code>, $${esc(tool.paidPriceUsd)} Base USDC):</p>
+      <input id="probeUrl" type="url" value="${esc(freeLiveUrl)}" />
+      <div class="cta-row" style="margin-top:0;">
+        <button class="btn btn-primary" type="button" onclick="runLiveProbe()">Run Live Free Check</button>
+        <a class="btn btn-secondary" href="${esc(freeLiveUrl)}" target="_blank" rel="noopener">Open Raw JSON</a>
+      </div>
+      <pre id="probeOut">Click "Run Live Free Check" to fetch live output from ${esc(tool.liveUrl)}...</pre>
+    </section>
+
+    <section class="panel">
+      <h2>5-Second Cursor, Claude Code &amp; CLI Setup</h2>
+      <p>Paste into <code>.cursor/mcp.json</code> or run in your terminal:</p>
+      <pre>${esc(mcpSnippet)}</pre>
+      <pre>${esc(claudeCmd)}
+${esc(npxCmd)} --help</pre>
+    </section>
+
+    <section class="panel price-box">
+      <h2>Included Source Code: ${esc(tool.kitName || tool.name)} (${esc(kitPriceText)} value → $59 All-28-Kit Bundle)</h2>
+      <p>Instead of paying ${esc(kitPriceText)} for a single standalone module (or $${PRICING.individualTotalUsd} across all 28 kits), unlock this kit plus 27 sibling production kits (${manifest.totalFiles} zero-dependency files) for <strong>$${PRICING.bundleUsd}</strong> via Base/Arbitrum/Polygon/Ethereum/Optimism USDC/USDT or PayPal.</p>
+      <pre>${esc(kitFileList)}</pre>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/#bundle-checkout">Verify Crypto TX &amp; Download ZIP ($59)</a>
+        <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Frequently Asked Questions</h2>
+      ${faqs.map((f) => `<div style="margin-bottom:12px;"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join("")}
+    </section>
+
+    <section class="panel">
+      <h2>Explore Neighboring Tools</h2>
+      <div class="cta-row" style="margin-top:0;">
+        ${prev ? `<a class="btn btn-secondary" href="/tools/${esc(prev.id)}">← ${esc(prev.name)}</a>` : ""}
+        ${next ? `<a class="btn btn-secondary" href="/tools/${esc(next.id)}">${esc(next.name)} →</a>` : ""}
+        ${relatedLinks}
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ALLOWED_ORIGIN = ${JSON.stringify(tool.liveUrl)};
+    async function runLiveProbe() {
+      const el = document.getElementById('probeOut');
+      const target = document.getElementById('probeUrl').value.trim();
+      if (!target.startsWith(ALLOWED_ORIGIN)) {
+        el.textContent = 'URL must stay on ' + ALLOWED_ORIGIN;
+        return;
+      }
+      el.textContent = 'Querying ' + target + ' ...';
+      try {
+        const res = await fetch(target);
+        const text = await res.text();
+        try {
+          el.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+          el.textContent = text;
+        }
+      } catch (err) {
+        el.textContent = 'Request failed: ' + err.message;
+      }
+    }
+  </script>
 </body>
 </html>`;
 }

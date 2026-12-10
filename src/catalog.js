@@ -579,3 +579,50 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
     stdioCommand: "npx -y github:gewenbo01-debug/sovereign-ai-hub --stdio",
   };
 }
+
+export const TOOL_TO_KIT_FOLDER = {
+  "schemapulse-x402": "28-schemapulse-extraction-kit/",
+  "cloudpulse-x402": "27-cloudpulse-infra-kit/",
+  "offerpulse-x402": "26-offerpulse-economics-kit/",
+  "nichepulse-x402": "25-nichepulse-validation-kit/",
+  "oddspulse-x402": "24-oddspulse-quant-kit/",
+  "tokenrisk-x402": "23-tokenrisk-bot-guard-kit/",
+  "rivalwatch-x402": "22-rivalwatch-battlecard-kit/",
+  "leadpulse-x402": "21-leadpulse-enrichment-kit/",
+  "taxnexus-x402": "20-taxnexus-compliance-kit/",
+  "chargeback-shield-x402": "19-chargeback-defense-kit/",
+  "filingpulse-x402": "18-filingpulse-edgar-kyb-kit/",
+  "pricecraft-x402": "17-pricecraft-monetization-kit/",
+  "invoicemint-x402": "16-invoicemint-billing-kit/",
+  "launchatlas-x402": "15-launchatlas-distribution-kit/",
+  "mailpulse-x402": "14-mailpulse-deliverability-kit/",
+  "saasstack-radar": "13-saasstack-pseo-kit/",
+  "yieldpulse-x402": "12-yieldpulse-treasury-kit/",
+  "clauseradar-x402": "11-clauseradar-contract-vault/",
+  "depguard-x402": "10-depguard-supplychain-kit/",
+  "namescope-x402": "09-namescope-brand-kit/",
+  "skillguard-x402": "08-skillguard-hardening-kit/",
+  "policypulse-x402": "07-policypulse-merchant-kit/",
+  "geopulse-x402": "06-geopulse-citation-kit/",
+  "shipguard-x402": "05-shipguard-hardening-kit/",
+  "payrail-radar": "04-payrail-sovereign-kit/",
+  "tokenmargin-radar": "03-tokenmargin-router-kit/",
+  "mcp-shield-x402": "02-mcp-security-hardening-kit/",
+  "x402-launch-kit": "01-x402-mcp-launch-kit/",
+  "agentread-x402": "01-x402-mcp-launch-kit/",
+  "chainpulse-x402": "01-x402-mcp-launch-kit/",
+};
+
+export function findToolById(id) {
+  const clean = String(id || "").trim().toLowerCase();
+  return LIVE_SUITE.find((t) => t.id === clean) || null;
+}
+
+export function getAdjacentTools(id) {
+  const idx = LIVE_SUITE.findIndex((t) => t.id === id);
+  if (idx === -1) return { prev: null, next: null, related: LIVE_SUITE.slice(0, 4) };
+  const prev = LIVE_SUITE[(idx - 1 + LIVE_SUITE.length) % LIVE_SUITE.length];
+  const next = LIVE_SUITE[(idx + 1) % LIVE_SUITE.length];
+  const related = LIVE_SUITE.filter((t) => t.id !== id).slice(0, 4);
+  return { prev, next, related };
+}

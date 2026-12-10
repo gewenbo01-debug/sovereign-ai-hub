@@ -1,3 +1,4 @@
+import { LIVE_SUITE } from "./catalog.js";
 import {
   BASE_USDC_ADDRESS,
   GUIDE_PAGES,
@@ -179,11 +180,12 @@ export function buildMcpDiscovery(baseUrl) {
 
 export function buildLlmsTxt(baseUrl) {
   return `# ${SERVICE_NAME}
-> Unified storefront, AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-28-Kit Bundle checkout ($682 value) for indie AI builders.
+> Unified storefront, 30 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-28-Kit Bundle checkout ($682 value) for indie AI builders.
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
+- Programmatic Tool Pages (30 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
 - 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
 - Paid x402 Stack Brief ($0.01 Base USDC): ${baseUrl}/api/stack-brief
@@ -193,6 +195,7 @@ export function buildLlmsTxt(baseUrl) {
 - MCP Discovery: ${baseUrl}/.well-known/mcp.json
 - OpenAPI 3.1 Spec: ${baseUrl}/openapi.json
 - x402 Discovery: ${baseUrl}/.well-known/x402.json
+- Sitemap XML: ${baseUrl}/sitemap.xml
 - Sovereign Payment Portal: ${PAYMENT_PORTAL}
 `;
 }
@@ -257,7 +260,11 @@ Sitemap: ${baseUrl}/sitemap.xml
 }
 
 export function buildSitemapXml(baseUrl) {
-  const urls = ["/", ...GUIDE_PAGES.map((g) => `/guides/${g.slug}`)];
+  const urls = [
+    "/",
+    ...GUIDE_PAGES.map((g) => `/guides/${g.slug}`),
+    ...LIVE_SUITE.map((t) => `/tools/${t.id}`),
+  ];
   const entries = urls
     .map(
       (u) => `  <url>

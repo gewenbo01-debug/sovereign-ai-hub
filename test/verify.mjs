@@ -216,6 +216,29 @@ async function runTests() {
     const body402 = await brief402.json();
     assert.equal(body402.x402Version, 2);
     assert.equal(body402.accepts[0].payTo, PAY_TO_ADDRESS);
+    assert.ok(body402.human_fallback.note.includes("All-28-Kit Bundle"));
+
+    // Programmatic SEO tool sandbox pages & sitemap
+    const toolPageRes = await fetch(`${baseUrl}/tools/mcp-shield-x402`);
+    assert.equal(toolPageRes.status, 200);
+    const toolPageHtml = await toolPageRes.text();
+    assert.ok(toolPageHtml.includes("SoftwareApplication"));
+    assert.ok(toolPageHtml.includes("FAQPage"));
+    assert.ok(toolPageHtml.includes("02-mcp-security-hardening-kit/mcp-sanitizer.mjs"));
+    assert.ok(toolPageHtml.includes("dashboard.psyverse.fun/tracker.js"));
+
+    const toolHeadRes = await fetch(`${baseUrl}/tools/schemapulse-x402`, { method: "HEAD" });
+    assert.equal(toolHeadRes.status, 200);
+
+    const toolMissingRes = await fetch(`${baseUrl}/tools/nonexistent-tool`);
+    assert.equal(toolMissingRes.status, 404);
+
+    const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
+    assert.equal(sitemapRes.status, 200);
+    const sitemapXml = await sitemapRes.text();
+    assert.ok(sitemapXml.includes("/tools/schemapulse-x402"));
+    assert.ok(sitemapXml.includes("/tools/chainpulse-x402"));
+    assert.equal((sitemapXml.match(/<url>/g) || []).length, 34);
 
     const starter402 = await fetch(`${baseUrl}/api/starter-pack`);
     assert.equal(starter402.status, 402);

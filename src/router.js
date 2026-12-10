@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildFullCatalog, buildMcpClientConfig, calculateStackRoi } from "./catalog.js";
+import { buildFullCatalog, buildMcpClientConfig, calculateStackRoi, findToolById } from "./catalog.js";
 import { GUIDE_PAGES, PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import {
   buildAgentCard,
@@ -13,7 +13,7 @@ import {
   buildX402Discovery,
 } from "./discovery.js";
 import { handleMcpRequest } from "./mcp.js";
-import { renderGuidePage, renderHomePage } from "./pages.js";
+import { renderGuidePage, renderHomePage, renderToolPage } from "./pages.js";
 import {
   buildZipBuffer,
   getBundleManifest,
@@ -89,6 +89,15 @@ export async function routeRequest(req, res) {
 
   if (pathname === "/og.png" && method === "GET" && fs.existsSync(OG_IMAGE_PATH)) {
     return send(res, 200, "image/png", fs.readFileSync(OG_IMAGE_PATH), {}, isHead);
+  }
+
+  if (pathname.startsWith("/tools/") && method === "GET") {
+    const slug = pathname.replace("/tools/", "").replace(/\/+$/, "");
+    const tool = findToolById(slug);
+    if (!tool) {
+      return sendJson(res, 404, { error: "Tool not found" }, {}, isHead);
+    }
+    return send(res, 200, "text/html; charset=utf-8", renderToolPage(tool, baseUrl), {}, isHead);
   }
 
   if (pathname.startsWith("/guides/") && method === "GET") {
