@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-24-Kit Bundle (v1.20.0)
+      content: `# Sovereign AI Builder All-26-Kit Bundle (v1.22.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 24 production kits ($596 individual value, zero external npm dependencies):
+This self-contained bundle combines all 26 production kits ($644 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -36,7 +36,8 @@ This self-contained bundle combines all 24 production kits ($596 individual valu
 21. \`21-leadpulse-enrichment-kit/\` — Zero-API-key B2B domain stack, ATS hiring, DoH MX/DMARC & cold-email opener probe.
 22. \`22-rivalwatch-battlecard-kit/\` — Multi-competitor live pricing diff, enterprise-gate wedge detector & Markdown battlecard generator.
 23. \`23-tokenrisk-bot-guard-kit/\` — Multi-oracle GoPlus + Honeypot.is + DexScreener + EVM RPC pre-trade rug/honeypot circuit breaker.
-24. \`24-oddspulse-quant-kit/\` — Live Polymarket L2 CLOB slippage simulator, NegRisk Dutch-book overround scanner & resolution-bond APY screener.
+25. \`25-nichepulse-validation-kit/\` — App Store ratings, Hacker News velocity & npm saturation validation engine.
+26. \`26-offerpulse-economics-kit/\` — Break-Even ROAS, flat-discount vs value-bundle math, SaaS LTV/CAC cohort & Copy Bias Gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -751,6 +752,17 @@ export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
   const saturation = Math.min(100, (appIncumbentCount / 15) * 28 + Math.log10(Math.max(1, npmTotal) + 1) * 9.5);
   const opp = Math.round(Math.max(5, Math.min(98, 50 + (demand - saturation) * 0.55 + Math.min(15, weakIncumbents * 5))));
   return { demandScore: Math.round(demand), saturationScore: Math.round(saturation), opportunityScore: opp };
+}
+`,
+    },
+    {
+      name: "26-offerpulse-economics-kit/offerpulse-roas-guard.mjs",
+      content: `export function evaluateOfferMargin({ price, cogs = 0, shipping = 0, discountPct = 0, bonusCost = 0, bundleQty = 1, bundleShipping = null, pctFee = 0.029, fixedFee = 0.3 }) {
+  const gross = Math.round(price * bundleQty * (1 - discountPct / 100) * 100) / 100;
+  const totalCost = Math.round((cogs * bundleQty + bonusCost + (bundleShipping ?? shipping * bundleQty)) * 100) / 100;
+  const fee = Math.round((gross * pctFee + (gross > 0 ? fixedFee : 0)) * 100) / 100;
+  const profit = Math.round((gross - totalCost - fee) * 100) / 100;
+  return { grossRevenue: gross, paymentFee: fee, contributionProfit: profit, breakevenRoas: profit > 0 ? Math.round((gross / profit) * 100) / 100 : null };
 }
 `,
     },

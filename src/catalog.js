@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "offerpulse-x402",
+    name: "OfferPulse x402",
+    tagline: "Deterministic Unit Economics, Break-Even ROAS, Value-Stack Bundle Optimizer & Copy Bias Gate ($0.01 Base USDC)",
+    liveUrl: "https://offerpulse.psyverse.fun",
+    mcpUrl: "https://offerpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/offerpulse-x402",
+    freeEndpoint: "/api/simulate?price=79&cogs=22&shipping=8&discountPct=25&bundleQty=2",
+    paidEndpoint: "/api/offer-stress-test",
+    paidPriceUsd: 0.01,
+    kitName: "OfferPulse Unit Economics & ROAS Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "nichepulse-x402",
     name: "NichePulse x402",
     tagline: "Zero-API-key market demand & saturation oracle: Apple App Store ratings, Hacker News launch velocity & npm OSS supply ($0.015 Base USDC)",
@@ -434,11 +447,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-25-Kit Bundle",
+      name: "Sovereign AI Builder All-26-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "OfferPulse Unit Economics & ROAS Kit", individualUsd: 19, folder: "26-offerpulse-economics-kit/" },
         { name: "NichePulse Market Validation & GTM Kit", individualUsd: 29, folder: "25-nichepulse-validation-kit/" },
         { name: "OddsPulse Prediction Market Quant & Arb Kit", individualUsd: 29, folder: "24-oddspulse-quant-kit/" },
         { name: "TokenRisk DeFi Bot Pre-Trade Guard Kit", individualUsd: 29, folder: "23-tokenrisk-bot-guard-kit/" },
