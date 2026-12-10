@@ -110,6 +110,14 @@ export function buildOpenApiSpec(baseUrl) {
           responses: { "200": { description: "MCP client configuration JSON" } },
         },
       },
+      "/api/download-sample": {
+        get: {
+          operationId: "downloadStarterSampleZip",
+          summary: "Free runnable 6-file Sovereign AI Builder starter sample ZIP (0 external deps)",
+          security: [],
+          responses: { "200": { description: "ZIP archive (sovereign-ai-starter-sample-v1.0.zip)" } },
+        },
+      },
       "/api/stack-brief": {
         get: {
           operationId: "getPaidStackBrief",
@@ -187,6 +195,7 @@ export function buildLlmsTxt(baseUrl) {
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
 - Programmatic Tool Pages (30 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
 - 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
+- Free Runnable 6-File Sample ZIP (GET): ${baseUrl}/api/download-sample
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
 - Paid x402 Stack Brief ($0.01 Base USDC): ${baseUrl}/api/stack-brief
 - Paid x402 MCP Starter Pack ($0.50 Base USDC): ${baseUrl}/api/starter-pack

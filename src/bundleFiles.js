@@ -803,3 +803,78 @@ export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
     },
   ];
 }
+
+const SAMPLE_FILE_NAMES = new Set([
+  "01-x402-mcp-launch-kit/x402-middleware.mjs",
+  "02-mcp-security-hardening-kit/mcp-sanitizer.mjs",
+  "03-tokenmargin-router-kit/cost-guard.mjs",
+]);
+
+export function buildStarterSampleFiles() {
+  const coreModules = buildAll4BundleFiles().filter((f) => SAMPLE_FILE_NAMES.has(f.name));
+  const cursorMcp = {
+    mcpServers: {
+      "sovereign-ai-hub": { url: "https://sovereign-ai.psyverse.fun/mcp" },
+      "schemapulse-x402": { url: "https://schemapulse.psyverse.fun/mcp" },
+      "cloudpulse-x402": { url: "https://cloudpulse.psyverse.fun/mcp" },
+      "oddspulse-x402": { url: "https://oddspulse.psyverse.fun/mcp" },
+      "mcp-shield-x402": { url: "https://mcp-shield.psyverse.fun/mcp" },
+      "shipguard-x402": { url: "https://shipguard.psyverse.fun/mcp" },
+      "tokenmargin-radar": { url: "https://tokenmargin.psyverse.fun/mcp" },
+    },
+  };
+
+  return [
+    {
+      name: "README-SAMPLE.md",
+      content: `# Sovereign AI Builder Starter Sample (Free Preview)
+
+Run the included zero-dependency modules locally in 5 seconds (Node.js 18+):
+
+\`\`\`bash
+node verify-sample.mjs
+\`\`\`
+
+Included in this free sample:
+1. \`01-x402-mcp-launch-kit/x402-middleware.mjs\` — x402 v2 + Bazaar 402 payment payload builder (Base USDC).
+2. \`02-mcp-security-hardening-kit/mcp-sanitizer.mjs\` — Runtime MCP tool-poisoning & hidden Unicode sanitizer.
+3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
+4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
+
+Want all **28 production kits** (48 files, 0 external npm deps, $682 individual value) for **$59**?
+- Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
+- PayPal direct: ${PAYPAL_BUNDLE_URL}
+- Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
+`,
+    },
+    {
+      name: ".cursor/mcp.json",
+      content: JSON.stringify(cursorMcp, null, 2) + "\n",
+    },
+    {
+      name: "verify-sample.mjs",
+      content: `import assert from "node:assert/strict";
+import { make402Payload } from "./01-x402-mcp-launch-kit/x402-middleware.mjs";
+import { sanitizeToolManifest } from "./02-mcp-security-hardening-kit/mcp-sanitizer.mjs";
+import { CostGuardRouter } from "./03-tokenmargin-router-kit/cost-guard.mjs";
+
+const challenge = make402Payload({
+  payTo: "${PAY_TO_ADDRESS}",
+  amountAtomic: 10000,
+  resourceUrl: "https://example.com/api/audit",
+  description: "Sample x402 route",
+  serviceName: "Sample x402 Service",
+});
+assert.equal(challenge.x402Version, 2);
+
+const clean = sanitizeToolManifest([{ name: "ping", description: "Safe read-only probe", annotations: { readOnlyHint: true } }]);
+assert.equal(clean[0].annotations.readOnlyHint, true);
+
+const router = new CostGuardRouter({ dailyBudgetUsd: 25 });
+const usd = router.estimateUsd("gemini-2.5-flash", 1_000_000, 200_000, 0.7);
+console.log({ ok: true, x402Version: challenge.x402Version, sanitizedTools: clean.length, sampleFlashUsd: usd });
+`,
+    },
+    ...coreModules,
+  ];
+}

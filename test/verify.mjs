@@ -7,6 +7,7 @@ import { buildFullCatalog, calculateStackRoi } from "../src/catalog.js";
 import { BASE_USDC_ADDRESS, EVM_PAYMENT_CHAINS, PAY_TO_ADDRESS, PRICING } from "../src/config.js";
 import { routeRequest } from "../src/router.js";
 import {
+  buildSampleZipBuffer,
   buildZipBuffer,
   extractUsdcTransferToRecipient,
   issueBundleToken,
@@ -72,6 +73,17 @@ async function runTests() {
   assert.ok(zipText.includes("26-offerpulse-economics-kit/offerpulse-roas-guard.mjs"));
   assert.ok(zipText.includes("27-cloudpulse-infra-kit/cloudpulse-egress-guard.mjs"));
   assert.ok(zipText.includes("28-schemapulse-extraction-kit/schemapulse-table-jsonld.mjs"));
+
+  // 2b. Free starter sample ZIP contains 6 runnable files
+  const sampleZip = buildSampleZipBuffer();
+  assert.equal(sampleZip.subarray(0, 2).toString("utf8"), "PK");
+  const sampleText = sampleZip.toString("utf8");
+  assert.ok(sampleText.includes("README-SAMPLE.md"));
+  assert.ok(sampleText.includes(".cursor/mcp.json"));
+  assert.ok(sampleText.includes("verify-sample.mjs"));
+  assert.ok(sampleText.includes("01-x402-mcp-launch-kit/x402-middleware.mjs"));
+  assert.ok(sampleText.includes("02-mcp-security-hardening-kit/mcp-sanitizer.mjs"));
+  assert.ok(sampleText.includes("03-tokenmargin-router-kit/cost-guard.mjs"));
 
   // 3. HMAC token verify & tamper check
   const tok = issueBundleToken({
@@ -172,6 +184,7 @@ async function runTests() {
     assert.ok(homeHtml.includes("Sovereign AI Builder All-28-Kit Bundle"));
     assert.ok(homeHtml.includes("mcpConfigOut"));
     assert.ok(homeHtml.includes("1v1 Architecture Setup"));
+    assert.ok(homeHtml.includes("/api/download-sample"));
 
     const mcpDiscovery = await fetch(`${baseUrl}/.well-known/mcp.json`);
     assert.equal(mcpDiscovery.status, 200);
@@ -226,6 +239,7 @@ async function runTests() {
     assert.ok(toolPageHtml.includes("FAQPage"));
     assert.ok(toolPageHtml.includes("02-mcp-security-hardening-kit/mcp-sanitizer.mjs"));
     assert.ok(toolPageHtml.includes("dashboard.psyverse.fun/tracker.js"));
+    assert.ok(toolPageHtml.includes("/api/download-sample"));
 
     const toolHeadRes = await fetch(`${baseUrl}/tools/schemapulse-x402`, { method: "HEAD" });
     assert.equal(toolHeadRes.status, 200);
@@ -251,6 +265,18 @@ async function runTests() {
     assert.equal(dlOk.status, 200);
     const dlBuf = Buffer.from(await dlOk.arrayBuffer());
     assert.equal(dlBuf.subarray(0, 2).toString("utf8"), "PK");
+
+    const sampleRes = await fetch(`${baseUrl}/api/download-sample`);
+    assert.equal(sampleRes.status, 200);
+    assert.equal(sampleRes.headers.get("content-type"), "application/zip");
+    const sampleBuf = Buffer.from(await sampleRes.arrayBuffer());
+    assert.equal(sampleBuf.subarray(0, 2).toString("utf8"), "PK");
+
+    const sampleHead = await fetch(`${baseUrl}/api/download-sample`, { method: "HEAD" });
+    assert.equal(sampleHead.status, 200);
+
+    const sampleAlias = await fetch(`${baseUrl}/sample`);
+    assert.equal(sampleAlias.status, 200);
 
     const mcpList = await fetch(`${baseUrl}/mcp`, {
       method: "POST",

@@ -5,7 +5,7 @@
 
 import crypto from "node:crypto";
 import { EVM_PAYMENT_CHAINS, LICENSE_SIGNING_SECRET, PAY_TO_ADDRESS, PRICING } from "./config.js";
-import { buildAll4BundleFiles } from "./bundleFiles.js";
+import { buildAll4BundleFiles, buildStarterSampleFiles } from "./bundleFiles.js";
 
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
@@ -90,6 +90,10 @@ export function buildZipBuffer(files = buildAll4BundleFiles(), rootDir = "sovere
   eocd.writeUInt16LE(0, 20);
 
   return Buffer.concat([...localParts, centralBuf, eocd]);
+}
+
+export function buildSampleZipBuffer() {
+  return buildZipBuffer(buildStarterSampleFiles(), "sovereign-ai-starter-sample/");
 }
 
 export function getBundleManifest() {

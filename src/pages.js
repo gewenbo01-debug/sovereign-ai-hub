@@ -128,6 +128,7 @@ export function renderHomePage(baseUrl) {
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#bundle-checkout">Unlock All 28 Kits ($59 — Save $623)</a>
+        <a class="btn btn-secondary" href="/api/download-sample">Download Free Sample ZIP (6 Files)</a>
         <a class="btn btn-secondary" href="#mcp-config-builder">Copy Cursor / Claude MCP Config</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
       </div>
@@ -185,10 +186,12 @@ export function renderHomePage(baseUrl) {
         <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect included production files (${getBundleManifest().totalFiles} files · ${getBundleManifest().totalLines} lines · 0 external npm deps)</summary>
         <pre style="margin-top:10px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
       </details>
-      <div class="cta-row" style="margin-bottom:18px;">
+      <div class="cta-row" style="margin-bottom:14px;">
         <a class="btn btn-primary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
+        <a class="btn btn-secondary" href="/api/download-sample">Test Free 6-File Sample ZIP First</a>
         <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
       </div>
+      <p style="font-size:13px;"><strong>Verified Live Proof:</strong> Official MCP Registry (31 active servers) · PayAPI Market (Base USDC settlement-verified) · 0 external npm deps. PayPal / WeChat / Alipay buyers receive the ZIP link immediately via <code>gewenbo888@gmail.com</code> or <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">psyverse.fun/payment</a>.</p>
       <p><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.bundleUsd} USDC or USDT</code> on <strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Ethereum</strong>, or <strong>Optimism</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
       <div class="form-grid">
         <div>
@@ -400,7 +403,7 @@ export function renderToolPage(tool, baseUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(tool.name)} — Free Live Sandbox, MCP &amp; x402 API | ${esc(SERVICE_NAME)}</title>
+  <title>Cut $400+/mo Leakage: ${esc(tool.name)} — Free Live Sandbox, MCP &amp; x402 API | ${esc(SERVICE_NAME)}</title>
   <meta name="description" content="${esc(tool.tagline)} Free web sandbox, 1-click Cursor/Claude MCP config, and ${esc(kitPriceText)} source kit included in the $59 All-28-Kit Bundle." />
   <meta name="author" content="Gewenbo" />
   <link rel="canonical" href="${esc(canonicalUrl)}" />
@@ -451,6 +454,7 @@ export function renderToolPage(tool, baseUrl) {
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/#bundle-checkout">Unlock All 28 Kits ($59 · Save $623)</a>
+        <a class="btn btn-secondary" href="/api/download-sample">Download Free Sample ZIP</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
         <a class="btn btn-secondary" href="${esc(tool.repoUrl)}" target="_blank" rel="noopener">GitHub Source</a>
       </div>
@@ -481,6 +485,7 @@ ${esc(npxCmd)} --help</pre>
       <pre>${esc(kitFileList)}</pre>
       <div class="cta-row">
         <a class="btn btn-primary" href="/#bundle-checkout">Verify Crypto TX &amp; Download ZIP ($59)</a>
+        <a class="btn btn-secondary" href="/api/download-sample">Test Free Sample ZIP</a>
         <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
       </div>
     </section>

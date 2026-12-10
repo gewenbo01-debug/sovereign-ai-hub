@@ -15,6 +15,7 @@ import {
 import { handleMcpRequest } from "./mcp.js";
 import { renderGuidePage, renderHomePage, renderToolPage } from "./pages.js";
 import {
+  buildSampleZipBuffer,
   buildZipBuffer,
   getBundleManifest,
   verifyBundleToken,
@@ -323,6 +324,21 @@ export async function routeRequest(req, res) {
       "application/zip",
       zipBuf,
       { "Content-Disposition": 'attachment; filename="sovereign-ai-builder-bundle-v1.0.zip"' },
+      isHead
+    );
+  }
+
+  if ((pathname === "/api/download-sample" || pathname === "/sample") && method === "GET") {
+    const zipBuf = buildSampleZipBuffer();
+    return send(
+      res,
+      200,
+      "application/zip",
+      zipBuf,
+      {
+        "Content-Disposition": 'attachment; filename="sovereign-ai-starter-sample-v1.0.zip"',
+        "Cache-Control": "public, max-age=300",
+      },
       isHead
     );
   }
