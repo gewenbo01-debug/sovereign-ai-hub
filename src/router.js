@@ -174,9 +174,17 @@ export async function routeRequest(req, res) {
     return send(res, 200, "application/xml; charset=utf-8", buildSitemapXml(baseUrl), {}, isHead);
   }
 
-  if (pathname === "/api/stack-brief" && method === "GET") {
+  if (pathname === "/api/stack-brief" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/stack-brief`;
     const description = "Sovereign AI Stack ROI & rollout blueprint ($0.01 Base USDC).";
+    let bodyParams = {};
+    if (rawMethod === "POST") {
+      try {
+        bodyParams = await readJsonBody(req);
+      } catch {
+        bodyParams = {};
+      }
+    }
     const paymentPayload = extractPaymentHeader(req.headers);
 
     if (!paymentPayload) {
@@ -208,7 +216,7 @@ export async function routeRequest(req, res) {
       return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
     }
 
-    const roi = calculateStackRoi(query);
+    const roi = calculateStackRoi({ ...query, ...bodyParams });
     const receiptHeader = encodeBase64Json({ success: true, payer: settled.payer, settlement: settled.settlement });
     return sendJson(
       res,

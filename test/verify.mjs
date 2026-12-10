@@ -224,6 +224,13 @@ async function runTests() {
 
     const brief402 = await fetch(`${baseUrl}/api/stack-brief`);
     assert.equal(brief402.status, 402);
+
+    const briefPost402 = await fetch(`${baseUrl}/api/stack-brief`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ monthlyGmvUsd: 3000 }),
+    });
+    assert.equal(briefPost402.status, 402);
     assert.ok(brief402.headers.get("payment-required"));
     assert.ok((brief402.headers.get("access-control-expose-headers") || "").includes("PAYMENT-RESPONSE"));
     const body402 = await brief402.json();
