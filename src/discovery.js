@@ -155,9 +155,17 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/verify-bundle-tx": {
         post: {
           operationId: "verifyBundleUsdcOrder",
-          summary: "Verify Base/Polygon/Ethereum >= $59 USDC TX hash and issue instant ZIP download token",
+          summary: "Verify 5-chain >= $59 USDC/USDT TX hash (or pass kitId for single $19/$29 kit) and issue instant ZIP download token",
           security: [],
           responses: { "200": { description: "Signed download token and ZIP URL" } },
+        },
+      },
+      "/api/verify-kit-tx": {
+        post: {
+          operationId: "verifySingleKitUsdcOrder",
+          summary: "Verify 5-chain >= $19/$29 USDC/USDT TX hash for one kitId and issue instant single-kit ZIP token",
+          security: [],
+          responses: { "200": { description: "Signed single-kit download token and ZIP URL" } },
         },
       },
       "/mcp": {

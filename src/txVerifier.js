@@ -4,8 +4,9 @@
  */
 
 import crypto from "node:crypto";
+import { findToolById, TOOL_TO_KIT_FOLDER } from "./catalog.js";
 import { EVM_PAYMENT_CHAINS, LICENSE_SIGNING_SECRET, PAY_TO_ADDRESS, PRICING } from "./config.js";
-import { buildAll4BundleFiles, buildStarterSampleFiles } from "./bundleFiles.js";
+import { buildAll4BundleFiles, buildSingleKitFiles, buildStarterSampleFiles } from "./bundleFiles.js";
 
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
@@ -96,6 +97,12 @@ export function buildSampleZipBuffer() {
   return buildZipBuffer(buildStarterSampleFiles(), "sovereign-ai-starter-sample/");
 }
 
+export function buildSingleKitZipBuffer(kitId) {
+  const folder = TOOL_TO_KIT_FOLDER[String(kitId || "").trim().toLowerCase()] || "01-x402-mcp-launch-kit/";
+  const slug = String(kitId || "sovereign-kit").trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+  return buildZipBuffer(buildSingleKitFiles(folder), `${slug}-kit/`);
+}
+
 export function getBundleManifest() {
   const files = buildAll4BundleFiles();
   return {
@@ -117,37 +124,34 @@ export function isValidTxHash(hash) {
   return typeof hash === "string" && /^0x[0-9a-fA-F]{64}$/.test(hash.trim());
 }
 
-export function issueBundleToken({ payer, chain, txHash, amountUsdc }) {
-  const payload = {
-    sku: "SOVEREIGN-BUNDLE-V1",
-    payer: String(payer || "").toLowerCase(),
-    chain,
-    txHash: String(txHash || "").toLowerCase(),
-    amountUsdc,
-    issuedAt: new Date().toISOString(),
-  };
+function signLicenseToken(prefix, payload) {
   const encoded = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
   const sig = crypto
     .createHmac("sha256", LICENSE_SIGNING_SECRET)
-    .update(encoded)
+    .update(`${prefix}.${encoded}`)
     .digest("base64url");
-  return `SOVEREIGN-BUNDLE.${encoded}.${sig}`;
+  return `${prefix}.${encoded}.${sig}`;
 }
 
-export function verifyBundleToken(token) {
-  if (!token || typeof token !== "string" || !token.startsWith("SOVEREIGN-BUNDLE.")) {
+function verifyLicenseToken(prefix, token, allowLegacyUnprefixedSig = false) {
+  if (!token || typeof token !== "string" || !token.startsWith(`${prefix}.`)) {
     return { valid: false, reason: "invalid_format" };
   }
   const parts = token.trim().split(".");
   if (parts.length !== 3) return { valid: false, reason: "invalid_segments" };
   const [, encoded, sig] = parts;
-  const expected = crypto
-    .createHmac("sha256", LICENSE_SIGNING_SECRET)
-    .update(encoded)
-    .digest("base64url");
-  const a = Buffer.from(sig);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+  const sigBuf = Buffer.from(sig);
+  const candidates = [
+    crypto.createHmac("sha256", LICENSE_SIGNING_SECRET).update(`${prefix}.${encoded}`).digest("base64url"),
+  ];
+  if (allowLegacyUnprefixedSig) {
+    candidates.push(crypto.createHmac("sha256", LICENSE_SIGNING_SECRET).update(encoded).digest("base64url"));
+  }
+  const matched = candidates.some((exp) => {
+    const expBuf = Buffer.from(exp);
+    return sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf);
+  });
+  if (!matched) {
     return { valid: false, reason: "bad_signature" };
   }
   try {
@@ -155,6 +159,42 @@ export function verifyBundleToken(token) {
   } catch {
     return { valid: false, reason: "corrupt_payload" };
   }
+}
+
+export function issueBundleToken({ payer, chain, txHash, amountUsdc }) {
+  return signLicenseToken("SOVEREIGN-BUNDLE", {
+    sku: "SOVEREIGN-BUNDLE-V1",
+    payer: String(payer || "").toLowerCase(),
+    chain,
+    txHash: String(txHash || "").toLowerCase(),
+    amountUsdc,
+    issuedAt: new Date().toISOString(),
+  });
+}
+
+export function verifyBundleToken(token) {
+  return verifyLicenseToken("SOVEREIGN-BUNDLE", token, true);
+}
+
+export function issueKitToken({ payer, chain, txHash, amountUsdc, kitId }) {
+  return signLicenseToken("SOVEREIGN-KIT", {
+    sku: `SOVEREIGN-KIT-${String(kitId || "").toUpperCase()}`,
+    kitId: String(kitId || "").toLowerCase(),
+    payer: String(payer || "").toLowerCase(),
+    chain,
+    txHash: String(txHash || "").toLowerCase(),
+    amountUsdc,
+    issuedAt: new Date().toISOString(),
+  });
+}
+
+export function verifyKitToken(token, expectedKitId = null) {
+  const res = verifyLicenseToken("SOVEREIGN-KIT", token, false);
+  if (!res.valid) return res;
+  if (expectedKitId && res.payload?.kitId !== String(expectedKitId).trim().toLowerCase()) {
+    return { valid: false, reason: "kit_id_mismatch" };
+  }
+  return res;
 }
 
 export function extractStablecoinTransferToRecipient(receipt, tokensMap, recipient, decimals = 6) {
@@ -228,8 +268,18 @@ export async function verifyOnChainBundleOrder({
   chain = "base",
   txHash,
   minUsdc = PRICING.bundleUsd,
+  kitId = null,
   rpcGetReceipt = defaultRpcGetReceipt,
 }) {
+  let targetTool = null;
+  let requiredUsd = minUsdc;
+  if (kitId) {
+    targetTool = findToolById(kitId);
+    if (!targetTool) {
+      return { ok: false, status: 400, reason: "unknown_kit_id", kitId };
+    }
+    requiredUsd = Number(targetTool.kitPriceUsd || 19);
+  }
   const chainKey = String(chain || "base").toLowerCase();
   const cfg = EVM_PAYMENT_CHAINS[chainKey];
   if (!cfg) {
@@ -248,15 +298,39 @@ export async function verifyOnChainBundleOrder({
     if (!parsed.matched) {
       return { ok: false, status: 400, reason: parsed.reason, chain: cfg.name };
     }
-    if (parsed.amountUsd < minUsdc) {
+    if (parsed.amountUsd < requiredUsd) {
       return {
         ok: false,
         status: 402,
         reason: "insufficient_usdc_amount",
         tokenSymbol: parsed.tokenSymbol,
         paidUsdc: parsed.amountUsd,
-        requiredUsdc: minUsdc,
+        requiredUsdc: requiredUsd,
         chain: cfg.name,
+      };
+    }
+
+    if (targetTool) {
+      const token = issueKitToken({
+        payer: parsed.sender,
+        chain: chainKey,
+        txHash: txHash.trim(),
+        amountUsdc: parsed.amountUsd,
+        kitId: targetTool.id,
+      });
+      return {
+        ok: true,
+        status: 200,
+        sku: `SOVEREIGN-KIT-${targetTool.id.toUpperCase()}`,
+        kitId: targetTool.id,
+        chain: cfg.name,
+        tokenSymbol: parsed.tokenSymbol,
+        txHash: txHash.trim(),
+        explorerUrl: `${cfg.explorer}${txHash.trim()}`,
+        payer: parsed.sender,
+        paidUsdc: parsed.amountUsd,
+        token,
+        downloadUrl: `/api/download-kit?kit=${encodeURIComponent(targetTool.id)}&token=${encodeURIComponent(token)}`,
       };
     }
 

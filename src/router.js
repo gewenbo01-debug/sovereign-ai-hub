@@ -16,9 +16,11 @@ import { handleMcpRequest } from "./mcp.js";
 import { renderGuidePage, renderHomePage, renderToolPage } from "./pages.js";
 import {
   buildSampleZipBuffer,
+  buildSingleKitZipBuffer,
   buildZipBuffer,
   getBundleManifest,
   verifyBundleToken,
+  verifyKitToken,
   verifyOnChainBundleOrder,
 } from "./txVerifier.js";
 import {
@@ -294,17 +296,21 @@ export async function routeRequest(req, res) {
     );
   }
 
-  if (pathname === "/api/verify-bundle-tx" && rawMethod === "POST") {
+  if ((pathname === "/api/verify-bundle-tx" || pathname === "/api/verify-kit-tx") && rawMethod === "POST") {
     let body = {};
     try {
       body = await readJsonBody(req);
     } catch {
       return sendJson(res, 400, { ok: false, reason: "invalid_json_body" });
     }
+    if (pathname === "/api/verify-kit-tx" && !body.kitId) {
+      return sendJson(res, 400, { ok: false, reason: "missing_kit_id" });
+    }
     const result = await verifyOnChainBundleOrder({
       chain: body.chain || "base",
       txHash: body.txHash,
       minUsdc: PRICING.bundleUsd,
+      kitId: body.kitId || null,
     });
     return sendJson(res, result.status || 400, result);
   }
@@ -316,8 +322,29 @@ export async function routeRequest(req, res) {
     } catch {
       return sendJson(res, 400, { valid: false, reason: "invalid_json_body" });
     }
-    const verified = verifyBundleToken(body.token || body.licenseKey);
+    const tok = body.token || body.licenseKey;
+    const verified = String(tok || "").startsWith("SOVEREIGN-KIT.")
+      ? verifyKitToken(tok, body.kitId || null)
+      : verifyBundleToken(tok);
     return sendJson(res, verified.valid ? 200 : 400, verified);
+  }
+
+  if (pathname === "/api/download-kit" && method === "GET") {
+    const kitId = String(query.kit || "").trim().toLowerCase();
+    const verified = verifyKitToken(query.token, kitId || null);
+    if (!verified.valid) {
+      return sendJson(res, 403, { error: "unauthorized_download", reason: verified.reason }, {}, isHead);
+    }
+    const targetId = verified.payload?.kitId || kitId || "x402-launch-kit";
+    const zipBuf = buildSingleKitZipBuffer(targetId);
+    return send(
+      res,
+      200,
+      "application/zip",
+      zipBuf,
+      { "Content-Disposition": `attachment; filename="${targetId}-kit-v1.0.zip"` },
+      isHead
+    );
   }
 
   if (pathname === "/api/download-bundle" && method === "GET") {

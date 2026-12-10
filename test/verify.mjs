@@ -8,10 +8,13 @@ import { BASE_USDC_ADDRESS, EVM_PAYMENT_CHAINS, PAY_TO_ADDRESS, PRICING } from "
 import { routeRequest } from "../src/router.js";
 import {
   buildSampleZipBuffer,
+  buildSingleKitZipBuffer,
   buildZipBuffer,
   extractUsdcTransferToRecipient,
   issueBundleToken,
+  issueKitToken,
   verifyBundleToken,
+  verifyKitToken,
   verifyOnChainBundleOrder,
 } from "../src/txVerifier.js";
 
@@ -284,6 +287,40 @@ async function runTests() {
 
     const sampleAlias = await fetch(`${baseUrl}/sample`);
     assert.equal(sampleAlias.status, 200);
+
+    // Single-kit $19/$29 verification & isolated ZIP download
+    const kitZip = buildSingleKitZipBuffer("mcp-shield-x402");
+    assert.equal(kitZip.subarray(0, 2).toString("utf8"), "PK");
+    assert.ok(kitZip.toString("utf8").includes("02-mcp-security-hardening-kit/mcp-sanitizer.mjs"));
+    assert.ok(!kitZip.toString("utf8").includes("28-schemapulse-extraction-kit/schemapulse-table-jsonld.mjs"));
+
+    const kitTok = issueKitToken({
+      payer: "0x1111111111111111111111111111111111111111",
+      chain: "base",
+      txHash: "0x" + "e".repeat(64),
+      amountUsdc: 29,
+      kitId: "mcp-shield-x402",
+    });
+    assert.equal(verifyKitToken(kitTok, "mcp-shield-x402").valid, true);
+    assert.equal(verifyKitToken(kitTok, "schemapulse-x402").valid, false);
+
+    const kitOrderOk = await verifyOnChainBundleOrder({
+      chain: "base",
+      txHash: "0x" + "f".repeat(64),
+      kitId: "mcp-shield-x402",
+      rpcGetReceipt: async () => lowReceipt, // $29 USDC matches mcp-shield-x402 ($29 kit)
+    });
+    assert.equal(kitOrderOk.ok, true);
+    assert.ok(kitOrderOk.downloadUrl.includes("/api/download-kit?kit=mcp-shield-x402"));
+
+    const kitDlBlocked = await fetch(`${baseUrl}/api/download-kit?kit=schemapulse-x402&token=${encodeURIComponent(kitTok)}`);
+    assert.equal(kitDlBlocked.status, 403);
+    const kitDlOk = await fetch(`${baseUrl}/api/download-kit?kit=mcp-shield-x402&token=${encodeURIComponent(kitTok)}`);
+    assert.equal(kitDlOk.status, 200);
+    const kitDlBuf = Buffer.from(await kitDlOk.arrayBuffer());
+    assert.equal(kitDlBuf.subarray(0, 2).toString("utf8"), "PK");
+    assert.ok(toolPageHtml.includes("/api/verify-kit-tx"));
+    assert.ok(homeHtml.includes("toggleLang()"));
 
     const mcpList = await fetch(`${baseUrl}/mcp`, {
       method: "POST",

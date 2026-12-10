@@ -106,24 +106,27 @@ export function renderHomePage(baseUrl) {
 <body>
   <div class="wrap">
     <section class="hero">
-      <span class="badge">30 Live x402 + MCP Tools · 28 Production Kits · Zero Monthly SaaS Tax</span>
-      <h1>Stop Losing $400+/mo on 12% Platform Fees and Uncached AI Loops</h1>
-      <p class="lead">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <span class="badge" style="margin-bottom:0;" data-i18n="badge">30 Live x402 + MCP Tools · 28 Production Kits · Zero Monthly SaaS Tax</span>
+        <button class="btn btn-secondary" type="button" id="langToggle" onclick="toggleLang()" style="padding:6px 12px;font-size:12px;">中文 / EN</button>
+      </div>
+      <h1 data-i18n="heroTitle">Stop Losing $400+/mo on 12% Platform Fees and Uncached AI Loops</h1>
+      <p class="lead" data-i18n="heroLead">
         Most indie AI builders burn $380/mo feeding raw HTML into uncached Opus/Sonnet loops and lose 12.9% on Gumroad, <strong>costing $400–$900/mo in hidden margin leakage</strong>.
         After 110 live tests across 25 days and 30 production deployments verified end-to-end, we found the exact leakage points — <strong>so</strong> we open-sourced 30 diagnostic MCP/x402 tools and packaged all 28 zero-dependency Node/Python kits ($682 value) into one $59 bundle.
       </p>
       <div class="grid" style="margin:18px 0 6px;">
         <div class="card" style="padding:14px 16px;">
-          <strong style="color:#38bdf8;">1. Free Live MCP &amp; CLI ($0)</strong>
-          <p style="font-size:13px;margin:6px 0 0;">Connect all 30 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
+          <strong style="color:#38bdf8;" data-i18n="tier1Title">1. Free Live MCP &amp; CLI ($0)</strong>
+          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier1Desc">Connect all 30 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
-          <strong style="color:#34d399;">2. All-28-Kit Bundle ($59 · Save $623)</strong>
-          <p style="font-size:13px;margin:6px 0 0;">Instant 5-chain USDC/USDT self-checkout ZIP (48 production files) or PayPal $59.</p>
+          <strong style="color:#34d399;" data-i18n="tier2Title">2. Single Kit ($19–$29) or All-28 Bundle ($59)</strong>
+          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier2Desc">Instant 5-chain USDC/USDT self-checkout ZIP (48 production files) or PayPal / WeChat / Alipay.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
-          <strong style="color:#fbbf24;">3. 1v1 Architecture Setup ($499 / 2hr)</strong>
-          <p style="font-size:13px;margin:6px 0 0;">Done-for-you x402 + MCP monetization deployment via <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener" style="color:#fbbf24;">psyverse.fun/payment</a>.</p>
+          <strong style="color:#fbbf24;" data-i18n="tier3Title">3. 1v1 Architecture Setup ($499 / 2hr)</strong>
+          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier3Desc">Done-for-you x402 + MCP monetization deployment via <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener" style="color:#fbbf24;">psyverse.fun/payment</a>.</p>
         </div>
       </div>
       <div class="cta-row">
@@ -277,6 +280,29 @@ export function renderHomePage(baseUrl) {
       } else {
         el.textContent = JSON.stringify(data, null, 2);
       }
+    }
+
+    let currentLang = 'en';
+    const ZH_COPY = {
+      badge: '30 款在线 x402 + MCP 工具 · 28 套生产级零依赖源码 · 零月租平台抽成',
+      heroTitle: '别再让 12% 平台抽成与无缓存 AI 死循环每月烧掉 $400+',
+      heroLead: '多数独立 AI 开发者每月在无缓存大模型循环与 Gumroad/Stripe 高手续费上白白损失 $400–$900。经过 25 天 110 轮真实端到端压测，我们把全部 30 款诊断工具免费开放 MCP/CLI，并将 28 套零依赖生产源码（单买总值 $682）打包为 $59（约 ¥399）全家桶。',
+      tier1Title: '1. 免费在线 MCP 与 CLI ($0)',
+      tier1Desc: '5 秒一键接入 Cursor / Claude Code，或用 npx 零配置本地运行。',
+      tier2Title: '2. 单套独立源码 ($19–$29 / ¥139–¥199) 或 28 件套合辑 ($59 / ¥399)',
+      tier2Desc: '5 条 EVM 链 USDC/USDT 自助验签秒发 ZIP，或通过 PayPal / 微信 / 支付宝直付。',
+      tier3Title: '3. 1v1 硅基架构私享部署 ($499 / 2 小时)',
+      tier3Desc: '为您部署全套 x402 + MCP 零抽成变现闭环（微信/支付宝/PayPal/链上直结）。'
+    };
+    const EN_COPY = {};
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach((node) => {
+        const key = node.getAttribute('data-i18n');
+        if (!EN_COPY[key]) EN_COPY[key] = node.innerHTML;
+        node.innerHTML = currentLang === 'zh' ? (ZH_COPY[key] || EN_COPY[key]) : EN_COPY[key];
+      });
+      document.getElementById('langToggle').textContent = currentLang === 'zh' ? 'English / 中文' : '中文 / EN';
     }
   </script>
 </body>
@@ -480,13 +506,29 @@ ${esc(npxCmd)} --help</pre>
     </section>
 
     <section class="panel price-box">
-      <h2>Included Source Code: ${esc(tool.kitName || tool.name)} (${esc(kitPriceText)} value → $59 All-28-Kit Bundle)</h2>
-      <p>Instead of paying ${esc(kitPriceText)} for a single standalone module (or $${PRICING.individualTotalUsd} across all 28 kits), unlock this kit plus 27 sibling production kits (${manifest.totalFiles} zero-dependency files) for <strong>$${PRICING.bundleUsd}</strong> via Base/Arbitrum/Polygon/Ethereum/Optimism USDC/USDT or PayPal.</p>
+      <h2>Included Source Code: ${esc(tool.kitName || tool.name)} (${esc(kitPriceText)} Single Kit or $59 All-28 Bundle)</h2>
+      <p>Need only this module? Unlock <strong>${esc(tool.kitName || tool.name)}</strong> standalone for <strong>${esc(kitPriceText)}</strong> via PayPal or 5-chain USDC/USDT — or unlock all 28 production kits (${manifest.totalFiles} zero-dependency files, $${PRICING.individualTotalUsd} value) for <strong>$${PRICING.bundleUsd}</strong> (saving $${PRICING.bundleSavingsUsd}).</p>
       <pre>${esc(kitFileList)}</pre>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/#bundle-checkout">Verify Crypto TX &amp; Download ZIP ($59)</a>
+        <a class="btn btn-primary" href="/#bundle-checkout">Unlock All 28 Kits ($59 · Save $623)</a>
+        <a class="btn btn-secondary" href="https://paypal.me/gewenbo888/${esc(tool.kitPriceUsd || 19)}" target="_blank" rel="noopener">Buy This Kit (${esc(kitPriceText)}) via PayPal</a>
         <a class="btn btn-secondary" href="/api/download-sample">Test Free Sample ZIP</a>
         <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #1e293b;">
+        <p style="font-size:13px;margin-bottom:8px;"><strong>Instant Single-Kit Crypto Self-Checkout (${esc(kitPriceText)} USDC / USDT):</strong> Send <code>${esc(kitPriceText)}</code> on Base, Arbitrum, Polygon, Ethereum, or Optimism to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash to download only this kit:</p>
+        <div style="display:grid;grid-template-columns:180px 1fr auto;gap:8px;align-items:center;">
+          <select id="kitChain" style="padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#0b1120;color:#f8fafc;font-size:14px;">
+            <option value="base">Base (USDC)</option>
+            <option value="arbitrum">Arbitrum (USDC/USDT)</option>
+            <option value="polygon">Polygon (USDC/USDT)</option>
+            <option value="ethereum">Ethereum (USDC/USDT)</option>
+            <option value="optimism">Optimism (USDC/USDT)</option>
+          </select>
+          <input id="kitTxHash" type="text" placeholder="0x... (${esc(kitPriceText)} TX hash)" style="margin-bottom:0;" />
+          <button class="btn btn-primary" type="button" onclick="verifySingleKitTx()">Unlock ${esc(kitPriceText)} Kit ZIP</button>
+        </div>
+        <pre id="kitVerifyOut">Awaiting ${esc(kitPriceText)} TX hash for ${esc(tool.id)}...</pre>
       </div>
     </section>
 
@@ -507,6 +549,30 @@ ${esc(npxCmd)} --help</pre>
 
   <script>
     const ALLOWED_ORIGIN = ${JSON.stringify(tool.liveUrl)};
+    const TOOL_KIT_ID = ${JSON.stringify(tool.id)};
+    async function verifySingleKitTx() {
+      const el = document.getElementById('kitVerifyOut');
+      el.textContent = 'Checking transaction receipt on-chain...';
+      try {
+        const res = await fetch('/api/verify-kit-tx', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kitId: TOOL_KIT_ID,
+            chain: document.getElementById('kitChain').value,
+            txHash: document.getElementById('kitTxHash').value.trim()
+          })
+        });
+        const data = await res.json();
+        if (data.ok && data.downloadUrl) {
+          el.innerHTML = 'VERIFIED! Paid: $' + data.paidUsdc + ' ' + (data.tokenSymbol || 'USDC') + '. <a href="' + data.downloadUrl + '" style="color:#34d399;font-weight:bold;">Download ' + TOOL_KIT_ID + '-kit-v1.0.zip</a>';
+        } else {
+          el.textContent = JSON.stringify(data, null, 2);
+        }
+      } catch (err) {
+        el.textContent = 'Verification failed: ' + err.message;
+      }
+    }
     async function runLiveProbe() {
       const el = document.getElementById('probeOut');
       const target = document.getElementById('probeUrl').value.trim();

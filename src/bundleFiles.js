@@ -878,3 +878,16 @@ console.log({ ok: true, x402Version: challenge.x402Version, sanitizedTools: clea
     ...coreModules,
   ];
 }
+
+/**
+ * Filter the master bundle to README, QUICKSTART, and one specific kit folder
+ * so single-kit buyers ($19 / $29) get an instant self-contained ZIP without code duplication.
+ */
+export function buildSingleKitFiles(kitFolder) {
+  const all = buildAll4BundleFiles();
+  const folder = String(kitFolder || "");
+  const matched = folder ? all.filter((f) => f.name.startsWith(folder)) : [];
+  const kitModules = matched.length ? matched : all.filter((f) => f.name.startsWith("01-x402-mcp-launch-kit/"));
+  const rootDocs = all.filter((f) => f.name === "README.md" || f.name === "QUICKSTART.md");
+  return [...rootDocs, ...kitModules];
+}
