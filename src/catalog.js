@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "schemapulse-x402",
+    name: "SchemaPulse x402",
+    tagline: "SSRF-safe Web-to-JSON schema extractor, HTML table/JSON-LD parser & tailored Node/Python scraper codegen ($0.01/$0.50 Base USDC)",
+    liveUrl: "https://schemapulse.psyverse.fun",
+    mcpUrl: "https://schemapulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/schemapulse-x402",
+    freeEndpoint: "/api/inspect?url=https://sovereign-ai.psyverse.fun&preset=auto",
+    paidEndpoint: "/api/extract-json",
+    paidPriceUsd: 0.01,
+    kitName: "SchemaPulse Extraction Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "cloudpulse-x402",
     name: "CloudPulse x402",
     tagline: "10-Provider Cloud Egress Shock, AWS NAT Gateway Tax & H100/A100 GPU Arbitrage Oracle + Live URL Cache Probe ($0.01 Base USDC)",
@@ -460,11 +473,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-27-Kit Bundle",
+      name: "Sovereign AI Builder All-28-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SchemaPulse Extraction Kit", individualUsd: 19, folder: "28-schemapulse-extraction-kit/" },
         { name: "CloudPulse Infra & GPU Guard Kit", individualUsd: 19, folder: "27-cloudpulse-infra-kit/" },
         { name: "OfferPulse Unit Economics & ROAS Kit", individualUsd: 19, folder: "26-offerpulse-economics-kit/" },
         { name: "NichePulse Market Validation & GTM Kit", individualUsd: 29, folder: "25-nichepulse-validation-kit/" },

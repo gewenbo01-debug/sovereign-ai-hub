@@ -202,6 +202,67 @@ export async function routeRequest(req, res) {
     );
   }
 
+  if (pathname === "/api/starter-pack" && (method === "GET" || rawMethod === "POST")) {
+    const resourceUrl = `${baseUrl}/api/starter-pack`;
+    const description = "All-30 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).";
+    const paymentPayload = extractPaymentHeader(req.headers);
+
+    if (!paymentPayload) {
+      const body402 = buildPaymentRequiredBody({
+        amountAtomic: PRICING.starterPackAtomic,
+        resourceUrl,
+        description,
+      });
+      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
+    }
+
+    const settled = await verifyAndSettleX402({
+      paymentPayload,
+      amountAtomic: PRICING.starterPackAtomic,
+      resourceUrl,
+      description,
+    });
+
+    if (!settled.ok) {
+      const body402 = {
+        ...buildPaymentRequiredBody({
+          amountAtomic: PRICING.starterPackAtomic,
+          resourceUrl,
+          description,
+        }),
+        verificationFailedReason: settled.reason,
+        verificationDetail: settled.detail || null,
+      };
+      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
+    }
+
+    const catalog = buildFullCatalog(baseUrl);
+    const mcpServers = Object.fromEntries(
+      catalog.services.map((s) => [s.id, { url: s.mcpUrl }])
+    );
+    const receiptHeader = encodeBase64Json({ success: true, payer: settled.payer, settlement: settled.settlement });
+    return sendJson(
+      res,
+      200,
+      {
+        ok: true,
+        packVersion: "1.24.0",
+        serviceCount: catalog.services.length,
+        claudeDesktopOrCursorConfig: { mcpServers },
+        x402Services: catalog.services.map((s) => ({
+          id: s.id,
+          paidEndpoint: `${s.liveUrl}${s.paidEndpoint}`,
+          priceUsd: s.paidPriceUsd,
+          mcpUrl: s.mcpUrl,
+        })),
+        fullBundlePortal: `${baseUrl}/#bundle-checkout`,
+        x402_settlement: settled.settlement,
+      },
+      { "PAYMENT-RESPONSE": receiptHeader, "X-PAYMENT-RESPONSE": receiptHeader },
+      isHead
+    );
+  }
+
   if (pathname === "/api/verify-bundle-tx" && rawMethod === "POST") {
     let body = {};
     try {

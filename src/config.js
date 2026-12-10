@@ -18,9 +18,11 @@ export const LICENSE_SIGNING_SECRET =
 export const PRICING = {
   stackBriefUsd: 0.01,
   stackBriefAtomic: "10000", // 0.01 USDC (6 decimals)
+  starterPackUsd: 0.5,
+  starterPackAtomic: "500000", // 0.50 USDC (6 decimals)
   bundleUsd: 59,
-  individualTotalUsd: 663,
-  bundleSavingsUsd: 604,
+  individualTotalUsd: 682,
+  bundleSavingsUsd: 623,
 };
 
 export const EVM_PAYMENT_CHAINS = {

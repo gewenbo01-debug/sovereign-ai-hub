@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-27-Kit Bundle (v1.23.0)
+      content: `# Sovereign AI Builder All-28-Kit Bundle (v1.24.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 27 production kits ($663 individual value, zero external npm dependencies):
+This self-contained bundle combines all 28 production kits ($682 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -39,6 +39,7 @@ This self-contained bundle combines all 27 production kits ($663 individual valu
 25. \`25-nichepulse-validation-kit/\` — App Store ratings, Hacker News velocity & npm saturation validation engine.
 26. \`26-offerpulse-economics-kit/\` — Break-Even ROAS, flat-discount vs value-bundle math, SaaS LTV/CAC cohort & Copy Bias Gate.
 27. \`27-cloudpulse-infra-kit/\` — Cloudflare R2 $0/GB egress Worker, nvidia-smi GPU idle watchdog & Nginx/Caddy rate-limit guard.
+28. \`28-schemapulse-extraction-kit/\` — Deterministic JSON-LD, HTML Table-to-JSON parser, token-savings meter & scraper codegen.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -776,6 +777,27 @@ export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
   const hetznerUsd = Math.round((16.5 + Math.max(0, (egressGb - 20000) / 1000) * 1.1) * 100) / 100;
   const h100WasteUsd = Math.round((gpuHoursPerDay * 30 / Math.max(0.05, 1 - idlePct / 100) - gpuHoursPerDay * 30) * 2.39 * 100) / 100;
   return { egressGb, vercelUsd, awsNatUsd, r2Usd, hetznerUsd, monthlySavedViaR2: Math.round((vercelUsd - r2Usd) * 100) / 100, h100IdleWasteUsd: h100WasteUsd };
+}
+`,
+    },
+    {
+      name: "28-schemapulse-extraction-kit/schemapulse-table-jsonld.mjs",
+      content: `export function extractJsonLdAndTables(html = "") {
+  const jsonLd = [];
+  for (const m of html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+    try { jsonLd.push(JSON.parse(m[1])); } catch {}
+  }
+  const tables = [];
+  for (const tm of html.matchAll(/<table\\b[^>]*>([\\s\\S]*?)<\\/table>/gi)) {
+    const rows = [...tm[1].matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)].map((rm) =>
+      [...rm[1].matchAll(/<t[hd]\\b[^>]*>([\\s\\S]*?)<\\/t[hd]>/gi)].map((cm) => cm[1].replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim())
+    ).filter((r) => r.length > 0);
+    if (rows.length > 1) {
+      const headers = rows[0];
+      tables.push(rows.slice(1).map((r) => Object.fromEntries(headers.map((h, i) => [h || \`col_\${i + 1}\`, r[i] || ""]))));
+    }
+  }
+  return { jsonLd, tables };
 }
 `,
     },

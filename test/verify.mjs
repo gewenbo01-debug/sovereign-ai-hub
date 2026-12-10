@@ -41,8 +41,8 @@ async function runTests() {
   assert.ok(roi.summary.paybackDays > 0 && roi.summary.paybackDays < 10);
 
   const cat = buildFullCatalog("https://sovereign-ai.psyverse.fun");
-  assert.equal(cat.services.length, 29);
-  assert.equal(cat.bundle.includedKits.length, 27);
+  assert.equal(cat.services.length, 30);
+  assert.equal(cat.bundle.includedKits.length, 28);
   assert.equal(cat.bundle.priceUsd, 59);
 
   // 2. ZIP builder starts with PK header and includes all 8 kit folders
@@ -71,6 +71,7 @@ async function runTests() {
   assert.ok(zipText.includes("25-nichepulse-validation-kit/niche-opportunity-scorer.mjs"));
   assert.ok(zipText.includes("26-offerpulse-economics-kit/offerpulse-roas-guard.mjs"));
   assert.ok(zipText.includes("27-cloudpulse-infra-kit/cloudpulse-egress-guard.mjs"));
+  assert.ok(zipText.includes("28-schemapulse-extraction-kit/schemapulse-table-jsonld.mjs"));
 
   // 3. HMAC token verify & tamper check
   const tok = issueBundleToken({
@@ -168,7 +169,7 @@ async function runTests() {
     const home = await fetch(`${baseUrl}/`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Sovereign AI Builder All-27-Kit Bundle"));
+    assert.ok(homeHtml.includes("Sovereign AI Builder All-28-Kit Bundle"));
 
     const mcpDiscovery = await fetch(`${baseUrl}/.well-known/mcp.json`);
     assert.equal(mcpDiscovery.status, 200);
@@ -194,6 +195,10 @@ async function runTests() {
     const body402 = await brief402.json();
     assert.equal(body402.x402Version, 2);
     assert.equal(body402.accepts[0].payTo, PAY_TO_ADDRESS);
+
+    const starter402 = await fetch(`${baseUrl}/api/starter-pack`);
+    assert.equal(starter402.status, 402);
+    assert.ok(starter402.headers.get("payment-required"));
 
     const dlBlocked = await fetch(`${baseUrl}/api/download-bundle?token=bad`);
     assert.equal(dlBlocked.status, 403);
