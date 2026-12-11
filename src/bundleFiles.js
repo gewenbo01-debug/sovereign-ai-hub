@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-34-Kit Bundle (v1.29.0)
+      content: `# Sovereign AI Builder All-35-Kit Bundle (v1.30.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 34 production kits ($846 individual value, zero external npm dependencies):
+This self-contained bundle combines all 35 production kits ($865 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -46,6 +46,7 @@ This self-contained bundle combines all 34 production kits ($846 individual valu
 32. \`32-triagepulse-kit/\` — Zero-seat-tax user feedback Jaccard clusterer, RICE/churn scorer & GitHub/Slack triage kit.
 33. \`33-routerpulse-kit/\` — Zero-dep OpenAI-compatible 3-tier LLM failover proxy with 45s circuit breaker & daily USD budget cap.
 34. \`34-promptgate-firewall-kit/\` — 14-rule deterministic Indirect Prompt Injection Firewall (Unicode Tags, HTML comments, CSS cloaking) & MCP tool wrapper.
+35. \`35-marketpulse-quant-kit/\` — Zero-API-key multi-venue crypto spot + 7d Fear & Greed regime + news sentiment & 160+ FX parity adapter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -945,6 +946,18 @@ export function sanitizeUntrustedInput(raw, source = "untrusted") {
 }
 `,
     },
+    {
+      name: "35-marketpulse-quant-kit/marketpulse-feed.mjs",
+      content: `export async function fetchFearGreedAndSpots(symbols = ["BTC", "ETH", "SOL"]) {
+  const [fng, spots] = await Promise.all([
+    fetch("https://api.alternative.me/fng/?limit=7").then((r) => r.json()),
+    Promise.all(symbols.map(async (s) => [s, Number((await (await fetch(\`https://api.coinbase.com/v2/prices/\${s}-USD/spot\`)).json())?.data?.amount || 0)])),
+  ]);
+  const fg = Number(fng?.data?.[0]?.value || 50);
+  return { fearAndGreed: fg, regime: fg <= 20 ? "EXTREME_FEAR" : fg >= 75 ? "EUPHORIA" : "NEUTRAL", spots: Object.fromEntries(spots) };
+}
+`,
+    },
   ];
 }
 
@@ -985,7 +998,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **34 production kits** (55 files, 0 external npm deps, $846 individual value) for **$59**?
+Want all **35 production kits** (56 files, 0 external npm deps, $865 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}

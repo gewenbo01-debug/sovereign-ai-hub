@@ -17,7 +17,7 @@ export function buildX402Discovery(baseUrl) {
     version: 2,
     service: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 36 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-34-Kit Bundle ($846 value).",
+      "Unified Sovereign AI Builder Hub: 37 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-35-Kit Bundle ($865 value).",
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,

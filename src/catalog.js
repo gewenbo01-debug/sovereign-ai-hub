@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "marketpulse-x402",
+    name: "MarketPulse x402",
+    tagline: "Zero-key Crypto Spot, 7-day Fear & Greed Regime, CoinTelegraph/HN News Sentiment & 160+ Fiat/Crypto FX Oracle ($0.003–$0.005 Base USDC)",
+    liveUrl: "https://market.psyverse.fun",
+    mcpUrl: "https://market.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/marketpulse-x402",
+    freeEndpoint: "/api/sample/market",
+    paidEndpoint: "/api/market-pulse",
+    paidPriceUsd: 0.005,
+    kitName: "MarketPulse Quant Feed Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "promptgate-x402",
     name: "PromptGate x402",
     tagline: "14-rule Indirect Prompt Injection Firewall & GitLab/GitHub Issue/Markdown Sanitizer (Unicode Tag decoding, CSS cloaking & SHA-256 receipts, $0.005 Base USDC)",
@@ -551,11 +564,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-34-Kit Bundle",
+      name: "Sovereign AI Builder All-35-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "MarketPulse Quant Feed Kit", individualUsd: 19, folder: "35-marketpulse-quant-kit/" },
         { name: "PromptGate Firewall Pro Kit", individualUsd: 19, folder: "34-promptgate-firewall-kit/" },
         { name: "RouterPulse Failover Proxy Pro Kit", individualUsd: 29, folder: "33-routerpulse-kit/" },
         { name: "TriagePulse Feedback Triage Kit", individualUsd: 29, folder: "32-triagepulse-kit/" },
@@ -665,6 +679,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "marketpulse-x402": "35-marketpulse-quant-kit/",
   "promptgate-x402": "34-promptgate-firewall-kit/",
   "routerpulse-x402": "33-routerpulse-kit/",
   "triagepulse-x402": "32-triagepulse-kit/",
