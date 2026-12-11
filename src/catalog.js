@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "steampulse-x402",
+    name: "SteamPulse x402",
+    tagline: "Zero-key Steam Store catalog search (genre/price/discount filters), live concurrent players (CCU), US/CN/JP/DE regional pricing parity & deals feed ($0.003–$0.005 Base USDC)",
+    liveUrl: "https://steam.psyverse.fun",
+    mcpUrl: "https://steam.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/steampulse-x402",
+    freeEndpoint: "/api/sample/search",
+    paidEndpoint: "/api/steam/search",
+    paidPriceUsd: 0.004,
+    kitName: "SteamPulse Indie Intel Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "marketpulse-x402",
     name: "MarketPulse x402",
     tagline: "Zero-key Crypto Spot, 7-day Fear & Greed Regime, CoinTelegraph/HN News Sentiment & 160+ Fiat/Crypto FX Oracle ($0.003–$0.005 Base USDC)",
@@ -564,11 +577,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-35-Kit Bundle",
+      name: "Sovereign AI Builder All-36-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SteamPulse Indie Intel Kit", individualUsd: 19, folder: "36-steampulse-indie-intel-kit/" },
         { name: "MarketPulse Quant Feed Kit", individualUsd: 19, folder: "35-marketpulse-quant-kit/" },
         { name: "PromptGate Firewall Pro Kit", individualUsd: 19, folder: "34-promptgate-firewall-kit/" },
         { name: "RouterPulse Failover Proxy Pro Kit", individualUsd: 29, folder: "33-routerpulse-kit/" },
@@ -679,6 +693,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "steampulse-x402": "36-steampulse-indie-intel-kit/",
   "marketpulse-x402": "35-marketpulse-quant-kit/",
   "promptgate-x402": "34-promptgate-firewall-kit/",
   "routerpulse-x402": "33-routerpulse-kit/",

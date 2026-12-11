@@ -17,7 +17,7 @@ export function buildX402Discovery(baseUrl) {
     version: 2,
     service: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 37 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-35-Kit Bundle ($865 value).",
+      "Unified Sovereign AI Builder Hub: 38 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-36-Kit Bundle ($884 value).",
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,
@@ -64,7 +64,7 @@ export function buildOpenApiSpec(baseUrl) {
       title: `${SERVICE_NAME} API`,
       version: SERVICE_VERSION,
       description:
-        "Catalog of 36 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-34-Kit Bundle.",
+        "Catalog of 38 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-36-Kit Bundle.",
       "x-guidance":
         "Use FREE GET /api/catalog and POST /api/roi-calc first. Use PAID GET /api/stack-brief ($0.01 Base USDC) or GET /api/starter-pack ($0.50 Base USDC via x402).",
       contact: {

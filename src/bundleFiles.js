@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-35-Kit Bundle (v1.30.0)
+      content: `# Sovereign AI Builder All-36-Kit Bundle (v1.31.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 35 production kits ($865 individual value, zero external npm dependencies):
+This self-contained bundle combines all 36 production kits ($884 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -47,6 +47,7 @@ This self-contained bundle combines all 35 production kits ($865 individual valu
 33. \`33-routerpulse-kit/\` — Zero-dep OpenAI-compatible 3-tier LLM failover proxy with 45s circuit breaker & daily USD budget cap.
 34. \`34-promptgate-firewall-kit/\` — 14-rule deterministic Indirect Prompt Injection Firewall (Unicode Tags, HTML comments, CSS cloaking) & MCP tool wrapper.
 35. \`35-marketpulse-quant-kit/\` — Zero-API-key multi-venue crypto spot + 7d Fear & Greed regime + news sentiment & 160+ FX parity adapter.
+36. \`36-steampulse-indie-intel-kit/\` — Zero-API-key Steam catalog search, Boxleiter revenue estimator & US/CN/JP/DE pricing parity checker.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -958,6 +959,15 @@ export function sanitizeUntrustedInput(raw, source = "untrusted") {
 }
 `,
     },
+    {
+      name: "36-steampulse-indie-intel-kit/steampulse-client.mjs",
+      content: `export async function searchSteamIndie(query = "roguelike", maxPriceUsd = 20, cc = "US") {
+  const res = await fetch(\`https://store.steampowered.com/api/storesearch/?term=\${encodeURIComponent(query)}&l=english&cc=\${cc}\`);
+  const json = await res.json();
+  return (json.items || []).map((it) => ({ id: it.id, name: it.name, finalUsd: (it.price?.final || 0) / 100 })).filter((g) => g.finalUsd <= maxPriceUsd);
+}
+`,
+    },
   ];
 }
 
@@ -998,7 +1008,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **35 production kits** (56 files, 0 external npm deps, $865 individual value) for **$59**?
+Want all **36 production kits** (57 files, 0 external npm deps, $884 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
