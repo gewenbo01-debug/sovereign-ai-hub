@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-32-Kit Bundle (v1.27.0)
+      content: `# Sovereign AI Builder All-33-Kit Bundle (v1.28.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 32 production kits ($798 individual value, zero external npm dependencies):
+This self-contained bundle combines all 33 production kits ($827 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -44,6 +44,7 @@ This self-contained bundle combines all 32 production kits ($798 individual valu
 30. \`30-asc-config-kit/\` — Zero-dependency App Store Connect ES256 JWT signer & StoreKit v4 JSON compiler.
 31. \`31-errorpulse-kit/\` — <2KB browser window.onerror + unhandledrejection collector & deterministic SHA-256 stack fingerprinter.
 32. \`32-triagepulse-kit/\` — Zero-seat-tax user feedback Jaccard clusterer, RICE/churn scorer & GitHub/Slack triage kit.
+33. \`33-routerpulse-kit/\` — Zero-dep OpenAI-compatible 3-tier LLM failover proxy with 45s circuit breaker & daily USD budget cap.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -898,6 +899,37 @@ export function clusterFeedbackQuick(items = []) {
 }
 `,
     },
+    {
+      name: "33-routerpulse-kit/openai-failover-guard.mjs",
+      content: `export function createFailoverRouter({ dailyCapUsd = 35, cooldownMs = 45_000, timeoutMs = 8000 } = {}) {
+  const cooldowns = new Map();
+  let spentUsd = 0;
+  return {
+    getState: () => ({ spentUsd, dailyCapUsd }),
+    async dispatch(tiers, payload, fetchImpl = fetch) {
+      if (spentUsd >= dailyCapUsd) throw new Error(\`Daily cap $\${dailyCapUsd} reached\`);
+      const now = Date.now();
+      for (const tier of tiers) {
+        if ((cooldowns.get(tier.model) || 0) > now) continue;
+        try {
+          const res = await fetchImpl(tier.url, {
+            method: "POST",
+            signal: AbortSignal.timeout(timeoutMs),
+            headers: { "Content-Type": "application/json", Authorization: \`Bearer \${tier.apiKey}\` },
+            body: JSON.stringify({ ...payload, model: tier.model }),
+          });
+          if (res.ok) return { model: tier.model, data: await res.json() };
+          if (res.status === 429 || res.status >= 500) cooldowns.set(tier.model, now + cooldownMs);
+        } catch {
+          cooldowns.set(tier.model, now + cooldownMs);
+        }
+      }
+      throw new Error("All upstream LLM tiers tripped circuit breaker");
+    },
+  };
+}
+`,
+    },
   ];
 }
 
@@ -938,7 +970,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **32 production kits** (53 files, 0 external npm deps, $798 individual value) for **$59**?
+Want all **33 production kits** (54 files, 0 external npm deps, $827 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}

@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "routerpulse-x402",
+    name: "RouterPulse x402",
+    tagline: "DeepSeek 10x price-hike shock simulator, 3-tier OpenAI-compatible failover config compiler (LiteLLM/OpenRouter/Node) & config security auditor ($0.005 Base USDC)",
+    liveUrl: "https://router.psyverse.fun",
+    mcpUrl: "https://router.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/routerpulse-x402",
+    freeEndpoint: "/api/sample?preset=deepseek-10x-hike-app",
+    paidEndpoint: "/api/route-policy",
+    paidPriceUsd: 0.005,
+    kitName: "RouterPulse Failover Proxy Pro Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "triagepulse-x402",
     name: "TriagePulse x402",
     tagline: "Zero-seat-tax Canny ($79/mo) alternative: deterministic user feedback & GitHub issue clustering, RICE/churn scoring & self-hosted collector kit ($0.005 Base USDC)",
@@ -525,11 +538,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-32-Kit Bundle",
+      name: "Sovereign AI Builder All-33-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "RouterPulse Failover Proxy Pro Kit", individualUsd: 29, folder: "33-routerpulse-kit/" },
         { name: "TriagePulse Feedback Triage Kit", individualUsd: 29, folder: "32-triagepulse-kit/" },
         { name: "ErrorPulse 2KB Collector Pro Kit", individualUsd: 29, folder: "31-errorpulse-kit/" },
         { name: "StoreKit & ASC Automation Pro Kit", individualUsd: 29, folder: "30-asc-config-kit/" },
@@ -637,6 +651,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "routerpulse-x402": "33-routerpulse-kit/",
   "triagepulse-x402": "32-triagepulse-kit/",
   "errorpulse-x402": "31-errorpulse-kit/",
   "asc-config-x402": "30-asc-config-kit/",
