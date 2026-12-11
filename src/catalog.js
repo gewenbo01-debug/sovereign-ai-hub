@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "bountypulse-x402",
+    name: "BountyPulse x402",
+    tagline: "Zero-key Opire escrow, Superteam Earn, GitHub bounty & Web3 Grant radar with deterministic anti-slop saturation & trap grading ($0.003–$0.005 Base USDC)",
+    liveUrl: "https://bounty.psyverse.fun",
+    mcpUrl: "https://bounty.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/bountypulse-x402",
+    freeEndpoint: "/api/sample/feed",
+    paidEndpoint: "/api/bounties/feed",
+    paidPriceUsd: 0.005,
+    kitName: "BountyPulse Autonomous Hunter Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "steampulse-x402",
     name: "SteamPulse x402",
     tagline: "Zero-key Steam Store catalog search (genre/price/discount filters), live concurrent players (CCU), US/CN/JP/DE regional pricing parity & deals feed ($0.003–$0.005 Base USDC)",
@@ -577,11 +590,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-36-Kit Bundle",
+      name: "Sovereign AI Builder All-37-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "BountyPulse Autonomous Hunter Kit", individualUsd: 19, folder: "37-bountypulse-hunter-kit/" },
         { name: "SteamPulse Indie Intel Kit", individualUsd: 19, folder: "36-steampulse-indie-intel-kit/" },
         { name: "MarketPulse Quant Feed Kit", individualUsd: 19, folder: "35-marketpulse-quant-kit/" },
         { name: "PromptGate Firewall Pro Kit", individualUsd: 19, folder: "34-promptgate-firewall-kit/" },
@@ -693,6 +707,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "bountypulse-x402": "37-bountypulse-hunter-kit/",
   "steampulse-x402": "36-steampulse-indie-intel-kit/",
   "marketpulse-x402": "35-marketpulse-quant-kit/",
   "promptgate-x402": "34-promptgate-firewall-kit/",

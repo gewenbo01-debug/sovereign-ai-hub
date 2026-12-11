@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-36-Kit Bundle (v1.31.0)
+      content: `# Sovereign AI Builder All-37-Kit Bundle (v1.32.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 36 production kits ($884 individual value, zero external npm dependencies):
+This self-contained bundle combines all 37 production kits ($903 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -48,6 +48,7 @@ This self-contained bundle combines all 36 production kits ($884 individual valu
 34. \`34-promptgate-firewall-kit/\` — 14-rule deterministic Indirect Prompt Injection Firewall (Unicode Tags, HTML comments, CSS cloaking) & MCP tool wrapper.
 35. \`35-marketpulse-quant-kit/\` — Zero-API-key multi-venue crypto spot + 7d Fear & Greed regime + news sentiment & 160+ FX parity adapter.
 36. \`36-steampulse-indie-intel-kit/\` — Zero-API-key Steam catalog search, Boxleiter revenue estimator & US/CN/JP/DE pricing parity checker.
+37. \`37-bountypulse-hunter-kit/\` — Zero-API-key Opire/Superteam/GitHub anti-slop bounty & Web3 grant ROI filter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -968,6 +969,18 @@ export function sanitizeUntrustedInput(raw, source = "untrusted") {
 }
 `,
     },
+    {
+      name: "37-bountypulse-hunter-kit/bountypulse-filter.mjs",
+      content: `const SLOP_RE = /(bounty-tmpl|bounty-path|algo-bounty|hcaptcha|recaptcha|udiowrapper)/i;
+export function scoreBountyRoi({ title = "", url = "", claimers = 0, agentAccess = "OPEN", rewardUsd = 0 }) {
+  let score = 85;
+  if (SLOP_RE.test(\`\${title} \${url}\`)) score -= 75;
+  if (agentAccess === "HUMAN_ONLY") score -= 30;
+  if (claimers >= 8) score -= 35;
+  return { roiScore: Math.max(0, Math.min(100, score)), slop: score < 35, netExpectedUsd: rewardUsd ? +(rewardUsd / (1 + claimers)).toFixed(2) : 0 };
+}
+`,
+    },
   ];
 }
 
@@ -1008,7 +1021,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **36 production kits** (57 files, 0 external npm deps, $884 individual value) for **$59**?
+Want all **37 production kits** (58 files, 0 external npm deps, $903 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
