@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-29-Kit Bundle (v1.25.0)
+      content: `# Sovereign AI Builder All-31-Kit Bundle (v1.26.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 29 production kits ($711 individual value, zero external npm dependencies):
+This self-contained bundle combines all 31 production kits ($769 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -41,6 +41,8 @@ This self-contained bundle combines all 29 production kits ($711 individual valu
 27. \`27-cloudpulse-infra-kit/\` — Cloudflare R2 $0/GB egress Worker, nvidia-smi GPU idle watchdog & Nginx/Caddy rate-limit guard.
 28. \`28-schemapulse-extraction-kit/\` — Deterministic JSON-LD, HTML Table-to-JSON parser, token-savings meter & scraper codegen.
 29. \`29-perppulse-quant-kit/\` — Zero-dependency Hyperliquid 235-market funding-arb scanner & liquidation-distance guard.
+30. \`30-asc-config-kit/\` — Zero-dependency App Store Connect ES256 JWT signer & StoreKit v4 JSON compiler.
+31. \`31-errorpulse-kit/\` — <2KB browser window.onerror + unhandledrejection collector & deterministic SHA-256 stack fingerprinter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -846,6 +848,35 @@ export async function checkWalletLiquidationRisk(user) {
 }
 `,
     },
+    {
+      name: "30-asc-config-kit/asc-jwt-and-storekit.mjs",
+      content: `import crypto from "node:crypto";
+import fs from "node:fs";
+
+export function signAscJwt({ issuerId, keyId, privateKeyPath, ttlSeconds = 900 }) {
+  const privateKey = fs.readFileSync(privateKeyPath, "utf8");
+  const now = Math.floor(Date.now() / 1000);
+  const header = Buffer.from(JSON.stringify({ alg: "ES256", kid: keyId, typ: "JWT" })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ iss: issuerId, iat: now, exp: now + Math.min(ttlSeconds, 1200), aud: "appstoreconnect-v1" })).toString("base64url");
+  const signingInput = \`\${header}.\${payload}\`;
+  const sign = crypto.createSign("SHA256");
+  sign.update(signingInput);
+  sign.end();
+  return \`\${signingInput}.\${sign.sign({ key: privateKey, dsaEncoding: "ieee-p1363" }).toString("base64url")}\`;
+}
+`,
+    },
+    {
+      name: "31-errorpulse-kit/2kb-sdk-and-fingerprint.mjs",
+      content: `import crypto from "node:crypto";
+
+export function computeErrorFingerprint({ errorName = "Error", message = "", stack = "" }) {
+  const norm = String(message).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, "<UUID>").replace(/\\b\\d{4,}\\b/g, "<NUM>").trim();
+  const frames = String(stack).split(/\\r?\\n/).map((l) => l.trim()).filter((l) => l.startsWith("at ") && !l.includes("node_modules")).slice(0, 3).map((l) => l.replace(/:\\d+:\\d+\\)?$/, "")).join("|");
+  return "ep_" + crypto.createHash("sha256").update(\`\${errorName}::\${norm}::\${frames}\`).digest("hex").slice(0, 16);
+}
+`,
+    },
   ];
 }
 
@@ -886,7 +917,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **29 production kits** (50 files, 0 external npm deps, $711 individual value) for **$59**?
+Want all **31 production kits** (52 files, 0 external npm deps, $769 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}

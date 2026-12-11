@@ -239,7 +239,7 @@ export async function routeRequest(req, res) {
 
   if (pathname === "/api/starter-pack" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/starter-pack`;
-    const description = "All-31 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).";
+    const description = "All-33 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).";
     const paymentPayload = extractPaymentHeader(req.headers);
 
     if (!paymentPayload) {

@@ -2,6 +2,32 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "errorpulse-x402",
+    name: "ErrorPulse x402",
+    tagline: "2KB Sentry alternative: deterministic JS/Node stack-trace fingerprinting, root-cause patch hints & self-hosted Edge/Docker collector ($0.005 Base USDC)",
+    liveUrl: "https://error.psyverse.fun",
+    mcpUrl: "https://error.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/errorpulse-x402",
+    freeEndpoint: "/api/sample?preset=nextjs-hydration",
+    paidEndpoint: "/api/triage-error",
+    paidPriceUsd: 0.005,
+    kitName: "ErrorPulse 2KB Collector Pro Kit",
+    kitPriceUsd: 29,
+  },
+  {
+    id: "asc-config-x402",
+    name: "StoreKit & ASC Config x402",
+    tagline: "App Store Connect IAP/Subscription validator, Xcode .storekit v4 JSON compiler, 8-locale payloads & Fastlane Ruby generator ($0.005 Base USDC)",
+    liveUrl: "https://asc.psyverse.fun",
+    mcpUrl: "https://asc.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/asc-config-x402",
+    freeEndpoint: "/api/sample?preset=ai-saas",
+    paidEndpoint: "/api/generate-asc",
+    paidPriceUsd: 0.005,
+    kitName: "StoreKit & ASC Automation Pro Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "perppulse-x402",
     name: "PerpPulse x402",
     tagline: "235-market Hyperliquid funding-rate arbitrage, L2 orderbook slippage, resting open orders, trade fills & portfolio PnL oracle ($0.005/$0.01 Base USDC)",
@@ -486,11 +512,13 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-29-Kit Bundle",
+      name: "Sovereign AI Builder All-31-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ErrorPulse 2KB Collector Pro Kit", individualUsd: 29, folder: "31-errorpulse-kit/" },
+        { name: "StoreKit & ASC Automation Pro Kit", individualUsd: 29, folder: "30-asc-config-kit/" },
         { name: "PerpPulse Hyperliquid Quant & Arb Kit", individualUsd: 29, folder: "29-perppulse-quant-kit/" },
         { name: "SchemaPulse Extraction Kit", individualUsd: 19, folder: "28-schemapulse-extraction-kit/" },
         { name: "CloudPulse Infra & GPU Guard Kit", individualUsd: 19, folder: "27-cloudpulse-infra-kit/" },
@@ -595,6 +623,8 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "errorpulse-x402": "31-errorpulse-kit/",
+  "asc-config-x402": "30-asc-config-kit/",
   "perppulse-x402": "29-perppulse-quant-kit/",
   "schemapulse-x402": "28-schemapulse-extraction-kit/",
   "cloudpulse-x402": "27-cloudpulse-infra-kit/",
