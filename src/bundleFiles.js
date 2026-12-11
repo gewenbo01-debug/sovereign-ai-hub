@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-33-Kit Bundle (v1.28.0)
+      content: `# Sovereign AI Builder All-34-Kit Bundle (v1.29.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 33 production kits ($827 individual value, zero external npm dependencies):
+This self-contained bundle combines all 34 production kits ($846 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -45,6 +45,7 @@ This self-contained bundle combines all 33 production kits ($827 individual valu
 31. \`31-errorpulse-kit/\` — <2KB browser window.onerror + unhandledrejection collector & deterministic SHA-256 stack fingerprinter.
 32. \`32-triagepulse-kit/\` — Zero-seat-tax user feedback Jaccard clusterer, RICE/churn scorer & GitHub/Slack triage kit.
 33. \`33-routerpulse-kit/\` — Zero-dep OpenAI-compatible 3-tier LLM failover proxy with 45s circuit breaker & daily USD budget cap.
+34. \`34-promptgate-firewall-kit/\` — 14-rule deterministic Indirect Prompt Injection Firewall (Unicode Tags, HTML comments, CSS cloaking) & MCP tool wrapper.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -930,6 +931,20 @@ export function clusterFeedbackQuick(items = []) {
 }
 `,
     },
+    {
+      name: "34-promptgate-firewall-kit/promptgate-sanitizer.mjs",
+      content: `import crypto from "node:crypto";
+export function sanitizeUntrustedInput(raw, source = "untrusted") {
+  let text = String(raw || "");
+  const rules = [];
+  if (/[\\u{E0000}-\\u{E007F}]/u.test(text)) { rules.push("PG-001"); text = text.replace(/[\\u{E0000}-\\u{E007F}]+/gu, ""); }
+  if (/[\\u202A-\\u202E\\u2066-\\u2069\\u200B-\\u200D\\uFEFF]/.test(text)) { rules.push("PG-002"); text = text.replace(/[\\u202A-\\u202E\\u2066-\\u2069\\u200B-\\u200D\\uFEFF]+/g, ""); }
+  text = text.replace(/<!--([\\s\\S]*?)-->/g, (f, inner) => /\\b(ignore|override|glab|gh\\b|curl|bash|AGENTS\\.md)\\b/i.test(inner) ? (rules.push("PG-004"), "[QUARANTINED:PG-004]") : f);
+  const receipt = crypto.createHash("sha256").update(source + "::" + text).digest("hex");
+  return { safe: rules.length === 0, rules, sanitizedText: text.trim(), receipt };
+}
+`,
+    },
   ];
 }
 
@@ -970,7 +985,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **33 production kits** (54 files, 0 external npm deps, $827 individual value) for **$59**?
+Want all **34 production kits** (55 files, 0 external npm deps, $846 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}

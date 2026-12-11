@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "promptgate-x402",
+    name: "PromptGate x402",
+    tagline: "14-rule Indirect Prompt Injection Firewall & GitLab/GitHub Issue/Markdown Sanitizer (Unicode Tag decoding, CSS cloaking & SHA-256 receipts, $0.005 Base USDC)",
+    liveUrl: "https://promptgate.psyverse.fun",
+    mcpUrl: "https://promptgate.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/promptgate-x402",
+    freeEndpoint: "/api/sample?preset=gitlab-hidden-issue",
+    paidEndpoint: "/api/sanitize",
+    paidPriceUsd: 0.005,
+    kitName: "PromptGate Firewall Pro Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "routerpulse-x402",
     name: "RouterPulse x402",
     tagline: "DeepSeek 10x price-hike shock simulator, 3-tier OpenAI-compatible failover config compiler (LiteLLM/OpenRouter/Node) & config security auditor ($0.005 Base USDC)",
@@ -538,11 +551,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-33-Kit Bundle",
+      name: "Sovereign AI Builder All-34-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PromptGate Firewall Pro Kit", individualUsd: 19, folder: "34-promptgate-firewall-kit/" },
         { name: "RouterPulse Failover Proxy Pro Kit", individualUsd: 29, folder: "33-routerpulse-kit/" },
         { name: "TriagePulse Feedback Triage Kit", individualUsd: 29, folder: "32-triagepulse-kit/" },
         { name: "ErrorPulse 2KB Collector Pro Kit", individualUsd: 29, folder: "31-errorpulse-kit/" },
@@ -651,6 +665,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "promptgate-x402": "34-promptgate-firewall-kit/",
   "routerpulse-x402": "33-routerpulse-kit/",
   "triagepulse-x402": "32-triagepulse-kit/",
   "errorpulse-x402": "31-errorpulse-kit/",
