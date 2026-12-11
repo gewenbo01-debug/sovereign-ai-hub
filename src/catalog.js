@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "perppulse-x402",
+    name: "PerpPulse x402",
+    tagline: "235-market Hyperliquid funding-rate arbitrage, L2 orderbook slippage, resting open orders, trade fills & portfolio PnL oracle ($0.005/$0.01 Base USDC)",
+    liveUrl: "https://perppulse.psyverse.fun",
+    mcpUrl: "https://perppulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/perppulse-x402",
+    freeEndpoint: "/api/funding?minOiUsd=250000",
+    paidEndpoint: "/api/funding-arb",
+    paidPriceUsd: 0.01,
+    kitName: "PerpPulse Hyperliquid Quant & Arb Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "schemapulse-x402",
     name: "SchemaPulse x402",
     tagline: "SSRF-safe Web-to-JSON schema extractor, HTML table/JSON-LD parser & tailored Node/Python scraper codegen ($0.01/$0.50 Base USDC)",
@@ -473,11 +486,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-28-Kit Bundle",
+      name: "Sovereign AI Builder All-29-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PerpPulse Hyperliquid Quant & Arb Kit", individualUsd: 29, folder: "29-perppulse-quant-kit/" },
         { name: "SchemaPulse Extraction Kit", individualUsd: 19, folder: "28-schemapulse-extraction-kit/" },
         { name: "CloudPulse Infra & GPU Guard Kit", individualUsd: 19, folder: "27-cloudpulse-infra-kit/" },
         { name: "OfferPulse Unit Economics & ROAS Kit", individualUsd: 19, folder: "26-offerpulse-economics-kit/" },
@@ -581,6 +595,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "perppulse-x402": "29-perppulse-quant-kit/",
   "schemapulse-x402": "28-schemapulse-extraction-kit/",
   "cloudpulse-x402": "27-cloudpulse-infra-kit/",
   "offerpulse-x402": "26-offerpulse-economics-kit/",

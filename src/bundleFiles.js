@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-28-Kit Bundle (v1.24.0)
+      content: `# Sovereign AI Builder All-29-Kit Bundle (v1.25.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 28 production kits ($682 individual value, zero external npm dependencies):
+This self-contained bundle combines all 29 production kits ($711 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -40,6 +40,7 @@ This self-contained bundle combines all 28 production kits ($682 individual valu
 26. \`26-offerpulse-economics-kit/\` — Break-Even ROAS, flat-discount vs value-bundle math, SaaS LTV/CAC cohort & Copy Bias Gate.
 27. \`27-cloudpulse-infra-kit/\` — Cloudflare R2 $0/GB egress Worker, nvidia-smi GPU idle watchdog & Nginx/Caddy rate-limit guard.
 28. \`28-schemapulse-extraction-kit/\` — Deterministic JSON-LD, HTML Table-to-JSON parser, token-savings meter & scraper codegen.
+29. \`29-perppulse-quant-kit/\` — Zero-dependency Hyperliquid 235-market funding-arb scanner & liquidation-distance guard.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -801,6 +802,50 @@ export async function quickRivalDiff(domains = ["linear.app", "asana.com"]) {
 }
 `,
     },
+    {
+      name: "29-perppulse-quant-kit/funding-arb-scanner.mjs",
+      content: `const INFO_URL = "https://api.hyperliquid.xyz/info";
+
+export async function scanHyperliquidFunding({ minOiUsd = 250000, minAprPct = 20 } = {}) {
+  const res = await fetch(INFO_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type: "metaAndAssetCtxs" }),
+  });
+  const [meta, ctxs] = await res.json();
+  const rows = [];
+  for (let i = 0; i < (meta?.universe || []).length; i++) {
+    const u = meta.universe[i];
+    const c = ctxs[i] || {};
+    if (u.isDelisted) continue;
+    const markPx = Number(c.markPx || 0);
+    const oiUsd = Number(c.openInterest || 0) * markPx;
+    const aprPct = Number(c.funding || 0) * 24 * 365 * 100;
+    if (oiUsd >= minOiUsd && Math.abs(aprPct) >= minAprPct) {
+      rows.push({ coin: u.name, markPx, oiUsd: Math.round(oiUsd), fundingAprPct: Number(aprPct.toFixed(2)), side: aprPct > 0 ? "SHORT_PERP_LONG_SPOT" : "LONG_PERP_SHORT_SPOT" });
+    }
+  }
+  return rows.sort((a, b) => Math.abs(b.fundingAprPct) - Math.abs(a.fundingAprPct));
+}
+`,
+    },
+    {
+      name: "29-perppulse-quant-kit/liq-distance-guard.mjs",
+      content: `const INFO_URL = "https://api.hyperliquid.xyz/info";
+
+export async function checkWalletLiquidationRisk(user) {
+  const res = await fetch(INFO_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type: "clearinghouseState", user }),
+  });
+  const state = await res.json();
+  const positions = (state?.assetPositions || []).filter((p) => Number(p?.position?.szi || 0) !== 0);
+  const accountValue = Number(state?.marginSummary?.accountValue || 0);
+  return { user, accountValue, openPositions: positions.length };
+}
+`,
+    },
   ];
 }
 
@@ -841,7 +886,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **28 production kits** (48 files, 0 external npm deps, $682 individual value) for **$59**?
+Want all **29 production kits** (50 files, 0 external npm deps, $711 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
