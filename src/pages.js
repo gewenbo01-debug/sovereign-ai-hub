@@ -292,7 +292,7 @@ export function renderHomePage(baseUrl) {
       tier2Title: '2. 单套独立源码 ($19–$29 / ¥139–¥199) 或 29 件套合辑 ($59 / ¥399)',
       tier2Desc: '5 条 EVM 链 USDC/USDT 自助验签秒发 ZIP，或通过 PayPal / 微信 / 支付宝直付。',
       tier3Title: '3. 1v1 硅基架构私享部署 ($499 / 2 小时)',
-      tier3Desc: '为您部署全套 x402 + MCP 零抽成变现闭环（微信/支付宝/PayPal/链上直结）。'
+      tier3Desc: '为您部署全套 x402 + MCP 零抽成收款架构（微信/支付宝/PayPal/链上直结）。'
     };
     const EN_COPY = {};
     function toggleLang() {
