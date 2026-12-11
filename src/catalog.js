@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "triagepulse-x402",
+    name: "TriagePulse x402",
+    tagline: "Zero-seat-tax Canny ($79/mo) alternative: deterministic user feedback & GitHub issue clustering, RICE/churn scoring & self-hosted collector kit ($0.005 Base USDC)",
+    liveUrl: "https://triage.psyverse.fun",
+    mcpUrl: "https://triage.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/triagepulse-x402",
+    freeEndpoint: "/api/sample?preset=saas-launch-chaos",
+    paidEndpoint: "/api/triage-feedback",
+    paidPriceUsd: 0.005,
+    kitName: "TriagePulse Feedback Triage Kit",
+    kitPriceUsd: 29,
+  },
+  {
     id: "errorpulse-x402",
     name: "ErrorPulse x402",
     tagline: "2KB Sentry alternative: deterministic JS/Node stack-trace fingerprinting, root-cause patch hints & self-hosted Edge/Docker collector ($0.005 Base USDC)",
@@ -512,11 +525,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-31-Kit Bundle",
+      name: "Sovereign AI Builder All-32-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TriagePulse Feedback Triage Kit", individualUsd: 29, folder: "32-triagepulse-kit/" },
         { name: "ErrorPulse 2KB Collector Pro Kit", individualUsd: 29, folder: "31-errorpulse-kit/" },
         { name: "StoreKit & ASC Automation Pro Kit", individualUsd: 29, folder: "30-asc-config-kit/" },
         { name: "PerpPulse Hyperliquid Quant & Arb Kit", individualUsd: 29, folder: "29-perppulse-quant-kit/" },
@@ -623,6 +637,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "triagepulse-x402": "32-triagepulse-kit/",
   "errorpulse-x402": "31-errorpulse-kit/",
   "asc-config-x402": "30-asc-config-kit/",
   "perppulse-x402": "29-perppulse-quant-kit/",
