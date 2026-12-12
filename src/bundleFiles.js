@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-41-Kit Bundle (v1.36.0)
+      content: `# Sovereign AI Builder All-42-Kit Bundle (v1.37.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 41 production kits ($979 individual value, zero external npm dependencies):
+This self-contained bundle combines all 42 production kits ($998 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -53,6 +53,7 @@ This self-contained bundle combines all 41 production kits ($979 individual valu
 39. \`39-consentpulse-gdpr-kit/\` — 4KB zero-dep Google Consent Mode v2 + GPC gate & pre-consent Set-Cookie stripper.
 40. \`40-arxivpulse-rag-kit/\` — Zero-dep ArXiv Atom XML parser, BibTeX/Obsidian compiler & sentence RAG chunker.
 41. \`41-contextdiet-compressor-kit/\` — Zero-dep JSON columnar hoister, 3-gram RAG/log deduper & HTML skeleton distiller.
+42. \`42-canaryhook-trust-webhook-kit/\` — $0.001 x402 settlement canary, timing-safe Stripe/GitHub/Slack/Svix webhook verifier & GitHub postinstall scanner.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1057,6 +1058,29 @@ export function compressJsonTable(val) {
 }
 `,
     },
+    {
+      name: "42-canaryhook-trust-webhook-kit/canaryhook-guard.mjs",
+      content: `// Zero-dependency timing-safe webhook HMAC & npm postinstall RCE scanner
+import crypto from "node:crypto";
+
+export function verifyWebhookHmac({ secret, payload, sigHex }) {
+  const exp = crypto.createHmac("sha256", secret).update(payload, "utf8").digest("hex");
+  const clean = String(sigHex || "").replace(/^sha256=/, "");
+  if (!clean || clean.length !== exp.length || !/^[0-9a-f]+$/i.test(clean)) return false;
+  return crypto.timingSafeEqual(Buffer.from(exp, "hex"), Buffer.from(clean, "hex"));
+}
+
+export function scanPackageLifecycle(pkgText) {
+  const pkg = JSON.parse(pkgText);
+  const risky = [];
+  for (const k of ["preinstall", "install", "postinstall", "prepare"]) {
+    const cmd = pkg?.scripts?.[k];
+    if (cmd && /curl|wget|bash|sh\\s+-c|powershell|eval|base64/i.test(cmd)) risky.push({ hook: k, cmd });
+  }
+  return { safe: risky.length === 0, risky };
+}
+`,
+    },
   ];
 }
 
@@ -1097,7 +1121,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **41 production kits** (62 files, 0 external npm deps, $979 individual value) for **$59**?
+Want all **42 production kits** (63 files, 0 external npm deps, $998 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}

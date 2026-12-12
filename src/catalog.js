@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "canaryhook-x402",
+    name: "CanaryHook x402",
+    tagline: "Zero-param $0.001 Base USDC x402 settlement canary, timing-safe Stripe/GitHub/Slack/Svix webhook verifier & GitHub repo honeypot scanner ($0.001–$0.004 Base USDC)",
+    liveUrl: "https://canary.psyverse.fun",
+    mcpUrl: "https://canary.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/canaryhook-x402",
+    freeEndpoint: "/api/sample/canary",
+    paidEndpoint: "/api/canary",
+    paidPriceUsd: 0.001,
+    kitName: "CanaryHook Trust & Webhook Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "contextdiet-x402",
     name: "ContextDiet x402",
     tagline: "Zero-key JSON columnar hoister, 3-gram RAG/log deduplicator & SSRF-guarded HTML-to-Markdown/BM25 distiller ($0.002–$0.004 Base USDC)",
@@ -642,11 +655,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-41-Kit Bundle",
+      name: "Sovereign AI Builder All-42-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "CanaryHook Trust & Webhook Kit", individualUsd: 19, folder: "42-canaryhook-trust-webhook-kit/" },
         { name: "ContextDiet Compressor Kit", individualUsd: 19, folder: "41-contextdiet-compressor-kit/" },
         { name: "ArxivPulse Research & RAG Kit", individualUsd: 19, folder: "40-arxivpulse-rag-kit/" },
         { name: "ConsentPulse GDPR & Consent Mode Kit", individualUsd: 19, folder: "39-consentpulse-gdpr-kit/" },
@@ -763,6 +777,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "canaryhook-x402": "42-canaryhook-trust-webhook-kit/",
   "contextdiet-x402": "41-contextdiet-compressor-kit/",
   "arxivpulse-x402": "40-arxivpulse-rag-kit/",
   "consentpulse-x402": "39-consentpulse-gdpr-kit/",
