@@ -2,6 +2,32 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "swappulse-x402",
+    name: "SwapPulse x402",
+    tagline: "Zero-API-key Base & EVM DEX swap quotes (KyberSwap/OpenOcean/ParaSwap), executable calldata builder, ERC-20/721 totalSupply() RPC & pool liquidity ($0.001–$0.004 Base USDC)",
+    liveUrl: "https://swappulse.psyverse.fun",
+    mcpUrl: "https://swappulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/swappulse-x402",
+    freeEndpoint: "/api/sample/quote",
+    paidEndpoint: "/api/swap/quote",
+    paidPriceUsd: 0.002,
+    kitName: "SwapPulse DEX Execution Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "coinchart-x402",
+    name: "CoinChart x402",
+    tagline: "Zero-API-key token price, market cap, supply, evenly-spaced DefiLlama price charts, multi-period % deltas & 4-venue perp funding/OI ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://coinchart.psyverse.fun",
+    mcpUrl: "https://coinchart.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/coinchart-x402",
+    freeEndpoint: "/api/sample/metrics",
+    paidEndpoint: "/api/token/metrics",
+    paidPriceUsd: 0.002,
+    kitName: "CoinChart Quant Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "placepulse-x402",
     name: "PlacePulse x402",
     tagline: "Zero-API-key Local Business & POI Search (OSM Photon+Nominatim), Open-Meteo Global Weather & US AQI, and Haversine Geo-Distance Matrix ($0.002 Base USDC)",
@@ -720,11 +746,13 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-47-Kit Bundle",
+      name: "Sovereign AI Builder All-49-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SwapPulse DEX Execution Kit", individualUsd: 19, folder: "49-swappulse-dex-kit/" },
+        { name: "CoinChart Quant Kit", individualUsd: 19, folder: "48-coinchart-quant-kit/" },
         { name: "PlacePulse Geo & Weather Kit", individualUsd: 19, folder: "47-placepulse-geo-kit/" },
         { name: "IpPulse Fraud Shield Kit", individualUsd: 19, folder: "46-ippulse-fraud-shield-kit/" },
         { name: "EntityPulse KYB Guard Kit", individualUsd: 19, folder: "45-entitypulse-kyb-guard-kit/" },
@@ -847,6 +875,8 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "swappulse-x402": "49-swappulse-dex-kit/",
+  "coinchart-x402": "48-coinchart-quant-kit/",
   "placepulse-x402": "47-placepulse-geo-kit/",
   "ippulse-x402": "46-ippulse-fraud-shield-kit/",
   "entitypulse-x402": "45-entitypulse-kyb-guard-kit/",
