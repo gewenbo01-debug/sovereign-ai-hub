@@ -45,8 +45,8 @@ async function runTests() {
   assert.ok(roi.summary.paybackDays > 0 && roi.summary.paybackDays < 10);
 
   const cat = buildFullCatalog("https://sovereign-ai.psyverse.fun");
-  assert.equal(cat.services.length, 52);
-  assert.equal(cat.bundle.includedKits.length, 50);
+  assert.equal(cat.services.length, 53);
+  assert.equal(cat.bundle.includedKits.length, 51);
   assert.equal(cat.bundle.priceUsd, 59);
 
   // 2. ZIP builder starts with PK header and includes all 8 kit folders
@@ -96,6 +96,7 @@ async function runTests() {
   assert.ok(zipText.includes("48-coinchart-quant-kit/coinchart-quant.mjs"));
   assert.ok(zipText.includes("49-swappulse-dex-kit/swappulse-dex.mjs"));
   assert.ok(zipText.includes("50-quantpulse-signal-kit/quantpulse-signal.mjs"));
+  assert.ok(zipText.includes("51-bridgepulse-router-kit/bridgepulse-router.mjs"));
 
   // 2b. Free starter sample ZIP contains 6 runnable files
   const sampleZip = buildSampleZipBuffer();
@@ -204,7 +205,7 @@ async function runTests() {
     const home = await fetch(`${baseUrl}/`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Sovereign AI Builder All-50-Kit Bundle"));
+    assert.ok(homeHtml.includes("Sovereign AI Builder All-51-Kit Bundle"));
     assert.ok(homeHtml.includes("mcpConfigOut"));
     assert.ok(homeHtml.includes("1v1 Architecture Setup"));
     assert.ok(homeHtml.includes("/api/download-sample"));
@@ -231,7 +232,7 @@ async function runTests() {
     const mcpCfgAll = await fetch(`${baseUrl}/api/mcp-config?tools=all&client=claude_code`);
     assert.equal(mcpCfgAll.status, 200);
     const mcpCfgAllJson = await mcpCfgAll.json();
-    assert.equal(mcpCfgAllJson.serverCount, 53);
+    assert.equal(mcpCfgAllJson.serverCount, 54);
 
     const headHome = await fetch(`${baseUrl}/`, { method: "HEAD" });
     assert.equal(headHome.status, 200);
@@ -259,7 +260,7 @@ async function runTests() {
     const body402 = await brief402.json();
     assert.equal(body402.x402Version, 2);
     assert.equal(body402.accepts[0].payTo, PAY_TO_ADDRESS);
-    assert.ok(body402.human_fallback.note.includes("All-50-Kit Bundle"));
+    assert.ok(body402.human_fallback.note.includes("All-51-Kit Bundle"));
 
     // Programmatic SEO tool sandbox pages & sitemap
     const toolPageRes = await fetch(`${baseUrl}/tools/mcp-shield-x402`);
@@ -302,7 +303,8 @@ async function runTests() {
     assert.ok(sitemapXml.includes("/tools/coinchart-x402"));
     assert.ok(sitemapXml.includes("/tools/swappulse-x402"));
     assert.ok(sitemapXml.includes("/tools/quantpulse-x402"));
-    assert.equal((sitemapXml.match(/<url>/g) || []).length, 56);
+    assert.ok(sitemapXml.includes("/tools/bridgepulse-x402"));
+    assert.equal((sitemapXml.match(/<url>/g) || []).length, 57);
 
     const starter402 = await fetch(`${baseUrl}/api/starter-pack`);
     assert.equal(starter402.status, 402);

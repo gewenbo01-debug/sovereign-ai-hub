@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "bridgepulse-x402",
+    name: "BridgePulse x402",
+    tagline: "Zero-API-key cross-chain bridge quote & calldata aggregator (Relay, deBridge DLN, LI.FI), 477-stablecoin depeg radar & yield break-even oracle ($0.002–$0.004 Base USDC)",
+    liveUrl: "https://bridgepulse.psyverse.fun",
+    mcpUrl: "https://bridgepulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/bridgepulse-x402",
+    freeEndpoint: "/api/sample/quote",
+    paidEndpoint: "/api/bridge/quote",
+    paidPriceUsd: 0.002,
+    kitName: "BridgePulse Router Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "quantpulse-x402",
     name: "QuantPulse x402",
     tagline: "Zero-API-key BTC/ETH/SOL 60-minute probabilistic forecast, multi-asset RSI-14/EMA/MACD/ATR quant signals & Fear & Greed + DefiLlama macro regime ($0.002–$0.003 Base USDC)",
@@ -759,11 +772,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-50-Kit Bundle",
+      name: "Sovereign AI Builder All-51-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "BridgePulse Router Kit", individualUsd: 19, folder: "51-bridgepulse-router-kit/" },
         { name: "QuantPulse Signal Kit", individualUsd: 19, folder: "50-quantpulse-signal-kit/" },
         { name: "SwapPulse DEX Execution Kit", individualUsd: 19, folder: "49-swappulse-dex-kit/" },
         { name: "CoinChart Quant Kit", individualUsd: 19, folder: "48-coinchart-quant-kit/" },
@@ -889,6 +903,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "bridgepulse-x402": "51-bridgepulse-router-kit/",
   "quantpulse-x402": "50-quantpulse-signal-kit/",
   "swappulse-x402": "49-swappulse-dex-kit/",
   "coinchart-x402": "48-coinchart-quant-kit/",
