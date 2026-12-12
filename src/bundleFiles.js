@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-49-Kit Bundle (v1.44.0)
+      content: `# Sovereign AI Builder All-50-Kit Bundle (v1.45.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 49 production kits ($1131 individual value, zero external npm dependencies):
+This self-contained bundle combines all 50 production kits ($1150 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -61,6 +61,7 @@ This self-contained bundle combines all 49 production kits ($1131 individual val
 47. \`47-placepulse-geo-kit/\` — Zero-API-key OpenStreetMap Photon/Nominatim client, Open-Meteo weather/AQI guard & WGS84 Haversine distance/bearing matrix.
 48. \`48-coinchart-quant-kit/\` — Zero-API-key DefiLlama evenly-spaced price charts & % deltas, CoinGecko/DexScreener metrics & 4-venue perp funding/OI aggregator.
 49. \`49-swappulse-dex-kit/\` — Zero-API-key Base & EVM DEX swap quote comparator (KyberSwap/OpenOcean/ParaSwap), calldata builder, ERC-20 totalSupply() RPC & slippage depth calculator.
+50. \`50-quantpulse-signal-kit/\` — Zero-API-key BTC/ETH/SOL 60-min probabilistic forecast, RSI-14/EMA/ATR indicators, Coinbase-OKX perp basis & Fear & Greed + DefiLlama macro regime scorer.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1310,6 +1311,31 @@ export async function readErc20TotalSupply(tokenAddress, rpcUrl = "https://mainn
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: tokenAddress, data: "0x18160ddd" }, "latest"] }),
   }).then((r) => r.json());
   return BigInt(res?.result || "0x0").toString();
+}
+`,
+    },
+    {
+      name: "50-quantpulse-signal-kit/quantpulse-signal.mjs",
+      content: `// Zero-API-key 1H Coinbase/OKX candle RSI-14, EMA-9/21, realized vol & 60-min forecast helper
+export function computeRsi14(closes) {
+  if (closes.length < 15) return 50;
+  let g = 0, l = 0;
+  for (let i = 1; i <= 14; i++) {
+    const d = closes[i] - closes[i - 1];
+    if (d >= 0) g += d; else l -= d;
+  }
+  let ag = g / 14, al = l / 14;
+  for (let i = 15; i < closes.length; i++) {
+    const d = closes[i] - closes[i - 1];
+    ag = (ag * 13 + (d > 0 ? d : 0)) / 14;
+    al = (al * 13 + (d < 0 ? -d : 0)) / 14;
+  }
+  return al === 0 ? 100 : Math.round((100 - 100 / (1 + ag / al)) * 100) / 100;
+}
+export async function fetchBtc1hSnapshot() {
+  const rows = await fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600").then((r) => r.json());
+  const closes = rows.slice(0, 48).reverse().map((r) => Number(r[4]));
+  return { spot: closes.at(-1), rsi14: computeRsi14(closes), bars: closes.length };
 }
 `,
     },

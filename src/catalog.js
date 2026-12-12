@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "quantpulse-x402",
+    name: "QuantPulse x402",
+    tagline: "Zero-API-key BTC/ETH/SOL 60-minute probabilistic forecast, multi-asset RSI-14/EMA/MACD/ATR quant signals & Fear & Greed + DefiLlama macro regime ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://quantpulse.psyverse.fun",
+    mcpUrl: "https://quantpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/quantpulse-x402",
+    freeEndpoint: "/api/sample/forecast-1h",
+    paidEndpoint: "/api/quant/forecast-1h",
+    paidPriceUsd: 0.003,
+    kitName: "QuantPulse Signal Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "swappulse-x402",
     name: "SwapPulse x402",
     tagline: "Zero-API-key Base & EVM DEX swap quotes (KyberSwap/OpenOcean/ParaSwap), executable calldata builder, ERC-20/721 totalSupply() RPC & pool liquidity ($0.001–$0.004 Base USDC)",
@@ -746,11 +759,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-49-Kit Bundle",
+      name: "Sovereign AI Builder All-50-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "QuantPulse Signal Kit", individualUsd: 19, folder: "50-quantpulse-signal-kit/" },
         { name: "SwapPulse DEX Execution Kit", individualUsd: 19, folder: "49-swappulse-dex-kit/" },
         { name: "CoinChart Quant Kit", individualUsd: 19, folder: "48-coinchart-quant-kit/" },
         { name: "PlacePulse Geo & Weather Kit", individualUsd: 19, folder: "47-placepulse-geo-kit/" },
@@ -875,6 +889,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "quantpulse-x402": "50-quantpulse-signal-kit/",
   "swappulse-x402": "49-swappulse-dex-kit/",
   "coinchart-x402": "48-coinchart-quant-kit/",
   "placepulse-x402": "47-placepulse-geo-kit/",
