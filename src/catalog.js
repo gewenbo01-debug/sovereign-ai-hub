@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "gaspulse-x402",
+    name: "GasPulse x402",
+    tagline: "Zero-key Base L2 & EVM EIP-1559 fee percentiles (p25/p50/p75/p90), 5-chain tx USD estimator & ERC-20 balance scanner ($0.001–$0.002 Base USDC)",
+    liveUrl: "https://gaspulse.psyverse.fun",
+    mcpUrl: "https://gaspulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/gaspulse-x402",
+    freeEndpoint: "/api/sample/gas",
+    paidEndpoint: "/api/gas/base",
+    paidPriceUsd: 0.001,
+    kitName: "GasPulse RPC Guard Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "canaryhook-x402",
     name: "CanaryHook x402",
     tagline: "Zero-param $0.001 Base USDC x402 settlement canary, timing-safe Stripe/GitHub/Slack/Svix webhook verifier & GitHub repo honeypot scanner ($0.001–$0.004 Base USDC)",
@@ -655,11 +668,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-42-Kit Bundle",
+      name: "Sovereign AI Builder All-43-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "GasPulse RPC Guard Kit", individualUsd: 19, folder: "43-gaspulse-rpc-guard-kit/" },
         { name: "CanaryHook Trust & Webhook Kit", individualUsd: 19, folder: "42-canaryhook-trust-webhook-kit/" },
         { name: "ContextDiet Compressor Kit", individualUsd: 19, folder: "41-contextdiet-compressor-kit/" },
         { name: "ArxivPulse Research & RAG Kit", individualUsd: 19, folder: "40-arxivpulse-rag-kit/" },
@@ -777,6 +791,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "gaspulse-x402": "43-gaspulse-rpc-guard-kit/",
   "canaryhook-x402": "42-canaryhook-trust-webhook-kit/",
   "contextdiet-x402": "41-contextdiet-compressor-kit/",
   "arxivpulse-x402": "40-arxivpulse-rag-kit/",

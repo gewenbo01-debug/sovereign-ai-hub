@@ -17,7 +17,7 @@ export function buildX402Discovery(baseUrl) {
     version: 2,
     service: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 44 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-42-Kit Bundle ($998 value).",
+      "Unified Sovereign AI Builder Hub: 45 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-43-Kit Bundle ($1,017 value).",
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,
@@ -46,11 +46,11 @@ export function buildX402Discovery(baseUrl) {
         network: "eip155:8453",
         asset: BASE_USDC_ADDRESS,
         payTo: PAY_TO_ADDRESS,
-        description: "All-44 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+        description: "All-45 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
         paymentRequiredSample: buildPaymentRequiredBody({
           amountAtomic: PRICING.starterPackAtomic,
           resourceUrl: packUrl,
-          description: "All-44 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+          description: "All-45 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
         }),
       },
     ],
@@ -64,7 +64,7 @@ export function buildOpenApiSpec(baseUrl) {
       title: `${SERVICE_NAME} API`,
       version: SERVICE_VERSION,
       description:
-        "Catalog of 44 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-42-Kit Bundle.",
+        "Catalog of 45 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-43-Kit Bundle.",
       "x-guidance":
         "Use FREE GET /api/catalog and POST /api/roi-calc first. Use PAID GET /api/stack-brief ($0.01 Base USDC) or GET /api/starter-pack ($0.50 Base USDC via x402).",
       contact: {
@@ -85,7 +85,7 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/catalog": {
         get: {
           operationId: "getSovereignCatalog",
-          summary: "Full catalog of 44 live x402/MCP tools and the $59 All-42-Kit Bundle",
+          summary: "Full catalog of 45 live x402/MCP tools and the $59 All-43-Kit Bundle",
           security: [],
           responses: { "200": { description: "Catalog JSON" } },
         },
@@ -196,12 +196,12 @@ export function buildMcpDiscovery(baseUrl) {
 
 export function buildLlmsTxt(baseUrl) {
   return `# ${SERVICE_NAME}
-> Unified storefront, 44 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-42-Kit Bundle checkout ($998 value) for indie AI builders.
+> Unified storefront, 45 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-43-Kit Bundle checkout ($1,017 value) for indie AI builders.
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
-- Programmatic Tool Pages (44 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
+- Programmatic Tool Pages (45 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
 - 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
 - Free Runnable 6-File Sample ZIP (GET): ${baseUrl}/api/download-sample
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
@@ -221,7 +221,7 @@ export function buildAgentCard(baseUrl) {
   return {
     name: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 33 live x402/MCP diagnostic tools, free stack leakage & ROI calculator, $0.50 All-33 MCP starter pack, and $59 All-31-Kit Builder Bundle.",
+      "Unified Sovereign AI Builder Hub: 45 live x402/MCP diagnostic tools, free stack leakage & ROI calculator, $0.50 All-45 MCP starter pack, and $59 All-43-Kit Builder Bundle.",
     url: `${baseUrl}/api/stack-brief`,
     version: SERVICE_VERSION,
     provider: {

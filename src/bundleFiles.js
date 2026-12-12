@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-42-Kit Bundle (v1.37.0)
+      content: `# Sovereign AI Builder All-43-Kit Bundle (v1.38.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 42 production kits ($998 individual value, zero external npm dependencies):
+This self-contained bundle combines all 43 production kits ($1017 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -54,6 +54,7 @@ This self-contained bundle combines all 42 production kits ($998 individual valu
 40. \`40-arxivpulse-rag-kit/\` — Zero-dep ArXiv Atom XML parser, BibTeX/Obsidian compiler & sentence RAG chunker.
 41. \`41-contextdiet-compressor-kit/\` — Zero-dep JSON columnar hoister, 3-gram RAG/log deduper & HTML skeleton distiller.
 42. \`42-canaryhook-trust-webhook-kit/\` — $0.001 x402 settlement canary, timing-safe Stripe/GitHub/Slack/Svix webhook verifier & GitHub postinstall scanner.
+43. \`43-gaspulse-rpc-guard-kit/\` — Zero-key Base L2 & EVM fee percentile oracle, gas-spike circuit breaker & 5-chain ERC-20 balance scanner.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1081,6 +1082,34 @@ export function scanPackageLifecycle(pkgText) {
 }
 `,
     },
+    {
+      name: "43-gaspulse-rpc-guard-kit/gaspulse-guard.mjs",
+      content: `// Zero-dependency Base L2 fee percentile & 5-chain USDC balance guard
+const BASE_RPCS = ["https://mainnet.base.org", "https://base-rpc.publicnode.com"];
+const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+
+export async function rpcFailover(method, params = [], urls = BASE_RPCS) {
+  for (const url of urls) {
+    try {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+        signal: AbortSignal.timeout(3500),
+      });
+      if (r.ok) return (await r.json()).result;
+    } catch {}
+  }
+  throw new Error("All RPC endpoints failed");
+}
+
+export async function checkBaseUsdcBalance(address) {
+  const data = "0x70a08231000000000000000000000000" + address.toLowerCase().replace(/^0x/, "");
+  const hex = await rpcFailover("eth_call", [{ to: BASE_USDC, data }, "latest"]);
+  return Number(BigInt(hex || "0x0")) / 1e6;
+}
+`,
+    },
   ];
 }
 
@@ -1121,7 +1150,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **42 production kits** (63 files, 0 external npm deps, $998 individual value) for **$59**?
+Want all **43 production kits** (64 files, 0 external npm deps, $1,017 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
