@@ -17,7 +17,7 @@ export function buildX402Discovery(baseUrl) {
     version: 2,
     service: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 47 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-45-Kit Bundle ($1,055 value).",
+      "Unified Sovereign AI Builder Hub: 48 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-46-Kit Bundle ($1,074 value).",
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,
@@ -64,7 +64,7 @@ export function buildOpenApiSpec(baseUrl) {
       title: `${SERVICE_NAME} API`,
       version: SERVICE_VERSION,
       description:
-        "Catalog of 47 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-45-Kit Bundle.",
+        "Catalog of 48 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-46-Kit Bundle.",
       "x-guidance":
         "Use FREE GET /api/catalog and POST /api/roi-calc first. Use PAID GET /api/stack-brief ($0.01 Base USDC) or GET /api/starter-pack ($0.50 Base USDC via x402).",
       contact: {
@@ -85,7 +85,7 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/catalog": {
         get: {
           operationId: "getSovereignCatalog",
-          summary: "Full catalog of 47 live x402/MCP tools and the $59 All-45-Kit Bundle",
+          summary: "Full catalog of 48 live x402/MCP tools and the $59 All-46-Kit Bundle",
           security: [],
           responses: { "200": { description: "Catalog JSON" } },
         },
@@ -196,12 +196,12 @@ export function buildMcpDiscovery(baseUrl) {
 
 export function buildLlmsTxt(baseUrl) {
   return `# ${SERVICE_NAME}
-> Unified storefront, 47 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-45-Kit Bundle checkout ($1,055 value) for indie AI builders.
+> Unified storefront, 48 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-46-Kit Bundle checkout ($1,074 value) for indie AI builders.
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
-- Programmatic Tool Pages (47 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
+- Programmatic Tool Pages (48 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
 - 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
 - Free Runnable 6-File Sample ZIP (GET): ${baseUrl}/api/download-sample
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
@@ -221,7 +221,7 @@ export function buildAgentCard(baseUrl) {
   return {
     name: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 47 live x402/MCP diagnostic tools, free stack leakage & ROI calculator, $0.50 All-47 MCP starter pack, and $59 All-45-Kit Builder Bundle.",
+      "Unified Sovereign AI Builder Hub: 48 live x402/MCP diagnostic tools, free stack leakage & ROI calculator, $0.50 All-48 MCP starter pack, and $59 All-46-Kit Builder Bundle.",
     url: `${baseUrl}/api/stack-brief`,
     version: SERVICE_VERSION,
     provider: {

@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-45-Kit Bundle (v1.40.0)
+      content: `# Sovereign AI Builder All-46-Kit Bundle (v1.41.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 45 production kits ($1055 individual value, zero external npm dependencies):
+This self-contained bundle combines all 46 production kits ($1074 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -57,6 +57,7 @@ This self-contained bundle combines all 45 production kits ($1055 individual val
 43. \`43-gaspulse-rpc-guard-kit/\` — Zero-key Base L2 & EVM fee percentile oracle, gas-spike circuit breaker & 5-chain ERC-20 balance scanner.
 44. \`44-solpulse-rpc-guard-kit/\` — Zero-key Solana priority-fee percentile oracle, Jito bundle tip floor, tx balance-delta decoder & SPL/Token-2022 mint rug scanner.
 45. \`45-entitypulse-kyb-guard-kit/\` — Zero-key Brazil CNPJ mod-11 validator + BrasilAPI/CNPJ.ws failover, Global GLEIF LEI mod 97-10 checker, OFAC/UN sanctions & wallet guard & SSRF-safe domain KYB probe.
+46. \`46-ippulse-fraud-shield-kit/\` — Sub-millisecond IPv4 CIDR binary search across AWS/GCP/Cloudflare, Tor Exit & Spamhaus DROP ranges + Express/Cloudflare fraud middleware.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1183,6 +1184,48 @@ export function checkSanctionsBlocklist({ query = "", address = "", blocklist = 
 }
 `,
     },
+    {
+      name: "46-ippulse-fraud-shield-kit/ippulse-cidr-guard.mjs",
+      content: `// Zero-dependency IPv4 CIDR binary search & Tor/Spamhaus risk guard
+import net from "node:net";
+
+export function ipv4ToInt(ip) {
+  const parts = String(ip || "").trim().split(".");
+  if (parts.length !== 4) return null;
+  let n = 0;
+  for (const p of parts) {
+    if (!/^\\\\d{1,3}$/.test(p)) return null;
+    const v = Number(p);
+    if (v < 0 || v > 255) return null;
+    n = n * 256 + v;
+  }
+  return n >>> 0;
+}
+
+export function matchCidrLabel(intervals, ipInt) {
+  let lo = 0, hi = intervals.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >>> 1;
+    const [start, end, label] = intervals[mid];
+    if (ipInt < start) hi = mid - 1;
+    else if (ipInt > end) lo = mid + 1;
+    else return label;
+  }
+  return null;
+}
+
+export function scoreIpRisk(ip, { torSet = new Set(), spamhaus = [], cloud = [] } = {}) {
+  if (net.isIP(ip) !== 4) return { ip, score: 15, verdict: "ALLOW" };
+  const n = ipv4ToInt(ip);
+  let score = 0;
+  if (matchCidrLabel(spamhaus, n)) score += 85;
+  if (torSet.has(n)) score += 70;
+  if (matchCidrLabel(cloud, n)) score += 30;
+  score = Math.min(100, score);
+  return { ip, score, verdict: score >= 75 ? "BLOCK" : score >= 35 ? "CHALLENGE" : "ALLOW" };
+}
+`,
+    },
   ];
 }
 
@@ -1223,7 +1266,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **45 production kits** (66 files, 0 external npm deps, $1,055 individual value) for **$59**?
+Want all **46 production kits** (67 files, 0 external npm deps, $1,074 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}

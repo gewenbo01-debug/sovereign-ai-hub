@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "ippulse-x402",
+    name: "IpPulse x402",
+    tagline: "Zero-key IP geolocation, ASN/BGP, 14,269 AWS/GCP/Cloudflare/Tor/Spamhaus DROP CIDRs & 25-IP batch fraud screen ($0.003–$0.03 Base USDC)",
+    liveUrl: "https://ippulse.psyverse.fun",
+    mcpUrl: "https://ippulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/ippulse-x402",
+    freeEndpoint: "/api/sample/intel",
+    paidEndpoint: "/api/ip/intel",
+    paidPriceUsd: 0.003,
+    kitName: "IpPulse Fraud Shield Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "entitypulse-x402",
     name: "EntityPulse x402",
     tagline: "Zero-key Brazil CNPJ Receita Federal verification, Global GLEIF LEI lookup, Official OFAC SDN + UN Sanctions & Crypto Wallet screening, and vendor domain KYB auditor ($0.002–$0.05 Base USDC)",
@@ -694,11 +707,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-45-Kit Bundle",
+      name: "Sovereign AI Builder All-46-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "IpPulse Fraud Shield Kit", individualUsd: 19, folder: "46-ippulse-fraud-shield-kit/" },
         { name: "EntityPulse KYB Guard Kit", individualUsd: 19, folder: "45-entitypulse-kyb-guard-kit/" },
         { name: "SolPulse RPC Guard Kit", individualUsd: 19, folder: "44-solpulse-rpc-guard-kit/" },
         { name: "GasPulse RPC Guard Kit", individualUsd: 19, folder: "43-gaspulse-rpc-guard-kit/" },
@@ -819,6 +833,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "ippulse-x402": "46-ippulse-fraud-shield-kit/",
   "entitypulse-x402": "45-entitypulse-kyb-guard-kit/",
   "solpulse-x402": "44-solpulse-rpc-guard-kit/",
   "gaspulse-x402": "43-gaspulse-rpc-guard-kit/",
