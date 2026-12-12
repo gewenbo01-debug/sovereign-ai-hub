@@ -99,7 +99,7 @@ export function buildPaymentRequiredBody({ amountAtomic, resourceUrl, descriptio
       payment_portal: PAYMENT_PORTAL,
       ens: "gewenbo.eth",
       wallet: PAY_TO_ADDRESS,
-      note: "For the $59 Sovereign AI Builder All-44-Kit Bundle ($1,036 value, save $977), pay via Base/Arbitrum/Polygon/Ethereum/Optimism USDC/USDT or PayPal.",
+      note: "For the $59 Sovereign AI Builder All-45-Kit Bundle ($1,055 value, save $996), pay via Base/Arbitrum/Polygon/Ethereum/Optimism USDC/USDT or PayPal.",
     },
   };
 }

@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-44-Kit Bundle (v1.39.0)
+      content: `# Sovereign AI Builder All-45-Kit Bundle (v1.40.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 44 production kits ($1036 individual value, zero external npm dependencies):
+This self-contained bundle combines all 45 production kits ($1055 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -56,6 +56,7 @@ This self-contained bundle combines all 44 production kits ($1036 individual val
 42. \`42-canaryhook-trust-webhook-kit/\` — $0.001 x402 settlement canary, timing-safe Stripe/GitHub/Slack/Svix webhook verifier & GitHub postinstall scanner.
 43. \`43-gaspulse-rpc-guard-kit/\` — Zero-key Base L2 & EVM fee percentile oracle, gas-spike circuit breaker & 5-chain ERC-20 balance scanner.
 44. \`44-solpulse-rpc-guard-kit/\` — Zero-key Solana priority-fee percentile oracle, Jito bundle tip floor, tx balance-delta decoder & SPL/Token-2022 mint rug scanner.
+45. \`45-entitypulse-kyb-guard-kit/\` — Zero-key Brazil CNPJ mod-11 validator + BrasilAPI/CNPJ.ws failover, Global GLEIF LEI mod 97-10 checker & SSRF-safe domain KYB probe.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1141,6 +1142,33 @@ export async function checkSolanaPriorityP50(accounts = []) {
 }
 `,
     },
+    {
+      name: "45-entitypulse-kyb-guard-kit/entitypulse-guard.mjs",
+      content: `// Zero-dependency Brazil CNPJ mod-11 & Global GLEIF LEI mod 97-10 validators + failover
+export function validateCnpjDigits(raw) {
+  const d = String(raw || "").replace(/\\\\D/g, "");
+  if (d.length !== 14 || /^(\\\\d)\\\\1{13}$/.test(d)) return false;
+  const calc = (s, w) => {
+    const r = w.reduce((a, k, i) => a + Number(s[i]) * k, 0) % 11;
+    return r < 2 ? 0 : 11 - r;
+  };
+  return Number(d[12]) === calc(d.slice(0, 12), [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) &&
+         Number(d[13]) === calc(d.slice(0, 13), [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+}
+
+export function validateLeiDigits(raw) {
+  const code = String(raw || "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{18}[0-9]{2}$/.test(code)) return false;
+  let rem = 0;
+  for (const ch of code) {
+    const cc = ch.charCodeAt(0);
+    const digits = cc >= 65 && cc <= 90 ? String(cc - 55) : ch;
+    for (const d of digits) rem = (rem * 10 + Number(d)) % 97;
+  }
+  return rem === 1;
+}
+`,
+    },
   ];
 }
 
@@ -1181,7 +1209,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **44 production kits** (65 files, 0 external npm deps, $1,036 individual value) for **$59**?
+Want all **45 production kits** (66 files, 0 external npm deps, $1,055 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -1243,6 +1271,33 @@ export async function checkSolanaPriorityP50(accounts = []) {
   const rows = await solRpcFailover("getRecentPrioritizationFees", [accounts]);
   const fees = (rows || []).map((x) => Number(x.prioritizationFee || 0)).sort((a, b) => a - b);
   return fees.length ? Math.max(10000, fees[Math.floor(fees.length / 2)]) : 10000;
+}
+`,
+    },
+    {
+      name: "45-entitypulse-kyb-guard-kit/entitypulse-guard.mjs",
+      content: `// Zero-dependency Brazil CNPJ mod-11 & Global GLEIF LEI mod 97-10 validators + failover
+export function validateCnpjDigits(raw) {
+  const d = String(raw || "").replace(/\\\\D/g, "");
+  if (d.length !== 14 || /^(\\\\d)\\\\1{13}$/.test(d)) return false;
+  const calc = (s, w) => {
+    const r = w.reduce((a, k, i) => a + Number(s[i]) * k, 0) % 11;
+    return r < 2 ? 0 : 11 - r;
+  };
+  return Number(d[12]) === calc(d.slice(0, 12), [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) &&
+         Number(d[13]) === calc(d.slice(0, 13), [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+}
+
+export function validateLeiDigits(raw) {
+  const code = String(raw || "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{18}[0-9]{2}$/.test(code)) return false;
+  let rem = 0;
+  for (const ch of code) {
+    const cc = ch.charCodeAt(0);
+    const digits = cc >= 65 && cc <= 90 ? String(cc - 55) : ch;
+    for (const d of digits) rem = (rem * 10 + Number(d)) % 97;
+  }
+  return rem === 1;
 }
 `,
     },

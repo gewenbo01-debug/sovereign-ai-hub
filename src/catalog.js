@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "entitypulse-x402",
+    name: "EntityPulse x402",
+    tagline: "Zero-key Brazil CNPJ Receita Federal verification (BrasilAPI + CNPJ.ws failover), Global GLEIF LEI lookup & vendor domain SPF/DMARC/TLS KYB trust auditor ($0.002–$0.004 Base USDC)",
+    liveUrl: "https://entity.psyverse.fun",
+    mcpUrl: "https://entity.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/entitypulse-x402",
+    freeEndpoint: "/api/sample/cnpj",
+    paidEndpoint: "/api/entity/cnpj",
+    paidPriceUsd: 0.002,
+    kitName: "EntityPulse KYB Guard Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "solpulse-x402",
     name: "SolPulse x402",
     tagline: "Zero-key Solana priority-fee percentiles (p25/p50/p75/p90), Jito tip floor, tx balance-delta inspector & SPL/Token-2022 mint rug audit ($0.002 Base USDC)",
@@ -681,11 +694,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-44-Kit Bundle",
+      name: "Sovereign AI Builder All-45-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "EntityPulse KYB Guard Kit", individualUsd: 19, folder: "45-entitypulse-kyb-guard-kit/" },
         { name: "SolPulse RPC Guard Kit", individualUsd: 19, folder: "44-solpulse-rpc-guard-kit/" },
         { name: "GasPulse RPC Guard Kit", individualUsd: 19, folder: "43-gaspulse-rpc-guard-kit/" },
         { name: "CanaryHook Trust & Webhook Kit", individualUsd: 19, folder: "42-canaryhook-trust-webhook-kit/" },
@@ -805,6 +819,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "entitypulse-x402": "45-entitypulse-kyb-guard-kit/",
   "solpulse-x402": "44-solpulse-rpc-guard-kit/",
   "gaspulse-x402": "43-gaspulse-rpc-guard-kit/",
   "canaryhook-x402": "42-canaryhook-trust-webhook-kit/",
