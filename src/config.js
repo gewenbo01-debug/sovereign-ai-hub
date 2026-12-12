@@ -21,8 +21,8 @@ export const PRICING = {
   starterPackUsd: 0.5,
   starterPackAtomic: "500000", // 0.50 USDC (6 decimals)
   bundleUsd: 59,
-  individualTotalUsd: 1074,
-  bundleSavingsUsd: 1015,
+  individualTotalUsd: 1093,
+  bundleSavingsUsd: 1034,
 };
 
 export const EVM_PAYMENT_CHAINS = {

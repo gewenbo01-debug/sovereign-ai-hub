@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "placepulse-x402",
+    name: "PlacePulse x402",
+    tagline: "Zero-API-key Local Business & POI Search (OSM Photon+Nominatim), Open-Meteo Global Weather & US AQI, and Haversine Geo-Distance Matrix ($0.002 Base USDC)",
+    liveUrl: "https://places.psyverse.fun",
+    mcpUrl: "https://places.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/placepulse-x402",
+    freeEndpoint: "/api/sample/places",
+    paidEndpoint: "/api/places/search",
+    paidPriceUsd: 0.002,
+    kitName: "PlacePulse Geo & Weather Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "ippulse-x402",
     name: "IpPulse x402",
     tagline: "Zero-key IP geolocation, ASN/BGP, 14,269 AWS/GCP/Cloudflare/Tor/Spamhaus DROP CIDRs & 25-IP batch fraud screen ($0.003–$0.03 Base USDC)",
@@ -707,11 +720,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-46-Kit Bundle",
+      name: "Sovereign AI Builder All-47-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PlacePulse Geo & Weather Kit", individualUsd: 19, folder: "47-placepulse-geo-kit/" },
         { name: "IpPulse Fraud Shield Kit", individualUsd: 19, folder: "46-ippulse-fraud-shield-kit/" },
         { name: "EntityPulse KYB Guard Kit", individualUsd: 19, folder: "45-entitypulse-kyb-guard-kit/" },
         { name: "SolPulse RPC Guard Kit", individualUsd: 19, folder: "44-solpulse-rpc-guard-kit/" },
@@ -833,6 +847,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "placepulse-x402": "47-placepulse-geo-kit/",
   "ippulse-x402": "46-ippulse-fraud-shield-kit/",
   "entitypulse-x402": "45-entitypulse-kyb-guard-kit/",
   "solpulse-x402": "44-solpulse-rpc-guard-kit/",

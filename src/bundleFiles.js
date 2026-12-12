@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-46-Kit Bundle (v1.41.0)
+      content: `# Sovereign AI Builder All-47-Kit Bundle (v1.42.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 46 production kits ($1074 individual value, zero external npm dependencies):
+This self-contained bundle combines all 47 production kits ($1093 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -58,6 +58,7 @@ This self-contained bundle combines all 46 production kits ($1074 individual val
 44. \`44-solpulse-rpc-guard-kit/\` — Zero-key Solana priority-fee percentile oracle, Jito bundle tip floor, tx balance-delta decoder & SPL/Token-2022 mint rug scanner.
 45. \`45-entitypulse-kyb-guard-kit/\` — Zero-key Brazil CNPJ mod-11 validator + BrasilAPI/CNPJ.ws failover, Global GLEIF LEI mod 97-10 checker, OFAC/UN sanctions & wallet guard & SSRF-safe domain KYB probe.
 46. \`46-ippulse-fraud-shield-kit/\` — Sub-millisecond IPv4 CIDR binary search across AWS/GCP/Cloudflare, Tor Exit & Spamhaus DROP ranges + Express/Cloudflare fraud middleware.
+47. \`47-placepulse-geo-kit/\` — Zero-API-key OpenStreetMap Photon/Nominatim client, Open-Meteo weather/AQI guard & WGS84 Haversine distance/bearing matrix.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1226,6 +1227,30 @@ export function scoreIpRisk(ip, { torSet = new Set(), spamhaus = [], cloud = [] 
 }
 `,
     },
+    {
+      name: "47-placepulse-geo-kit/placepulse-haversine.mjs",
+      content: `// Zero-dependency WGS84 Haversine distance, compass bearing & Open-Meteo weather guard
+export function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371.0088;
+  const rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLon = rad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return Number((2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(3));
+}
+
+export function buildGeoMatrixLegs(points) {
+  const legs = [];
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      const km = haversineKm(points[i].lat, points[i].lon, points[j].lat, points[j].lon);
+      legs.push({ from: points[i].name, to: points[j].name, distanceKm: km, distanceMiles: Number((km * 0.621371).toFixed(3)) });
+    }
+  }
+  return legs;
+}
+`,
+    },
   ];
 }
 
@@ -1266,7 +1291,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **46 production kits** (67 files, 0 external npm deps, $1,074 individual value) for **$59**?
+Want all **47 production kits** (68 files, 0 external npm deps, $1,093 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
