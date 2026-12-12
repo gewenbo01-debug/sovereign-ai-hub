@@ -141,13 +141,17 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/starter-pack": {
         get: {
           operationId: "getPaidStarterPack",
-          summary: "Paid x402 All-44 MCP Client Config + Starter Code Pack ($0.50 Base USDC)",
+          summary: "Paid x402 All-49 MCP Client Config + Starter Code Pack ($0.50 Base USDC)",
           "x-payment-info": {
             protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
             price: { mode: "fixed", amount: String(PRICING.starterPackUsd), currency: "USD" },
           },
+          parameters: [
+            { name: "client", in: "query", required: false, schema: { type: "string", default: "cursor" } },
+            { name: "tools", in: "query", required: false, schema: { type: "string", default: "all" } },
+          ],
           responses: {
-            "200": { description: "All-44 MCP config & starter code pack JSON" },
+            "200": { description: "All-49 MCP config & starter code pack JSON" },
             "402": { description: "x402 Payment Required challenge" },
           },
         },
