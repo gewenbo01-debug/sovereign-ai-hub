@@ -56,7 +56,7 @@ This self-contained bundle combines all 45 production kits ($1055 individual val
 42. \`42-canaryhook-trust-webhook-kit/\` — $0.001 x402 settlement canary, timing-safe Stripe/GitHub/Slack/Svix webhook verifier & GitHub postinstall scanner.
 43. \`43-gaspulse-rpc-guard-kit/\` — Zero-key Base L2 & EVM fee percentile oracle, gas-spike circuit breaker & 5-chain ERC-20 balance scanner.
 44. \`44-solpulse-rpc-guard-kit/\` — Zero-key Solana priority-fee percentile oracle, Jito bundle tip floor, tx balance-delta decoder & SPL/Token-2022 mint rug scanner.
-45. \`45-entitypulse-kyb-guard-kit/\` — Zero-key Brazil CNPJ mod-11 validator + BrasilAPI/CNPJ.ws failover, Global GLEIF LEI mod 97-10 checker & SSRF-safe domain KYB probe.
+45. \`45-entitypulse-kyb-guard-kit/\` — Zero-key Brazil CNPJ mod-11 validator + BrasilAPI/CNPJ.ws failover, Global GLEIF LEI mod 97-10 checker, OFAC/UN sanctions & wallet guard & SSRF-safe domain KYB probe.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1166,6 +1166,20 @@ export function validateLeiDigits(raw) {
     for (const d of digits) rem = (rem * 10 + Number(d)) % 97;
   }
   return rem === 1;
+}
+`,
+    },
+    {
+      name: "45-entitypulse-kyb-guard-kit/sanctions-wallet-guard.mjs",
+      content: `// Minimal normalized OFAC SDN + UN Sanctions & EVM/BTC/TRX wallet blocklist guard
+export function normalizeSanctionsText(s) {
+  return String(s || "").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9\\s]/g, " ").replace(/\\s+/g, " ").trim();
+}
+export function checkSanctionsBlocklist({ query = "", address = "", blocklist = [] }) {
+  const q = normalizeSanctionsText(query);
+  const a = String(address || "").trim().toLowerCase();
+  const hits = blocklist.filter((e) => (a && (e.wallets || []).some((w) => w.toLowerCase() === a)) || (q && normalizeSanctionsText(e.name) === q));
+  return { blocked: hits.length > 0, matches: hits };
 }
 `,
     },

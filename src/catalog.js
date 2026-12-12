@@ -4,7 +4,7 @@ export const LIVE_SUITE = [
   {
     id: "entitypulse-x402",
     name: "EntityPulse x402",
-    tagline: "Zero-key Brazil CNPJ Receita Federal verification (BrasilAPI + CNPJ.ws failover), Global GLEIF LEI lookup & vendor domain SPF/DMARC/TLS KYB trust auditor ($0.002–$0.004 Base USDC)",
+    tagline: "Zero-key Brazil CNPJ Receita Federal verification, Global GLEIF LEI lookup, Official OFAC SDN + UN Sanctions & Crypto Wallet screening, and vendor domain KYB auditor ($0.002–$0.05 Base USDC)",
     liveUrl: "https://entity.psyverse.fun",
     mcpUrl: "https://entity.psyverse.fun/mcp",
     repoUrl: "https://github.com/gewenbo01-debug/entitypulse-x402",
