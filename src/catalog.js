@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "contextdiet-x402",
+    name: "ContextDiet x402",
+    tagline: "Zero-key JSON columnar hoister, 3-gram RAG/log deduplicator & SSRF-guarded HTML-to-Markdown/BM25 distiller ($0.002–$0.004 Base USDC)",
+    liveUrl: "https://diet.psyverse.fun",
+    mcpUrl: "https://diet.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/contextdiet-x402",
+    freeEndpoint: "/api/sample/json",
+    paidEndpoint: "/api/diet/json",
+    paidPriceUsd: 0.002,
+    kitName: "ContextDiet Compressor Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "arxivpulse-x402",
     name: "ArxivPulse x402",
     tagline: "Zero-key ArXiv Atom search, BibTeX/RIS/APA/Obsidian citation compiler, sentence-aligned RAG chunker & topic briefings ($0.003–$0.004 Base USDC)",
@@ -629,11 +642,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-40-Kit Bundle",
+      name: "Sovereign AI Builder All-41-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ContextDiet Compressor Kit", individualUsd: 19, folder: "41-contextdiet-compressor-kit/" },
         { name: "ArxivPulse Research & RAG Kit", individualUsd: 19, folder: "40-arxivpulse-rag-kit/" },
         { name: "ConsentPulse GDPR & Consent Mode Kit", individualUsd: 19, folder: "39-consentpulse-gdpr-kit/" },
         { name: "ReceiptProof 5-Chain Verifier Kit", individualUsd: 19, folder: "38-receiptproof-verifier-kit/" },
@@ -749,6 +763,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "contextdiet-x402": "41-contextdiet-compressor-kit/",
   "arxivpulse-x402": "40-arxivpulse-rag-kit/",
   "consentpulse-x402": "39-consentpulse-gdpr-kit/",
   "receiptproof-x402": "38-receiptproof-verifier-kit/",
