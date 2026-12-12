@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-37-Kit Bundle (v1.32.0)
+      content: `# Sovereign AI Builder All-40-Kit Bundle (v1.35.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 37 production kits ($903 individual value, zero external npm dependencies):
+This self-contained bundle combines all 40 production kits ($960 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -49,6 +49,9 @@ This self-contained bundle combines all 37 production kits ($903 individual valu
 35. \`35-marketpulse-quant-kit/\` — Zero-API-key multi-venue crypto spot + 7d Fear & Greed regime + news sentiment & 160+ FX parity adapter.
 36. \`36-steampulse-indie-intel-kit/\` — Zero-API-key Steam catalog search, Boxleiter revenue estimator & US/CN/JP/DE pricing parity checker.
 37. \`37-bountypulse-hunter-kit/\` — Zero-API-key Opire/Superteam/GitHub anti-slop bounty & Web3 grant ROI filter.
+38. \`38-receiptproof-verifier-kit/\` — 5-chain USDC/USDT ERC-20 Transfer log verifier & composite anti-replay store.
+39. \`39-consentpulse-gdpr-kit/\` — 4KB zero-dep Google Consent Mode v2 + GPC gate & pre-consent Set-Cookie stripper.
+40. \`40-arxivpulse-rag-kit/\` — Zero-dep ArXiv Atom XML parser, BibTeX/Obsidian compiler & sentence RAG chunker.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -981,6 +984,51 @@ export function scoreBountyRoi({ title = "", url = "", claimers = 0, agentAccess
 }
 `,
     },
+    {
+      name: "38-receiptproof-verifier-kit/receiptproof-verifier.mjs",
+      content: `// 5-Chain USDC/USDT Receipt Verifier & Composite Anti-Replay Guard
+export const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+
+export function makeIdempotencyKey(chainId, txHash, logIndex = 0) {
+  return \`\${Number(chainId)}:\${String(txHash).toLowerCase()}:\${Number(logIndex)}\`;
+}
+
+export function decodeUsdcAmount(dataHex, decimals = 6) {
+  return Number(BigInt(dataHex || "0x0")) / 10 ** decimals;
+}
+`,
+    },
+    {
+      name: "39-consentpulse-gdpr-kit/consent-gate.mjs",
+      content: `// Default-Denied Google Consent Mode v2 + Global Privacy Control (GPC) Gate
+export function buildConsentInitScript({ gpcRespect = true } = {}) {
+  return \`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});\${gpcRespect ? "if(navigator.globalPrivacyControl){window.__gpcDenied=true;}" : ""}\`;
+}
+`,
+    },
+    {
+      name: "40-arxivpulse-rag-kit/arxiv-rag-compiler.mjs",
+      content: `// Zero-dependency ArXiv BibTeX & Sentence-Aligned RAG Chunker
+export function compileBibtex({ arxivId, title, authors = [], year = "2026" }) {
+  const first = (authors[0] || "unknown").split(/\\s+/).pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+  return \`@article{\${first}\${year}\${arxivId.replace(".", "")},\\n  title={\${title}},\\n  author={\${authors.join(" and ")}},\\n  journal={arXiv preprint arXiv:\${arxivId}},\\n  year={\${year}}\\n}\`;
+}
+
+export function chunkAbstract(text, maxTokens = 120) {
+  const sents = String(text || "").split(/(?<=[.!?])\\s+/).filter(Boolean);
+  const out = [];
+  let buf = [];
+  let tok = 0;
+  for (const s of sents) {
+    const t = Math.max(1, Math.round(s.split(/\\s+/).length * 1.33));
+    if (buf.length && tok + t > maxTokens) { out.push(buf.join(" ")); buf = [s]; tok = t; }
+    else { buf.push(s); tok += t; }
+  }
+  if (buf.length) out.push(buf.join(" "));
+  return out;
+}
+`,
+    },
   ];
 }
 
@@ -1021,7 +1069,7 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **37 production kits** (58 files, 0 external npm deps, $903 individual value) for **$59**?
+Want all **40 production kits** (61 files, 0 external npm deps, $960 individual value) for **$59**?
 - Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct: ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}

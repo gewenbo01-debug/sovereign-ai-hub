@@ -2,6 +2,45 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "arxivpulse-x402",
+    name: "ArxivPulse x402",
+    tagline: "Zero-key ArXiv Atom search, BibTeX/RIS/APA/Obsidian citation compiler, sentence-aligned RAG chunker & topic briefings ($0.003–$0.004 Base USDC)",
+    liveUrl: "https://arxiv.psyverse.fun",
+    mcpUrl: "https://arxiv.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/arxivpulse-x402",
+    freeEndpoint: "/api/sample/search",
+    paidEndpoint: "/api/arxiv/search",
+    paidPriceUsd: 0.003,
+    kitName: "ArxivPulse Research & RAG Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "consentpulse-x402",
+    name: "ConsentPulse x402",
+    tagline: "Zero-key website tracking pixel inventory, pre-consent cookie leak detector, CMP & Google Consent Mode v2 auditor with JS patches ($0.003–$0.005 Base USDC)",
+    liveUrl: "https://consent.psyverse.fun",
+    mcpUrl: "https://consent.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/consentpulse-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/consent/audit",
+    paidPriceUsd: 0.004,
+    kitName: "ConsentPulse GDPR & Consent Mode Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "receiptproof-x402",
+    name: "ReceiptProof x402",
+    tagline: "Zero-key 5-chain USDC/USDT Transfer log verifier, batch escrow reconciliation, anti-replay idempotency keys & finality oracle ($0.002–$0.005 Base USDC)",
+    liveUrl: "https://receipt.psyverse.fun",
+    mcpUrl: "https://receipt.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/receiptproof-x402",
+    freeEndpoint: "/api/sample/verify",
+    paidEndpoint: "/api/receipt/verify",
+    paidPriceUsd: 0.003,
+    kitName: "ReceiptProof 5-Chain Verifier Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "bountypulse-x402",
     name: "BountyPulse x402",
     tagline: "Zero-key Opire escrow, Superteam Earn, GitHub bounty & Web3 Grant radar with deterministic anti-slop saturation & trap grading ($0.003–$0.005 Base USDC)",
@@ -590,11 +629,14 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-37-Kit Bundle",
+      name: "Sovereign AI Builder All-40-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ArxivPulse Research & RAG Kit", individualUsd: 19, folder: "40-arxivpulse-rag-kit/" },
+        { name: "ConsentPulse GDPR & Consent Mode Kit", individualUsd: 19, folder: "39-consentpulse-gdpr-kit/" },
+        { name: "ReceiptProof 5-Chain Verifier Kit", individualUsd: 19, folder: "38-receiptproof-verifier-kit/" },
         { name: "BountyPulse Autonomous Hunter Kit", individualUsd: 19, folder: "37-bountypulse-hunter-kit/" },
         { name: "SteamPulse Indie Intel Kit", individualUsd: 19, folder: "36-steampulse-indie-intel-kit/" },
         { name: "MarketPulse Quant Feed Kit", individualUsd: 19, folder: "35-marketpulse-quant-kit/" },
@@ -707,6 +749,9 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "arxivpulse-x402": "40-arxivpulse-rag-kit/",
+  "consentpulse-x402": "39-consentpulse-gdpr-kit/",
+  "receiptproof-x402": "38-receiptproof-verifier-kit/",
   "bountypulse-x402": "37-bountypulse-hunter-kit/",
   "steampulse-x402": "36-steampulse-indie-intel-kit/",
   "marketpulse-x402": "35-marketpulse-quant-kit/",

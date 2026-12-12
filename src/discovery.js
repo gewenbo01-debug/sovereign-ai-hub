@@ -17,7 +17,7 @@ export function buildX402Discovery(baseUrl) {
     version: 2,
     service: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 39 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-37-Kit Bundle ($903 value).",
+      "Unified Sovereign AI Builder Hub: 42 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-40-Kit Bundle ($960 value).",
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,
@@ -46,11 +46,11 @@ export function buildX402Discovery(baseUrl) {
         network: "eip155:8453",
         asset: BASE_USDC_ADDRESS,
         payTo: PAY_TO_ADDRESS,
-        description: "All-37 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+        description: "All-42 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
         paymentRequiredSample: buildPaymentRequiredBody({
           amountAtomic: PRICING.starterPackAtomic,
           resourceUrl: packUrl,
-          description: "All-37 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+          description: "All-42 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
         }),
       },
     ],
@@ -64,7 +64,7 @@ export function buildOpenApiSpec(baseUrl) {
       title: `${SERVICE_NAME} API`,
       version: SERVICE_VERSION,
       description:
-        "Catalog of 39 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-37-Kit Bundle.",
+        "Catalog of 42 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-40-Kit Bundle.",
       "x-guidance":
         "Use FREE GET /api/catalog and POST /api/roi-calc first. Use PAID GET /api/stack-brief ($0.01 Base USDC) or GET /api/starter-pack ($0.50 Base USDC via x402).",
       contact: {
@@ -85,7 +85,7 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/catalog": {
         get: {
           operationId: "getSovereignCatalog",
-          summary: "Full catalog of 39 live x402/MCP tools and the $59 All-37-Kit Bundle",
+          summary: "Full catalog of 42 live x402/MCP tools and the $59 All-40-Kit Bundle",
           security: [],
           responses: { "200": { description: "Catalog JSON" } },
         },
@@ -101,7 +101,7 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/mcp-config": {
         get: {
           operationId: "getMcpClientConfig",
-          summary: "Generate ready-to-paste Cursor / Claude Desktop / Claude Code MCP config for core or all 39 servers",
+          summary: "Generate ready-to-paste Cursor / Claude Desktop / Claude Code MCP config for core or all 42 servers",
           security: [],
           parameters: [
             { name: "tools", in: "query", required: false, schema: { type: "string", default: "core" } },
@@ -141,13 +141,13 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/starter-pack": {
         get: {
           operationId: "getPaidStarterPack",
-          summary: "Paid x402 All-37 MCP Client Config + Starter Code Pack ($0.50 Base USDC)",
+          summary: "Paid x402 All-42 MCP Client Config + Starter Code Pack ($0.50 Base USDC)",
           "x-payment-info": {
             protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
             price: { mode: "fixed", amount: String(PRICING.starterPackUsd), currency: "USD" },
           },
           responses: {
-            "200": { description: "All-37 MCP config & starter code pack JSON" },
+            "200": { description: "All-42 MCP config & starter code pack JSON" },
             "402": { description: "x402 Payment Required challenge" },
           },
         },
@@ -196,12 +196,12 @@ export function buildMcpDiscovery(baseUrl) {
 
 export function buildLlmsTxt(baseUrl) {
   return `# ${SERVICE_NAME}
-> Unified storefront, 33 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-31-Kit Bundle checkout ($769 value) for indie AI builders.
+> Unified storefront, 42 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-40-Kit Bundle checkout ($960 value) for indie AI builders.
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
-- Programmatic Tool Pages (33 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
+- Programmatic Tool Pages (42 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
 - 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
 - Free Runnable 6-File Sample ZIP (GET): ${baseUrl}/api/download-sample
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
