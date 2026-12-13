@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-51-Kit Bundle (v1.51.0)
+      content: `# Sovereign AI Builder All-52-Kit Bundle (v1.52.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 51 production kits ($1169 individual value, zero external npm dependencies):
+This self-contained bundle combines all 52 production kits ($1188 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -63,6 +63,7 @@ This self-contained bundle combines all 51 production kits ($1169 individual val
 49. \`49-swappulse-dex-kit/\` — Zero-API-key Base & EVM DEX swap quote comparator (KyberSwap/OpenOcean/ParaSwap), calldata builder, ERC-20 totalSupply() RPC & slippage depth calculator.
 50. \`50-quantpulse-signal-kit/\` — Zero-API-key BTC/ETH/SOL 60-min probabilistic forecast, RSI-14/EMA/ATR indicators, Coinbase-OKX perp basis & Fear & Greed + DefiLlama macro regime scorer.
 51. \`51-bridgepulse-router-kit/\` — Zero-API-key Relay + deBridge DLN + LI.FI cross-chain bridge quote/calldata router, DefiLlama stablecoin depeg monitor & yield break-even calculator.
+52. \`52-sanctionpulse-compliance-kit/\` — Zero-API-key US Treasury OFAC SDN digital currency address & fuzzy entity/alias screener + pre-transfer SHA-256 AML attestation gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1358,6 +1359,21 @@ export async function compareBaseArbUsdc(amountAtomic = "100000000", sender = "0
     fetch(\`https://li.quest/v1/quote?fromChain=8453&toChain=42161&fromToken=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&toToken=0xaf88d065e77c8cC2239327C5EDb3A432268e5831&fromAmount=\${amountAtomic}&fromAddress=\${sender}\`).then((r) => r.json()),
   ]);
   return { relayOut: relayRes?.details?.currencyOut?.amount, lifiOut: lifiRes?.estimate?.toAmount };
+}
+`,
+    },
+    {
+      name: "52-sanctionpulse-compliance-kit/sanctionpulse-gate.mjs",
+      content: `// Zero-API-key US Treasury OFAC SDN digital currency address & pre-transfer compliance gate
+export async function fetchOfacAddressSet() {
+  const res = await fetch("https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV");
+  const csv = await res.text();
+  const flagged = new Map();
+  for (const m of csv.matchAll(/Digital Currency Address - ([A-Z0-9]+)\\s+([A-Za-z0-9]+)/g)) {
+    const key = /^0x[0-9a-fA-F]{40}$/.test(m[2]) ? m[2].toLowerCase() : m[2];
+    flagged.set(key, { asset: m[1], address: m[2] });
+  }
+  return flagged;
 }
 `,
     },

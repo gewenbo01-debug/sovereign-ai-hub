@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "sanctionpulse-x402",
+    name: "SanctionPulse x402",
+    tagline: "Zero-API-key US Treasury OFAC SDN crypto wallet & fuzzy entity screening, 25-target batch AML & SHA-256 pre-transfer attestation ($0.005–$0.01 Base USDC)",
+    liveUrl: "https://sanctionpulse.psyverse.fun",
+    mcpUrl: "https://sanctionpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/sanctionpulse-x402",
+    freeEndpoint: "/api/sample/address",
+    paidEndpoint: "/api/sanctions/address",
+    paidPriceUsd: 0.005,
+    kitName: "SanctionPulse Compliance Gate Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "bridgepulse-x402",
     name: "BridgePulse x402",
     tagline: "Zero-API-key cross-chain bridge quote & calldata aggregator (Relay, deBridge DLN, LI.FI), 477-stablecoin depeg radar & yield break-even oracle ($0.002–$0.004 Base USDC)",
@@ -772,11 +785,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-51-Kit Bundle",
+      name: "Sovereign AI Builder All-52-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SanctionPulse Compliance Gate Kit", individualUsd: 19, folder: "52-sanctionpulse-compliance-kit/" },
         { name: "BridgePulse Router Kit", individualUsd: 19, folder: "51-bridgepulse-router-kit/" },
         { name: "QuantPulse Signal Kit", individualUsd: 19, folder: "50-quantpulse-signal-kit/" },
         { name: "SwapPulse DEX Execution Kit", individualUsd: 19, folder: "49-swappulse-dex-kit/" },
@@ -903,6 +917,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "sanctionpulse-x402": "52-sanctionpulse-compliance-kit/",
   "bridgepulse-x402": "51-bridgepulse-router-kit/",
   "quantpulse-x402": "50-quantpulse-signal-kit/",
   "swappulse-x402": "49-swappulse-dex-kit/",
