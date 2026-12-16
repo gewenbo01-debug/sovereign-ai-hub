@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "modelpulse-x402",
+    name: "ModelPulse x402",
+    tagline: "Zero-API-key HuggingFace safetensors/pickle & commercial license audit, 1x-8x GPU VRAM sizing & live OpenRouter break-even oracle ($0.003–$0.005 Base USDC)",
+    liveUrl: "https://modelpulse.psyverse.fun",
+    mcpUrl: "https://modelpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/modelpulse-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/model/vram-fit",
+    paidPriceUsd: 0.005,
+    kitName: "ModelPulse Ops Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "sanctionpulse-x402",
     name: "SanctionPulse x402",
     tagline: "Zero-API-key US Treasury OFAC SDN crypto wallet & fuzzy entity screening, 25-target batch AML & SHA-256 pre-transfer attestation ($0.005–$0.01 Base USDC)",
@@ -785,11 +798,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-52-Kit Bundle",
+      name: "Sovereign AI Builder All-53-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ModelPulse Ops Kit", individualUsd: 19, folder: "53-modelpulse-ops-kit/" },
         { name: "SanctionPulse Compliance Gate Kit", individualUsd: 19, folder: "52-sanctionpulse-compliance-kit/" },
         { name: "BridgePulse Router Kit", individualUsd: 19, folder: "51-bridgepulse-router-kit/" },
         { name: "QuantPulse Signal Kit", individualUsd: 19, folder: "50-quantpulse-signal-kit/" },
@@ -917,6 +931,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "modelpulse-x402": "53-modelpulse-ops-kit/",
   "sanctionpulse-x402": "52-sanctionpulse-compliance-kit/",
   "bridgepulse-x402": "51-bridgepulse-router-kit/",
   "quantpulse-x402": "50-quantpulse-signal-kit/",

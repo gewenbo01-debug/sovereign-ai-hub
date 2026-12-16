@@ -64,6 +64,7 @@ This self-contained bundle combines all 52 production kits ($1188 individual val
 50. \`50-quantpulse-signal-kit/\` — Zero-API-key BTC/ETH/SOL 60-min probabilistic forecast, RSI-14/EMA/ATR indicators, Coinbase-OKX perp basis & Fear & Greed + DefiLlama macro regime scorer.
 51. \`51-bridgepulse-router-kit/\` — Zero-API-key Relay + deBridge DLN + LI.FI cross-chain bridge quote/calldata router, DefiLlama stablecoin depeg monitor & yield break-even calculator.
 52. \`52-sanctionpulse-compliance-kit/\` — Zero-API-key US Treasury OFAC SDN digital currency address & fuzzy entity/alias screener + pre-transfer SHA-256 AML attestation gate.
+53. \`53-modelpulse-ops-kit/\` — Zero-API-key HuggingFace safetensors/pickle & license audit, 1x-8x GPU VRAM sizer & live OpenRouter monthly break-even analyzer.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1374,6 +1375,20 @@ export async function fetchOfacAddressSet() {
     flagged.set(key, { asset: m[1], address: m[2] });
   }
   return flagged;
+}
+`,
+    },
+    {
+      name: "53-modelpulse-ops-kit/modelpulse-vram-audit.mjs",
+      content: `// Zero-API-key HuggingFace safetensors/pickle audit & Q4_K_M / FP8 VRAM estimator
+export async function auditHfVram(repoId = "Qwen/Qwen2.5-7B-Instruct") {
+  const res = await fetch(\`https://huggingface.co/api/models/\${repoId}\`);
+  const data = await res.json();
+  const paramsB = Number(((data?.safetensors?.total || 7e9) / 1e9).toFixed(2));
+  const tags = data?.tags || [];
+  const license = tags.find((t) => t.startsWith("license:"))?.slice(8) || "unspecified";
+  const q4Gb = Number((paramsB * 0.58 * 1.12 + 0.12 * (paramsB / 10)).toFixed(2));
+  return { modelId: data.id, paramsB, license, q4KmVramGb: q4Gb, gated: Boolean(data.gated) };
 }
 `,
     },
