@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-57-Kit Bundle (v1.57.0)
+      content: `# Sovereign AI Builder All-58-Kit Bundle (v1.58.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 57 production kits ($1283 individual value, zero external npm dependencies):
+This self-contained bundle combines all 58 production kits ($1302 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -69,6 +69,7 @@ This self-contained bundle combines all 57 production kits ($1283 individual val
 55. \`55-a2apulse-preflight-kit/\` — Zero-API-key Google A2A Agent Card validator, cross-protocol payTo spoofing detector & DNS-rebinding SSRF guard.
 56. \`56-appstorepulse-aso-kit/\` — Zero-API-key Apple App Store lookup, ASO SERP saturation ranker & 1–2★ customer review pain-point miner.
 57. \`57-tonpulse-ton-guard-kit/\` — Zero-API-key TON DEX Ston.fi/DeDust swap quote, Jetton mint/admin rug gate & wallet scam-jetton filter.
+58. \`58-searchpulse-agent-search-kit/\` — Zero-API-key, zero-bloat web news search, multi-source tech news aggregator & StackOverflow/GitHub dev Q&A.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1448,6 +1449,26 @@ export async function checkTonJettonAndQuote(jetton = "EQCxE6mUtQJKFnGfaROTKOt1l
   ]);
   const adminRevoked = !meta.admin?.address || meta.admin.address === "0:0000000000000000000000000000000000000000000000000000000000000000";
   return { askUnits: sim.ask_units, priceImpact: sim.price_impact, verification: meta.verification, mintable: Boolean(meta.mintable), adminRevoked };
+}
+`,
+    },
+    {
+      name: "58-searchpulse-agent-search-kit/searchpulse-web.mjs",
+      content: `// Zero-API-key, zero-bloat web news search (Google News RSS + Wikipedia + HN Algolia)
+export async function searchWebZeroBloat(query = "x402 base usdc", limit = 6) {
+  const [wiki, hn, xml] = await Promise.all([
+    fetch(\`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=\${encodeURIComponent(query)}&srlimit=3&format=json\`).then((r) => r.json()),
+    fetch(\`https://hn.algolia.com/api/v1/search?query=\${encodeURIComponent(query)}&tags=story&hitsPerPage=5\`).then((r) => r.json()),
+    fetch(\`https://news.google.com/rss/search?q=\${encodeURIComponent(query)}&hl=en-US&gl=US&ceid=US:en\`).then((r) => r.text()),
+  ]);
+  const items = [];
+  for (const w of wiki?.query?.search || []) items.push({ source: "wikipedia", title: w.title });
+  for (const h of hn?.hits || []) items.push({ source: "hn", title: h.title, url: h.url, points: h.points || 0 });
+  for (const m of xml.matchAll(/<item>([\\s\\S]*?)<\\/item>/gi)) {
+    const t = ((m[1].match(/<title>([\\s\\S]*?)<\\/title>/i) || [])[1] || "").trim();
+    if (t) items.push({ source: "google_news", title: t });
+  }
+  return items.slice(0, limit);
 }
 `,
     },

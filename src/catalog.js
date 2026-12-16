@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "searchpulse-x402",
+    name: "SearchPulse x402",
+    tagline: "Zero-API-key, zero-bloat web news search (Google News RSS + Wikipedia + HN), multi-source tech news pulse & StackOverflow/GitHub dev Q&A ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://searchpulse.psyverse.fun",
+    mcpUrl: "https://searchpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/searchpulse-x402",
+    freeEndpoint: "/api/sample/web",
+    paidEndpoint: "/api/search/web",
+    paidPriceUsd: 0.002,
+    kitName: "SearchPulse Agent Search Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "tonpulse-x402",
     name: "TonPulse x402",
     tagline: "Zero-API-key TON DEX Ston.fi/DeDust swap quotes, Jetton mint/admin rug-pull audit & wallet scam-token filter ($0.002–$0.003 Base USDC)",
@@ -850,11 +863,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-57-Kit Bundle",
+      name: "Sovereign AI Builder All-58-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SearchPulse Agent Search Kit", individualUsd: 19, folder: "58-searchpulse-agent-search-kit/" },
         { name: "TonPulse TON Guard Kit", individualUsd: 19, folder: "57-tonpulse-ton-guard-kit/" },
         { name: "AppStorePulse ASO Intel Kit", individualUsd: 19, folder: "56-appstorepulse-aso-kit/" },
         { name: "A2APulse Preflight Kit", individualUsd: 19, folder: "55-a2apulse-preflight-kit/" },
@@ -987,6 +1001,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "searchpulse-x402": "58-searchpulse-agent-search-kit/",
   "tonpulse-x402": "57-tonpulse-ton-guard-kit/",
   "appstorepulse-x402": "56-appstorepulse-aso-kit/",
   "a2apulse-x402": "55-a2apulse-preflight-kit/",
