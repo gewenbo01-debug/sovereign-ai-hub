@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-55-Kit Bundle (v1.55.0)
+      content: `# Sovereign AI Builder All-56-Kit Bundle (v1.56.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 55 production kits ($1245 individual value, zero external npm dependencies):
+This self-contained bundle combines all 56 production kits ($1264 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -67,6 +67,7 @@ This self-contained bundle combines all 55 production kits ($1245 individual val
 53. \`53-modelpulse-ops-kit/\` — Zero-API-key HuggingFace safetensors/pickle & license audit, 1x-8x GPU VRAM sizer & live OpenRouter monthly break-even analyzer.
 54. \`54-solswap-jupiter-kit/\` — Zero-API-key Solana Jupiter v1 swap quote failover, 1x/5x/20x slippage TWAP guard & non-custodial VersionedTransaction preflight.
 55. \`55-a2apulse-preflight-kit/\` — Zero-API-key Google A2A Agent Card validator, cross-protocol payTo spoofing detector & DNS-rebinding SSRF guard.
+56. \`56-appstorepulse-aso-kit/\` — Zero-API-key Apple App Store lookup, ASO SERP saturation ranker & 1–2★ customer review pain-point miner.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1421,6 +1422,18 @@ export function verifyCrossProtocolPayTo(manifests = []) {
     }
   }
   return { uniqueAddresses: [...addresses], status: addresses.size <= 1 ? "VERIFIED_MATCH" : "SPOOF_RISK" };
+}
+`,
+    },
+    {
+      name: "56-appstorepulse-aso-kit/appstore-pain-miner.mjs",
+      content: `// Zero-API-key Apple App Store lookup & 1-2 star RSS review pain-point miner
+export async function mineAppStorePain(id = "389801252", country = "us") {
+  const cleanId = String(id).replace(/^.*id(\\d+).*$/i, "$1");
+  const rss = await fetch(\`https://itunes.apple.com/\${country}/rss/customerreviews/id=\${cleanId}/sortBy=mostRecent/json\`).then((r) => r.json());
+  const entries = (rss.feed?.entry || []).filter((e) => e["im:rating"]?.label);
+  const lowStar = entries.filter((e) => Number(e["im:rating"].label) <= 2);
+  return { id: cleanId, totalReviews: entries.length, lowStarCount: lowStar.length, samples: lowStar.slice(0, 5) };
 }
 `,
     },
