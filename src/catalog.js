@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "a2apulse-x402",
+    name: "A2APulse x402",
+    tagline: "Zero-API-key Google A2A Agent Card (/.well-known/agent-card.json), MCP server-card & x402 cross-protocol payTo spoofing observatory ($0.002–$0.005 Base USDC)",
+    liveUrl: "https://a2apulse.psyverse.fun",
+    mcpUrl: "https://a2apulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/a2apulse-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/a2a/audit",
+    paidPriceUsd: 0.004,
+    kitName: "A2APulse Preflight Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "solswap-x402",
     name: "SolSwap x402",
     tagline: "Zero-API-key Solana Jupiter v1 multi-AMM swap quote, non-custodial unsigned VersionedTransaction builder & 1x/5x/20x slippage guard ($0.002–$0.004 Base USDC)",
@@ -811,11 +824,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-54-Kit Bundle",
+      name: "Sovereign AI Builder All-55-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "A2APulse Preflight Kit", individualUsd: 19, folder: "55-a2apulse-preflight-kit/" },
         { name: "SolSwap Jupiter Guard Kit", individualUsd: 19, folder: "54-solswap-jupiter-kit/" },
         { name: "ModelPulse Ops Kit", individualUsd: 19, folder: "53-modelpulse-ops-kit/" },
         { name: "SanctionPulse Compliance Gate Kit", individualUsd: 19, folder: "52-sanctionpulse-compliance-kit/" },
@@ -945,6 +959,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "a2apulse-x402": "55-a2apulse-preflight-kit/",
   "solswap-x402": "54-solswap-jupiter-kit/",
   "modelpulse-x402": "53-modelpulse-ops-kit/",
   "sanctionpulse-x402": "52-sanctionpulse-compliance-kit/",
