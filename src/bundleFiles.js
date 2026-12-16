@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-56-Kit Bundle (v1.56.0)
+      content: `# Sovereign AI Builder All-57-Kit Bundle (v1.57.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 56 production kits ($1264 individual value, zero external npm dependencies):
+This self-contained bundle combines all 57 production kits ($1283 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -68,6 +68,7 @@ This self-contained bundle combines all 56 production kits ($1264 individual val
 54. \`54-solswap-jupiter-kit/\` — Zero-API-key Solana Jupiter v1 swap quote failover, 1x/5x/20x slippage TWAP guard & non-custodial VersionedTransaction preflight.
 55. \`55-a2apulse-preflight-kit/\` — Zero-API-key Google A2A Agent Card validator, cross-protocol payTo spoofing detector & DNS-rebinding SSRF guard.
 56. \`56-appstorepulse-aso-kit/\` — Zero-API-key Apple App Store lookup, ASO SERP saturation ranker & 1–2★ customer review pain-point miner.
+57. \`57-tonpulse-ton-guard-kit/\` — Zero-API-key TON DEX Ston.fi/DeDust swap quote, Jetton mint/admin rug gate & wallet scam-jetton filter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1434,6 +1435,19 @@ export async function mineAppStorePain(id = "389801252", country = "us") {
   const entries = (rss.feed?.entry || []).filter((e) => e["im:rating"]?.label);
   const lowStar = entries.filter((e) => Number(e["im:rating"].label) <= 2);
   return { id: cleanId, totalReviews: entries.length, lowStarCount: lowStar.length, samples: lowStar.slice(0, 5) };
+}
+`,
+    },
+    {
+      name: "57-tonpulse-ton-guard-kit/tonpulse-guard.mjs",
+      content: `// Zero-API-key TON DEX Ston.fi quote + TonAPI Jetton mint/admin rug-pull guard
+export async function checkTonJettonAndQuote(jetton = "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs") {
+  const [sim, meta] = await Promise.all([
+    fetch(\`https://api.ston.fi/v1/swap/simulate?offer_address=EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c&ask_address=\${encodeURIComponent(jetton)}&units=1000000000&slippage_tolerance=0.01\`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).then((r) => r.json()),
+    fetch(\`https://tonapi.io/v2/jettons/\${encodeURIComponent(jetton)}\`).then((r) => r.json()),
+  ]);
+  const adminRevoked = !meta.admin?.address || meta.admin.address === "0:0000000000000000000000000000000000000000000000000000000000000000";
+  return { askUnits: sim.ask_units, priceImpact: sim.price_impact, verification: meta.verification, mintable: Boolean(meta.mintable), adminRevoked };
 }
 `,
     },

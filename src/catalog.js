@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "tonpulse-x402",
+    name: "TonPulse x402",
+    tagline: "Zero-API-key TON DEX Ston.fi/DeDust swap quotes, Jetton mint/admin rug-pull audit & wallet scam-token filter ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://tonpulse.psyverse.fun",
+    mcpUrl: "https://tonpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/tonpulse-x402",
+    freeEndpoint: "/api/sample/quote",
+    paidEndpoint: "/api/ton/swap-quote",
+    paidPriceUsd: 0.002,
+    kitName: "TonPulse TON Guard Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "appstorepulse-x402",
     name: "AppStorePulse x402",
     tagline: "Zero-API-key Apple App Store product lookup, ASO SERP saturation ranker & 1–2★ customer review pain-point miner ($0.002–$0.004 Base USDC)",
@@ -837,11 +850,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-56-Kit Bundle",
+      name: "Sovereign AI Builder All-57-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TonPulse TON Guard Kit", individualUsd: 19, folder: "57-tonpulse-ton-guard-kit/" },
         { name: "AppStorePulse ASO Intel Kit", individualUsd: 19, folder: "56-appstorepulse-aso-kit/" },
         { name: "A2APulse Preflight Kit", individualUsd: 19, folder: "55-a2apulse-preflight-kit/" },
         { name: "SolSwap Jupiter Guard Kit", individualUsd: 19, folder: "54-solswap-jupiter-kit/" },
@@ -973,6 +987,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "tonpulse-x402": "57-tonpulse-ton-guard-kit/",
   "appstorepulse-x402": "56-appstorepulse-aso-kit/",
   "a2apulse-x402": "55-a2apulse-preflight-kit/",
   "solswap-x402": "54-solswap-jupiter-kit/",
