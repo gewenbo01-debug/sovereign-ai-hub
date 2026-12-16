@@ -33,6 +33,8 @@ Claude Desktop / Cursor `mcpServers` config:
 
 ## Live Services & Kits Included
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-sovereign-ai-hub-28886475/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-sovereign-ai-hub-28886475)
+
 [![Sovereign AI Builder Hub MCP connector](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/sovereign-ai-hub/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/sovereign-ai-hub)
 
 - **MCP Shield x402**: 12-control MCP tool poisoning & SSRF scanner (`https://mcp-shield.psyverse.fun`)
