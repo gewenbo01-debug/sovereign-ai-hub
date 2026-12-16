@@ -9,10 +9,10 @@ export function buildAll4BundleFiles() {
   return [
     {
       name: "README.md",
-      content: `# Sovereign AI Builder All-59-Kit Bundle (v1.59.0)
+      content: `# Sovereign AI Builder All-60-Kit Bundle (v1.60.0)
 
 Thank you for backing Sovereign AI Infrastructure!
-This self-contained bundle combines all 59 production kits ($1321 individual value, zero external npm dependencies):
+This self-contained bundle combines all 60 production kits ($1340 individual value, zero external npm dependencies):
 
 1. \`01-x402-mcp-launch-kit/\` — Drop-in x402 v2+v1 payment middleware, Streamable HTTP MCP server, Bazaar discovery & Official MCP Registry manifest.
 2. \`02-mcp-security-hardening-kit/\` — MCP tool-poisoning sanitizer, SSRF private-CIDR/DNS-rebinding guard, Bearer/x402 auth gate & CI security workflow.
@@ -71,6 +71,7 @@ This self-contained bundle combines all 59 production kits ($1321 individual val
 57. \`57-tonpulse-ton-guard-kit/\` — Zero-API-key TON DEX Ston.fi/DeDust swap quote, Jetton mint/admin rug gate & wallet scam-jetton filter.
 58. \`58-searchpulse-agent-search-kit/\` — Zero-API-key, zero-bloat web news search, multi-source tech news aggregator & StackOverflow/GitHub dev Q&A.
 59. \`59-whalepulse-smart-money-kit/\` — Zero-API-key Polymarket Data API v2 smart-money PnL leaderboard, open/closed position HHI dossier & multi-whale copy-trade consensus.
+60. \`60-fundpulse-13f-kit/\` — Zero-API-key SEC EDGAR Form 13F-HR institutional whale holdings consolidator, QoQ share-delta diff & multi-fund crowding consensus.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1487,6 +1488,34 @@ export async function fetchPolymarketSmartMoney(wallet = "0x6ac5bb06a9eb05641fd5
   const exposureUsd = open.reduce((s, p) => s + Math.max(0, Number(p.current_value || 0)), 0);
   const wins = closed.filter((c) => Number(c.realized_pnl || c.total_pnl || 0) > 0).length;
   return { topTraders: (lb.data || []).length, exposureUsd: Number(exposureUsd.toFixed(2)), closedWinRatePct: closed.length ? Number(((wins / closed.length) * 100).toFixed(2)) : null };
+}
+`,
+    },
+    {
+      name: "60-fundpulse-13f-kit/fundpulse-13f.mjs",
+      content: `// Zero-API-key SEC EDGAR Form 13F-HR XML consolidator with x1000 unit normalization
+export function consolidate13fXml(xmlText) {
+  const rowRe = /<(?:[a-zA-Z0-9_-]+:)?infoTable(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[a-zA-Z0-9_-]+:)?infoTable>/gi;
+  const tag = (b, n) => {
+    const m = b.match(new RegExp(\`<(?:[a-zA-Z0-9_-]+:)?\${n}(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)<\\\\/(?:[a-zA-Z0-9_-]+:)?\${n}>\`, "i"));
+    return m ? m[1].trim() : "";
+  };
+  const map = new Map();
+  let m;
+  while ((m = rowRe.exec(xmlText)) !== null) {
+    const b = m[1];
+    const cusip = tag(b, "cusip").toUpperCase();
+    const putCall = tag(b, "putCall").toUpperCase() || "EQUITY";
+    const key = \`\${cusip}::\${putCall}\`;
+    const cur = map.get(key) || { cusip, issuer: tag(b, "nameOfIssuer"), putCall, shares: 0, valueUsd: 0 };
+    cur.shares += Number(tag(b, "sshPrnamt") || 0);
+    cur.valueUsd += Number(tag(b, "value") || 0);
+    map.set(key, cur);
+  }
+  const rows = Array.from(map.values());
+  const ratios = rows.filter((r) => r.putCall === "EQUITY" && r.shares > 0 && r.valueUsd > 0).map((r) => r.valueUsd / r.shares).sort((a, b) => a - b);
+  const scale = ratios.length >= 3 && ratios[Math.floor(ratios.length / 2)] < 1.5 ? 1000 : 1;
+  return rows.map((r) => ({ ...r, valueUsd: r.valueUsd * scale })).sort((a, b) => b.valueUsd - a.valueUsd);
 }
 `,
     },

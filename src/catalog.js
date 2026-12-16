@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "fundpulse-x402",
+    name: "FundPulse x402",
+    tagline: "Zero-API-key SEC EDGAR Form 13F-HR institutional whale holdings, QoQ share deltas & multi-fund crowding consensus ($0.01–$0.02 Base USDC)",
+    liveUrl: "https://fundpulse.psyverse.fun",
+    mcpUrl: "https://fundpulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/fundpulse-x402",
+    freeEndpoint: "/api/sample/holdings",
+    paidEndpoint: "/api/13f/holdings",
+    paidPriceUsd: 0.01,
+    kitName: "FundPulse SEC 13F-HR Whale Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "whalepulse-x402",
     name: "WhalePulse x402",
     tagline: "Zero-API-key Polymarket Data API v2 smart-money PnL leaderboard, open/closed position HHI dossier & multi-whale copy-trade consensus ($0.01–$0.02 Base USDC)",
@@ -876,11 +889,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-59-Kit Bundle",
+      name: "Sovereign AI Builder All-60-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "FundPulse SEC 13F-HR Whale Kit", individualUsd: 19, folder: "60-fundpulse-13f-kit/" },
         { name: "WhalePulse Smart-Money Kit", individualUsd: 19, folder: "59-whalepulse-smart-money-kit/" },
         { name: "SearchPulse Agent Search Kit", individualUsd: 19, folder: "58-searchpulse-agent-search-kit/" },
         { name: "TonPulse TON Guard Kit", individualUsd: 19, folder: "57-tonpulse-ton-guard-kit/" },
@@ -1015,6 +1029,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "fundpulse-x402": "60-fundpulse-13f-kit/",
   "whalepulse-x402": "59-whalepulse-smart-money-kit/",
   "searchpulse-x402": "58-searchpulse-agent-search-kit/",
   "tonpulse-x402": "57-tonpulse-ton-guard-kit/",
