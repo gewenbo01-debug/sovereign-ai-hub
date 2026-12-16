@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "whalepulse-x402",
+    name: "WhalePulse x402",
+    tagline: "Zero-API-key Polymarket Data API v2 smart-money PnL leaderboard, open/closed position HHI dossier & multi-whale copy-trade consensus ($0.01–$0.02 Base USDC)",
+    liveUrl: "https://whalepulse.psyverse.fun",
+    mcpUrl: "https://whalepulse.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/whalepulse-x402",
+    freeEndpoint: "/api/sample/leaderboard",
+    paidEndpoint: "/api/whale/leaderboard",
+    paidPriceUsd: 0.01,
+    kitName: "WhalePulse Smart-Money Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "searchpulse-x402",
     name: "SearchPulse x402",
     tagline: "Zero-API-key, zero-bloat web news search (Google News RSS + Wikipedia + HN), multi-source tech news pulse & StackOverflow/GitHub dev Q&A ($0.002–$0.003 Base USDC)",
@@ -863,11 +876,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-58-Kit Bundle",
+      name: "Sovereign AI Builder All-59-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "WhalePulse Smart-Money Kit", individualUsd: 19, folder: "59-whalepulse-smart-money-kit/" },
         { name: "SearchPulse Agent Search Kit", individualUsd: 19, folder: "58-searchpulse-agent-search-kit/" },
         { name: "TonPulse TON Guard Kit", individualUsd: 19, folder: "57-tonpulse-ton-guard-kit/" },
         { name: "AppStorePulse ASO Intel Kit", individualUsd: 19, folder: "56-appstorepulse-aso-kit/" },
@@ -1001,6 +1015,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "whalepulse-x402": "59-whalepulse-smart-money-kit/",
   "searchpulse-x402": "58-searchpulse-agent-search-kit/",
   "tonpulse-x402": "57-tonpulse-ton-guard-kit/",
   "appstorepulse-x402": "56-appstorepulse-aso-kit/",

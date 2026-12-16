@@ -107,21 +107,21 @@ export function renderHomePage(baseUrl) {
   <div class="wrap">
     <section class="hero">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-        <span class="badge" style="margin-bottom:0;" data-i18n="badge">60 Live x402 + MCP Tools · 58 Production Kits · Zero Monthly SaaS Tax</span>
+        <span class="badge" style="margin-bottom:0;" data-i18n="badge">61 Live x402 + MCP Tools · 59 Production Kits · Zero Monthly SaaS Tax</span>
         <button class="btn btn-secondary" type="button" id="langToggle" onclick="toggleLang()" style="padding:6px 12px;font-size:12px;">中文 / EN</button>
       </div>
       <h1 data-i18n="heroTitle">Stop Losing $400+/mo on 12% Platform Fees and Uncached AI Loops</h1>
       <p class="lead" data-i18n="heroLead">
         Most indie AI builders burn $380/mo feeding raw HTML into uncached Opus/Sonnet loops and lose 12.9% on Gumroad, <strong>costing $400–$900/mo in hidden margin leakage</strong>.
-        After 120 live tests across 26 days and 60 production deployments verified end-to-end, we found the exact leakage points — <strong>so</strong> we open-sourced 60 diagnostic MCP/x402 tools and packaged all 58 zero-dependency Node/Python kits ($1,302 value) into one $59 bundle.
+        After 120 live tests across 26 days and 61 production deployments verified end-to-end, we found the exact leakage points — <strong>so</strong> we open-sourced 61 diagnostic MCP/x402 tools and packaged all 59 zero-dependency Node/Python kits ($1,321 value) into one $59 bundle.
       </p>
       <div class="grid" style="margin:18px 0 6px;">
         <div class="card" style="padding:14px 16px;">
           <strong style="color:#38bdf8;" data-i18n="tier1Title">1. Free Live MCP &amp; CLI ($0)</strong>
-          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier1Desc">Connect all 60 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
+          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier1Desc">Connect all 61 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
-          <strong style="color:#34d399;" data-i18n="tier2Title">2. Single Kit ($19–$29) or All-58 Bundle ($59)</strong>
+          <strong style="color:#34d399;" data-i18n="tier2Title">2. Single Kit ($19–$29) or All-59 Bundle ($59)</strong>
           <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier2Desc">Instant 5-chain USDC/USDT self-checkout ZIP (69 production files) or PayPal / WeChat / Alipay.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
@@ -130,7 +130,7 @@ export function renderHomePage(baseUrl) {
         </div>
       </div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 58 Kits ($59 — Save $1,243)</a>
+        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 59 Kits ($59 — Save $1,262)</a>
         <a class="btn btn-secondary" href="/api/download-sample">Download Free Sample ZIP (6 Files)</a>
         <a class="btn btn-secondary" href="#mcp-config-builder">Copy Cursor / Claude MCP Config</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
@@ -142,7 +142,7 @@ export function renderHomePage(baseUrl) {
       <p>Pick your client and preset to connect our live zero-auth Streamable HTTP MCP servers in 5 seconds (live API: <code>GET /api/mcp-config</code>):</p>
       <div class="cta-row" style="margin:0 0 12px;">
         <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('core','cursor')">Top 7 Core (.cursor/mcp.json)</button>
-        <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('all','cursor')">All 60 Servers (.cursor/mcp.json)</button>
+        <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('all','cursor')">All 61 Servers (.cursor/mcp.json)</button>
         <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('core','claude_code')">Claude Code CLI Commands</button>
         <button class="btn btn-primary" type="button" onclick="copyMcpConfig()">Copy Config</button>
       </div>
@@ -179,12 +179,12 @@ export function renderHomePage(baseUrl) {
       <pre id="roiResult">Click "Compute Monthly Savings" to see payment + LLM token savings and payback days.</pre>
     </section>
 
-    <h2>60 Live Diagnostic Tools (Free Web + MCP + x402 API)</h2>
+    <h2>61 Live Diagnostic Tools (Free Web + MCP + x402 API)</h2>
     <div class="grid">${toolCards}</div>
 
     <section id="bundle-checkout" class="panel price-box">
-      <h2>Sovereign AI Builder All-58-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
-      <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 58 paid kits, including <code>SearchPulse Agent Search Kit ($19)</code>, <code>TonPulse TON Guard Kit ($19)</code>, <code>AppStorePulse ASO Intel Kit ($19)</code>, <code>A2APulse Preflight Kit ($19)</code>, <code>SolSwap Jupiter Guard Kit ($19)</code>, <code>ModelPulse Ops Kit ($19)</code>, <code>SanctionPulse Compliance Gate Kit ($19)</code>, <code>BridgePulse Router Kit ($19)</code>, <code>QuantPulse Signal Kit ($19)</code>, <code>SwapPulse DEX Execution Kit ($19)</code>, <code>CoinChart Quant Kit ($19)</code>, <code>PlacePulse Geo &amp; Weather Kit ($19)</code>, <code>IpPulse Fraud Shield Kit ($19)</code>, <code>EntityPulse KYB Guard Kit ($19)</code>, <code>SolPulse RPC Guard Kit ($19)</code>, <code>GasPulse RPC Guard Kit ($19)</code>, <code>CanaryHook Trust &amp; Webhook Kit ($19)</code>, <code>ContextDiet Compressor Kit ($19)</code>, <code>ArxivPulse Research &amp; RAG Kit ($19)</code>, <code>ConsentPulse GDPR &amp; Consent Mode Kit ($19)</code>, <code>ReceiptProof 5-Chain Verifier Kit ($19)</code>, <code>BountyPulse Hunter Kit ($19)</code>, <code>SteamPulse Indie Intel Kit ($19)</code>, <code>PromptGate Firewall Kit ($19)</code>, <code>RouterPulse Failover Proxy Kit ($29)</code>, <code>TriagePulse Feedback Triage Kit ($29)</code>, <code>ErrorPulse 2KB Collector Kit ($29)</code>, <code>StoreKit &amp; ASC Automation Kit ($29)</code>, <code>PerpPulse Hyperliquid Quant &amp; Arb Kit ($29)</code>, <code>SchemaPulse Extraction Kit ($19)</code>, <code>CloudPulse Infra &amp; GPU Guard Kit ($19)</code>, <code>OfferPulse Unit Economics &amp; ROAS Kit ($19)</code>, <code>NichePulse Validation Kit ($29)</code>, <code>OddsPulse Quant &amp; Arb Kit ($29)</code>, <code>TokenRisk Bot Guard Kit ($29)</code>, <code>RivalWatch Battlecard Kit ($29)</code>, <code>LeadPulse B2B Enrichment Kit ($29)</code>, <code>TaxNexus Global Compliance Kit ($19)</code>, <code>ChargebackShield Defense Kit ($29)</code>, <code>FilingPulse EDGAR + KYB Kit ($29)</code>, <code>PriceCraft Monetization Kit ($19)</code>, <code>InvoiceMint Billing Kit ($19)</code>, <code>LaunchAtlas Distribution Kit ($29)</code>, <code>MailPulse Deliverability Ops ($19)</code>, <code>SaaSStack pSEO Kit ($29)</code>, <code>YieldPulse Treasury Kit ($29)</code>, <code>ClauseRadar Contract Vault ($29)</code>, <code>DepGuard Supply-Chain Kit ($19)</code>, <code>NameScope Brand Kit ($19)</code>, <code>SkillGuard Hardening Kit ($19)</code>, <code>PolicyPulse Merchant Kit ($19)</code>, <code>GeoPulse AI Citation Kit ($29)</code>, <code>ShipGuard App Hardening ($29)</code>, <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
+      <h2>Sovereign AI Builder All-59-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
+      <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 59 paid kits, including <code>WhalePulse Smart-Money Kit ($19)</code>, <code>SearchPulse Agent Search Kit ($19)</code>, <code>TonPulse TON Guard Kit ($19)</code>, <code>AppStorePulse ASO Intel Kit ($19)</code>, <code>A2APulse Preflight Kit ($19)</code>, <code>SolSwap Jupiter Guard Kit ($19)</code>, <code>ModelPulse Ops Kit ($19)</code>, <code>SanctionPulse Compliance Gate Kit ($19)</code>, <code>BridgePulse Router Kit ($19)</code>, <code>QuantPulse Signal Kit ($19)</code>, <code>SwapPulse DEX Execution Kit ($19)</code>, <code>CoinChart Quant Kit ($19)</code>, <code>PlacePulse Geo &amp; Weather Kit ($19)</code>, <code>IpPulse Fraud Shield Kit ($19)</code>, <code>EntityPulse KYB Guard Kit ($19)</code>, <code>SolPulse RPC Guard Kit ($19)</code>, <code>GasPulse RPC Guard Kit ($19)</code>, <code>CanaryHook Trust &amp; Webhook Kit ($19)</code>, <code>ContextDiet Compressor Kit ($19)</code>, <code>ArxivPulse Research &amp; RAG Kit ($19)</code>, <code>ConsentPulse GDPR &amp; Consent Mode Kit ($19)</code>, <code>ReceiptProof 5-Chain Verifier Kit ($19)</code>, <code>BountyPulse Hunter Kit ($19)</code>, <code>SteamPulse Indie Intel Kit ($19)</code>, <code>PromptGate Firewall Kit ($19)</code>, <code>RouterPulse Failover Proxy Kit ($29)</code>, <code>TriagePulse Feedback Triage Kit ($29)</code>, <code>ErrorPulse 2KB Collector Kit ($29)</code>, <code>StoreKit &amp; ASC Automation Kit ($29)</code>, <code>PerpPulse Hyperliquid Quant &amp; Arb Kit ($29)</code>, <code>SchemaPulse Extraction Kit ($19)</code>, <code>CloudPulse Infra &amp; GPU Guard Kit ($19)</code>, <code>OfferPulse Unit Economics &amp; ROAS Kit ($19)</code>, <code>NichePulse Validation Kit ($29)</code>, <code>OddsPulse Quant &amp; Arb Kit ($29)</code>, <code>TokenRisk Bot Guard Kit ($29)</code>, <code>RivalWatch Battlecard Kit ($29)</code>, <code>LeadPulse B2B Enrichment Kit ($29)</code>, <code>TaxNexus Global Compliance Kit ($19)</code>, <code>ChargebackShield Defense Kit ($29)</code>, <code>FilingPulse EDGAR + KYB Kit ($29)</code>, <code>PriceCraft Monetization Kit ($19)</code>, <code>InvoiceMint Billing Kit ($19)</code>, <code>LaunchAtlas Distribution Kit ($29)</code>, <code>MailPulse Deliverability Ops ($19)</code>, <code>SaaSStack pSEO Kit ($29)</code>, <code>YieldPulse Treasury Kit ($29)</code>, <code>ClauseRadar Contract Vault ($29)</code>, <code>DepGuard Supply-Chain Kit ($19)</code>, <code>NameScope Brand Kit ($19)</code>, <code>SkillGuard Hardening Kit ($19)</code>, <code>PolicyPulse Merchant Kit ($19)</code>, <code>GeoPulse AI Citation Kit ($29)</code>, <code>ShipGuard App Hardening ($29)</code>, <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
       <details style="margin:12px 0 16px;">
         <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect included production files (${getBundleManifest().totalFiles} files · ${getBundleManifest().totalLines} lines · 0 external npm deps)</summary>
         <pre style="margin-top:10px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
@@ -284,12 +284,12 @@ export function renderHomePage(baseUrl) {
 
     let currentLang = 'en';
     const ZH_COPY = {
-      badge: '60 款在线 x402 + MCP 工具 · 58 套生产级零依赖源码 · 零月租平台抽成',
+      badge: '61 款在线 x402 + MCP 工具 · 59 套生产级零依赖源码 · 零月租平台抽成',
       heroTitle: '别再让 12% 平台抽成与无缓存 AI 死循环每月烧掉 $400+',
-      heroLead: '多数独立 AI 开发者每月在无缓存大模型循环与 Gumroad/Stripe 高手续费上白白损失 $400–$900。经过 26 天 120 轮真实端到端压测，我们把全部 60 款诊断工具免费开放 MCP/CLI，并将 58 套零依赖生产源码（单买总值 $1,302）打包为 $59（约 ¥399）全家桶。',
+      heroLead: '多数独立 AI 开发者每月在无缓存大模型循环与 Gumroad/Stripe 高手续费上白白损失 $400–$900。经过 26 天 120 轮真实端到端压测，我们把全部 61 款诊断工具免费开放 MCP/CLI，并将 59 套零依赖生产源码（单买总值 $1,321）打包为 $59（约 ¥399）全家桶。',
       tier1Title: '1. 免费在线 MCP 与 CLI ($0)',
       tier1Desc: '5 秒一键接入 Cursor / Claude Code，或用 npx 零配置本地运行。',
-      tier2Title: '2. 单套独立源码 ($19–$29 / ¥139–¥199) 或 58 件套合辑 ($59 / ¥399)',
+      tier2Title: '2. 单套独立源码 ($19–$29 / ¥139–¥199) 或 59 件套合辑 ($59 / ¥399)',
       tier2Desc: '5 条 EVM 链 USDC/USDT 自助验签秒发 ZIP，或通过 PayPal / 微信 / 支付宝直付。',
       tier3Title: '3. 1v1 硅基架构私享部署 ($499 / 2 小时)',
       tier3Desc: '为您部署全套 x402 + MCP 零抽成收款架构（微信/支付宝/PayPal/链上直结）。'
@@ -355,7 +355,7 @@ export function renderGuidePage(guide, baseUrl) {
     <div class="panel">
       <h3>Ready to eliminate the leakage in 15 minutes?</h3>
       <p>Get all 58 production kits (SearchPulse Zero-Bloat Web Search, Tech News &amp; Dev Q&amp;A Kit, TonPulse TON DEX Ston.fi/DeDust Quote &amp; Jetton Rug Audit, AppStorePulse Apple App Store ASO &amp; 1-2★ Review Pain Miner, A2APulse Google A2A Agent Card, MCP &amp; x402 payTo Spoofing Observatory, SolSwap Solana Jupiter v1 Swap Quote, Unsigned VersionedTx &amp; Slippage Guard, ModelPulse HuggingFace VRAM Sizing, License Audit &amp; OpenRouter Break-Even, SanctionPulse US Treasury OFAC SDN Wallet &amp; Entity Screening, BridgePulse Cross-Chain Bridge Aggregator &amp; Stablecoin Depeg Radar, QuantPulse 60-Min Crypto Forecast &amp; Quant Signals, SwapPulse Base DEX Quotes &amp; Calldata, CoinChart Token Charts &amp; 4-Venue Perp Funding, PlacePulse Places, Weather &amp; Haversine Geo, IpPulse IP &amp; Fraud Shield, EntityPulse Brazil CNPJ &amp; GLEIF KYB, SolPulse Solana Guard, GasPulse RPC Guard, CanaryHook Trust &amp; Webhook, ContextDiet Compressor, ArxivPulse Research &amp; RAG, ConsentPulse GDPR, ReceiptProof Verifier, BountyPulse Hunter, SteamPulse Indie Intel, MarketPulse Quant Feed, PromptGate Firewall, RouterPulse Failover Proxy, TriagePulse Feedback Triage, ErrorPulse 2KB Collector, StoreKit &amp; ASC Automation, PerpPulse Hyperliquid Quant, SchemaPulse Web-to-JSON, CloudPulse FinOps, OfferPulse ROAS, NichePulse, OddsPulse, TokenRisk, RivalWatch, LeadPulse, TaxNexus, ChargebackShield, FilingPulse, PriceCraft, InvoiceMint, LaunchAtlas, MailPulse, SaaSStack, YieldPulse, ClauseRadar, DepGuard, NameScope, SkillGuard, PolicyPulse, GeoPulse, ShipGuard, x402 + MCP Launch, MCP Security, TokenMargin Router, PayRail USDC Verifier) for $59 (saving $1,205).</p>
-      <a class="btn" href="/#bundle-checkout">Get the $59 All-58-Kit Bundle</a>
+      <a class="btn" href="/#bundle-checkout">Get the $59 All-59-Kit Bundle</a>
     </div>
   </div>
 </body>
