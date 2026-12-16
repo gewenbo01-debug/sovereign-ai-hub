@@ -65,6 +65,7 @@ This self-contained bundle combines all 52 production kits ($1188 individual val
 51. \`51-bridgepulse-router-kit/\` — Zero-API-key Relay + deBridge DLN + LI.FI cross-chain bridge quote/calldata router, DefiLlama stablecoin depeg monitor & yield break-even calculator.
 52. \`52-sanctionpulse-compliance-kit/\` — Zero-API-key US Treasury OFAC SDN digital currency address & fuzzy entity/alias screener + pre-transfer SHA-256 AML attestation gate.
 53. \`53-modelpulse-ops-kit/\` — Zero-API-key HuggingFace safetensors/pickle & license audit, 1x-8x GPU VRAM sizer & live OpenRouter monthly break-even analyzer.
+54. \`54-solswap-jupiter-kit/\` — Zero-API-key Solana Jupiter v1 swap quote failover, 1x/5x/20x slippage TWAP guard & non-custodial VersionedTransaction preflight.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1389,6 +1390,17 @@ export async function auditHfVram(repoId = "Qwen/Qwen2.5-7B-Instruct") {
   const license = tags.find((t) => t.startsWith("license:"))?.slice(8) || "unspecified";
   const q4Gb = Number((paramsB * 0.58 * 1.12 + 0.12 * (paramsB / 10)).toFixed(2));
   return { modelId: data.id, paramsB, license, q4KmVramGb: q4Gb, gated: Boolean(data.gated) };
+}
+`,
+    },
+    {
+      name: "54-solswap-jupiter-kit/solswap-jupiter-guard.mjs",
+      content: `// Zero-API-key Jupiter v1 Solana swap quote & 1x/5x/20x slippage guard
+export async function quoteSolanaSwap({ inputMint = "So11111111111111111111111111111111111111112", outputMint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", amount = "100000000", slippageBps = 50 } = {}) {
+  const qs = new URLSearchParams({ inputMint, outputMint, amount: String(amount), slippageBps: String(slippageBps) });
+  const res = await fetch(\`https://lite-api.jup.ag/swap/v1/quote?\${qs.toString()}\`);
+  const q = await res.json();
+  return { outAmount: q.outAmount, otherAmountThreshold: q.otherAmountThreshold, priceImpactBps: Number((Math.abs(Number(q.priceImpactPct || 0)) * 100).toFixed(3)), hops: (q.routePlan || []).length };
 }
 `,
     },

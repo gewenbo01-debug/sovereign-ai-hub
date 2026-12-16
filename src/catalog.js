@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "solswap-x402",
+    name: "SolSwap x402",
+    tagline: "Zero-API-key Solana Jupiter v1 multi-AMM swap quote, non-custodial unsigned VersionedTransaction builder & 1x/5x/20x slippage guard ($0.002–$0.004 Base USDC)",
+    liveUrl: "https://solswap.psyverse.fun",
+    mcpUrl: "https://solswap.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/solswap-x402",
+    freeEndpoint: "/api/sample/quote",
+    paidEndpoint: "/api/sol/swap-quote",
+    paidPriceUsd: 0.002,
+    kitName: "SolSwap Jupiter Guard Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "modelpulse-x402",
     name: "ModelPulse x402",
     tagline: "Zero-API-key HuggingFace safetensors/pickle & commercial license audit, 1x-8x GPU VRAM sizing & live OpenRouter break-even oracle ($0.003–$0.005 Base USDC)",
@@ -798,11 +811,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-53-Kit Bundle",
+      name: "Sovereign AI Builder All-54-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SolSwap Jupiter Guard Kit", individualUsd: 19, folder: "54-solswap-jupiter-kit/" },
         { name: "ModelPulse Ops Kit", individualUsd: 19, folder: "53-modelpulse-ops-kit/" },
         { name: "SanctionPulse Compliance Gate Kit", individualUsd: 19, folder: "52-sanctionpulse-compliance-kit/" },
         { name: "BridgePulse Router Kit", individualUsd: 19, folder: "51-bridgepulse-router-kit/" },
@@ -931,6 +945,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "solswap-x402": "54-solswap-jupiter-kit/",
   "modelpulse-x402": "53-modelpulse-ops-kit/",
   "sanctionpulse-x402": "52-sanctionpulse-compliance-kit/",
   "bridgepulse-x402": "51-bridgepulse-router-kit/",
