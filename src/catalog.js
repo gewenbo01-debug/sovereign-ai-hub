@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "calendarpulse-x402",
+    name: "CalendarPulse x402",
+    tagline: "Zero-API-key 110+ country bank holidays (Nager.Date v3), T+1/T+2 settlement business-day solver & DST-safe global market hours ($0.001–$0.002 Base USDC)",
+    liveUrl: "https://calendar.psyverse.fun",
+    mcpUrl: "https://calendar.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/calendarpulse-x402",
+    freeEndpoint: "/api/sample/business-days",
+    paidEndpoint: "/api/calendar/holidays",
+    paidPriceUsd: 0.001,
+    kitName: "CalendarPulse Settlement Ops Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "weatherpulse-x402",
     name: "WeatherPulse x402",
     tagline: "Zero-API-key global weather forecasts, EPA US/EU AQI air quality, UV index, 1-year historical climate anomaly & 0–100 trip risk ($0.002–$0.003 Base USDC)",
@@ -915,11 +928,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-62-Kit Bundle",
+      name: "Sovereign AI Builder All-63-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "CalendarPulse Settlement Ops Kit", individualUsd: 19, folder: "63-calendarpulse-settlement-kit/" },
         { name: "WeatherPulse Climate Ops Kit", individualUsd: 19, folder: "62-weatherpulse-climate-kit/" },
         { name: "HazardPulse Geo-Risk Guard Kit", individualUsd: 19, folder: "61-hazardpulse-geo-kit/" },
         { name: "FundPulse SEC 13F-HR Whale Kit", individualUsd: 19, folder: "60-fundpulse-13f-kit/" },
@@ -1057,6 +1071,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "calendarpulse-x402": "63-calendarpulse-settlement-kit/",
   "weatherpulse-x402": "62-weatherpulse-climate-kit/",
   "hazardpulse-x402": "61-hazardpulse-geo-kit/",
   "fundpulse-x402": "60-fundpulse-13f-kit/",

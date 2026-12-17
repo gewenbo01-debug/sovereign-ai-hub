@@ -74,6 +74,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 60. \`60-fundpulse-13f-kit/\` — Zero-API-key SEC EDGAR Form 13F-HR institutional whale holdings consolidator, QoQ share-delta diff & multi-fund crowding consensus.
 61. \`61-hazardpulse-geo-kit/\` — Zero-API-key USGS earthquake catalog, NASA EONET natural disasters, NOAA extreme weather alerts & 0–100 geo-radius supply-chain risk scorer.
 62. \`62-weatherpulse-climate-kit/\` — Zero-API-key Open-Meteo global weather forecast, US/EU AQI, UV index, 1-year historical climate anomaly & 0–100 trip risk scorer.
+63. \`63-calendarpulse-settlement-kit/\` — Zero-API-key 110+ country bank holidays (Nager.Date v3), T+1/T+2 settlement business-day solver & DST-safe global market hours.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1557,6 +1558,40 @@ export async function scoreCityWeather({ city = "Tokyo", days = 3 } = {}) {
   const aqi = Number(aq.current?.us_aqi || 0);
   const riskScore = Math.min(100, (gusts >= 55 ? 25 : 0) + (Number(f.daily?.precipitation_sum?.[0] || 0) >= 20 ? 30 : 0) + (aqi >= 151 ? 20 : 0));
   return { city: loc.name, tempC: f.current?.temperature_2m, gustsKmh: gusts, usAqi: aqi, weatherRiskScore: riskScore };
+}
+`,
+    },
+    {
+      name: "63-calendarpulse-settlement-kit/calendarpulse-ops.mjs",
+      content: `// Zero-API-key Nager.Date v3 bank holidays + T+1/T+2 business-day settlement solver
+export async function addBusinessDays({ country = "US", date = "2026-12-24", addDays = 2 } = {}) {
+  const cc = country.trim().toUpperCase();
+  const year = Number(date.slice(0, 4));
+  const years = [year, year + 1];
+  const lists = await Promise.all(
+    years.map((y) =>
+      fetch(\`https://date.nager.at/api/v3/PublicHolidays/\${y}/\${cc}\`)
+        .then((r) => (r.status === 204 ? [] : r.ok ? r.json() : []))
+    )
+  );
+  const bankSet = new Set(
+    lists
+      .flat()
+      .filter((h) => h.global && (!h.types?.length || h.types.includes("Bank") || h.types.includes("Public")))
+      .map((h) => h.date)
+  );
+  const cur = new Date(\`\${date}T00:00:00Z\`);
+  let moved = 0;
+  const skippedHolidays = [];
+  while (moved < addDays) {
+    cur.setUTCDate(cur.getUTCDate() + 1);
+    const iso = cur.toISOString().slice(0, 10);
+    const dow = cur.getUTCDay();
+    if (dow === 0 || dow === 6) continue;
+    if (bankSet.has(iso)) { skippedHolidays.push(iso); continue; }
+    moved += 1;
+  }
+  return { country: cc, inputDate: date, addDays, targetDate: cur.toISOString().slice(0, 10), skippedHolidays };
 }
 `,
     },
