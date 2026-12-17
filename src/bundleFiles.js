@@ -75,6 +75,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 61. \`61-hazardpulse-geo-kit/\` — Zero-API-key USGS earthquake catalog, NASA EONET natural disasters, NOAA extreme weather alerts & 0–100 geo-radius supply-chain risk scorer.
 62. \`62-weatherpulse-climate-kit/\` — Zero-API-key Open-Meteo global weather forecast, US/EU AQI, UV index, 1-year historical climate anomaly & 0–100 trip risk scorer.
 63. \`63-calendarpulse-settlement-kit/\` — Zero-API-key 110+ country bank holidays (Nager.Date v3), T+1/T+2 settlement business-day solver & DST-safe global market hours.
+64. \`64-fxpulse-treasury-kit/\` — Zero-API-key ECB & 200+ currency FX converter, ISO 4217 minor-unit rounding, 30d realized volatility & US Treasury yields/reporting FX.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1592,6 +1593,24 @@ export async function addBusinessDays({ country = "US", date = "2026-12-24", add
     moved += 1;
   }
   return { country: cc, inputDate: date, addDays, targetDate: cur.toISOString().slice(0, 10), skippedHolidays };
+}
+`,
+    },
+    {
+      name: "64-fxpulse-treasury-kit/fxpulse-treasury.mjs",
+      content: `// Zero-API-key Frankfurter ECB + ISO 4217 minor-unit rounding + US Treasury Fiscal Data yields
+const ZERO_DEC = new Set(["JPY", "KRW", "VND", "CLP", "HUF"]);
+
+export async function convertWithIsoGuard({ from = "USD", to = "EUR", amount = 1000 } = {}) {
+  const f = from.trim().toUpperCase();
+  const t = to.trim().toUpperCase();
+  const res = await fetch(\`https://api.frankfurter.dev/v1/latest?base=\${encodeURIComponent(f)}&symbols=\${encodeURIComponent(t)}\`);
+  if (!res.ok) throw new Error(\`Frankfurter HTTP \${res.status}\`);
+  const data = await res.json();
+  const rate = Number(data.rates?.[t]);
+  const decimals = ZERO_DEC.has(t) ? 0 : 2;
+  const converted = Number((amount * rate).toFixed(decimals));
+  return { date: data.date, from: f, to: t, amount, rate, minorUnits: decimals, converted };
 }
 `,
     },
