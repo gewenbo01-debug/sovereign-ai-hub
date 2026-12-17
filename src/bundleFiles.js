@@ -73,6 +73,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 59. \`59-whalepulse-smart-money-kit/\` — Zero-API-key Polymarket Data API v2 smart-money PnL leaderboard, open/closed position HHI dossier & multi-whale copy-trade consensus.
 60. \`60-fundpulse-13f-kit/\` — Zero-API-key SEC EDGAR Form 13F-HR institutional whale holdings consolidator, QoQ share-delta diff & multi-fund crowding consensus.
 61. \`61-hazardpulse-geo-kit/\` — Zero-API-key USGS earthquake catalog, NASA EONET natural disasters, NOAA extreme weather alerts & 0–100 geo-radius supply-chain risk scorer.
+62. \`62-weatherpulse-climate-kit/\` — Zero-API-key Open-Meteo global weather forecast, US/EU AQI, UV index, 1-year historical climate anomaly & 0–100 trip risk scorer.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1538,6 +1539,24 @@ export async function scoreGeoHazard({ lat = 24.8066, lon = 120.9686, radiusKm =
     if (q.properties?.tsunami) score += 20;
   }
   return { hazardScore: Math.min(100, score), quakesInRadius: quakes.length, openGlobalEonet: (eonet.events || []).length };
+}
+`,
+    },
+    {
+      name: "62-weatherpulse-climate-kit/weatherpulse-ops.mjs",
+      content: `// Zero-API-key Open-Meteo forecast + US AQI + 0-100 trip risk scorer
+export async function scoreCityWeather({ city = "Tokyo", days = 3 } = {}) {
+  const geo = await fetch(\`https://geocoding-api.open-meteo.com/v1/search?name=\${encodeURIComponent(city)}&count=1&format=json\`).then((r) => r.json());
+  const loc = geo.results?.[0];
+  if (!loc) throw new Error(\`City not found: \${city}\`);
+  const [f, aq] = await Promise.all([
+    fetch(\`https://api.open-meteo.com/v1/forecast?latitude=\${loc.latitude}&longitude=\${loc.longitude}&current=temperature_2m,precipitation,wind_gusts_10m,weather_code&daily=precipitation_sum,wind_gusts_10m_max&timezone=auto&forecast_days=\${days}\`).then((r) => r.json()),
+    fetch(\`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=\${loc.latitude}&longitude=\${loc.longitude}&current=us_aqi,pm2_5,uv_index&timezone=auto\`).then((r) => r.json()),
+  ]);
+  const gusts = Math.max(Number(f.current?.wind_gusts_10m || 0), Number(f.daily?.wind_gusts_10m_max?.[0] || 0));
+  const aqi = Number(aq.current?.us_aqi || 0);
+  const riskScore = Math.min(100, (gusts >= 55 ? 25 : 0) + (Number(f.daily?.precipitation_sum?.[0] || 0) >= 20 ? 30 : 0) + (aqi >= 151 ? 20 : 0));
+  return { city: loc.name, tempC: f.current?.temperature_2m, gustsKmh: gusts, usAqi: aqi, weatherRiskScore: riskScore };
 }
 `,
     },

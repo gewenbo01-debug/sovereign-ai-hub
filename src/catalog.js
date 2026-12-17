@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "weatherpulse-x402",
+    name: "WeatherPulse x402",
+    tagline: "Zero-API-key global weather forecasts, EPA US/EU AQI air quality, UV index, 1-year historical climate anomaly & 0–100 trip risk ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://weather.psyverse.fun",
+    mcpUrl: "https://weather.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/weatherpulse-x402",
+    freeEndpoint: "/api/sample/trip-risk",
+    paidEndpoint: "/api/weather/forecast",
+    paidPriceUsd: 0.002,
+    kitName: "WeatherPulse Climate Ops Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "hazardpulse-x402",
     name: "HazardPulse x402",
     tagline: "Zero-API-key USGS earthquake feed, NASA EONET natural disasters, NOAA extreme weather alerts & 0–100 geo-radius supply-chain risk ($0.002–$0.003 Base USDC)",
@@ -902,11 +915,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-61-Kit Bundle",
+      name: "Sovereign AI Builder All-62-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "WeatherPulse Climate Ops Kit", individualUsd: 19, folder: "62-weatherpulse-climate-kit/" },
         { name: "HazardPulse Geo-Risk Guard Kit", individualUsd: 19, folder: "61-hazardpulse-geo-kit/" },
         { name: "FundPulse SEC 13F-HR Whale Kit", individualUsd: 19, folder: "60-fundpulse-13f-kit/" },
         { name: "WhalePulse Smart-Money Kit", individualUsd: 19, folder: "59-whalepulse-smart-money-kit/" },
@@ -1043,6 +1057,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "weatherpulse-x402": "62-weatherpulse-climate-kit/",
   "hazardpulse-x402": "61-hazardpulse-geo-kit/",
   "fundpulse-x402": "60-fundpulse-13f-kit/",
   "whalepulse-x402": "59-whalepulse-smart-money-kit/",
