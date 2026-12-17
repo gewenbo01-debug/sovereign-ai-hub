@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "hazardpulse-x402",
+    name: "HazardPulse x402",
+    tagline: "Zero-API-key USGS earthquake feed, NASA EONET natural disasters, NOAA extreme weather alerts & 0–100 geo-radius supply-chain risk ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://hazard.psyverse.fun",
+    mcpUrl: "https://hazard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/hazardpulse-x402",
+    freeEndpoint: "/api/sample/radius-risk",
+    paidEndpoint: "/api/hazard/earthquakes",
+    paidPriceUsd: 0.002,
+    kitName: "HazardPulse Geo-Risk Guard Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "fundpulse-x402",
     name: "FundPulse x402",
     tagline: "Zero-API-key SEC EDGAR Form 13F-HR institutional whale holdings, QoQ share deltas & multi-fund crowding consensus ($0.01–$0.02 Base USDC)",
@@ -889,11 +902,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-60-Kit Bundle",
+      name: "Sovereign AI Builder All-61-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "HazardPulse Geo-Risk Guard Kit", individualUsd: 19, folder: "61-hazardpulse-geo-kit/" },
         { name: "FundPulse SEC 13F-HR Whale Kit", individualUsd: 19, folder: "60-fundpulse-13f-kit/" },
         { name: "WhalePulse Smart-Money Kit", individualUsd: 19, folder: "59-whalepulse-smart-money-kit/" },
         { name: "SearchPulse Agent Search Kit", individualUsd: 19, folder: "58-searchpulse-agent-search-kit/" },
@@ -1029,6 +1043,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "hazardpulse-x402": "61-hazardpulse-geo-kit/",
   "fundpulse-x402": "60-fundpulse-13f-kit/",
   "whalepulse-x402": "59-whalepulse-smart-money-kit/",
   "searchpulse-x402": "58-searchpulse-agent-search-kit/",
