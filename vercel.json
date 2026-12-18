@@ -1,16 +1,428 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/", "destination": "/api/index" },
-    { "source": "/sample", "destination": "/api/index" },
-    { "source": "/tools/(.*)", "destination": "/api/index" },
-    { "source": "/guides/(.*)", "destination": "/api/index" },
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/mcp", "destination": "/api/index" },
-    { "source": "/.well-known/(.*)", "destination": "/api/index" },
-    { "source": "/openapi.json", "destination": "/api/index" },
-    { "source": "/llms.txt", "destination": "/api/index" },
-    { "source": "/sitemap.xml", "destination": "/api/index" },
-    { "source": "/robots.txt", "destination": "/api/index" }
+    {
+      "source": "/.well-known/x402.json",
+      "destination": "/generated/x402-json.json"
+    },
+    {
+      "source": "/.well-known/x402",
+      "destination": "/generated/x402.json"
+    },
+    {
+      "source": "/.well-known/mcp.json",
+      "destination": "/generated/mcp-json.json"
+    },
+    {
+      "source": "/.well-known/agent.json",
+      "destination": "/generated/agent-json.json"
+    },
+    {
+      "source": "/.well-known/agent-card.json",
+      "destination": "/generated/agent-card-json.json"
+    },
+    {
+      "source": "/guides/indie-ai-payment-stack",
+      "destination": "/generated/guides/indie-ai-payment-stack.html"
+    },
+    {
+      "source": "/guides/cut-llm-token-burn",
+      "destination": "/generated/guides/cut-llm-token-burn.html"
+    },
+    {
+      "source": "/guides/mcp-x402-production-checklist",
+      "destination": "/generated/guides/mcp-x402-production-checklist.html"
+    },
+    {
+      "source": "/tools/fxpulse-x402",
+      "destination": "/generated/tools/fxpulse-x402.html"
+    },
+    {
+      "source": "/tools/calendarpulse-x402",
+      "destination": "/generated/tools/calendarpulse-x402.html"
+    },
+    {
+      "source": "/tools/weatherpulse-x402",
+      "destination": "/generated/tools/weatherpulse-x402.html"
+    },
+    {
+      "source": "/tools/hazardpulse-x402",
+      "destination": "/generated/tools/hazardpulse-x402.html"
+    },
+    {
+      "source": "/tools/fundpulse-x402",
+      "destination": "/generated/tools/fundpulse-x402.html"
+    },
+    {
+      "source": "/tools/whalepulse-x402",
+      "destination": "/generated/tools/whalepulse-x402.html"
+    },
+    {
+      "source": "/tools/searchpulse-x402",
+      "destination": "/generated/tools/searchpulse-x402.html"
+    },
+    {
+      "source": "/tools/tonpulse-x402",
+      "destination": "/generated/tools/tonpulse-x402.html"
+    },
+    {
+      "source": "/tools/appstorepulse-x402",
+      "destination": "/generated/tools/appstorepulse-x402.html"
+    },
+    {
+      "source": "/tools/a2apulse-x402",
+      "destination": "/generated/tools/a2apulse-x402.html"
+    },
+    {
+      "source": "/tools/solswap-x402",
+      "destination": "/generated/tools/solswap-x402.html"
+    },
+    {
+      "source": "/tools/modelpulse-x402",
+      "destination": "/generated/tools/modelpulse-x402.html"
+    },
+    {
+      "source": "/tools/sanctionpulse-x402",
+      "destination": "/generated/tools/sanctionpulse-x402.html"
+    },
+    {
+      "source": "/tools/bridgepulse-x402",
+      "destination": "/generated/tools/bridgepulse-x402.html"
+    },
+    {
+      "source": "/tools/quantpulse-x402",
+      "destination": "/generated/tools/quantpulse-x402.html"
+    },
+    {
+      "source": "/tools/swappulse-x402",
+      "destination": "/generated/tools/swappulse-x402.html"
+    },
+    {
+      "source": "/tools/coinchart-x402",
+      "destination": "/generated/tools/coinchart-x402.html"
+    },
+    {
+      "source": "/tools/placepulse-x402",
+      "destination": "/generated/tools/placepulse-x402.html"
+    },
+    {
+      "source": "/tools/ippulse-x402",
+      "destination": "/generated/tools/ippulse-x402.html"
+    },
+    {
+      "source": "/tools/entitypulse-x402",
+      "destination": "/generated/tools/entitypulse-x402.html"
+    },
+    {
+      "source": "/tools/solpulse-x402",
+      "destination": "/generated/tools/solpulse-x402.html"
+    },
+    {
+      "source": "/tools/gaspulse-x402",
+      "destination": "/generated/tools/gaspulse-x402.html"
+    },
+    {
+      "source": "/tools/canaryhook-x402",
+      "destination": "/generated/tools/canaryhook-x402.html"
+    },
+    {
+      "source": "/tools/contextdiet-x402",
+      "destination": "/generated/tools/contextdiet-x402.html"
+    },
+    {
+      "source": "/tools/arxivpulse-x402",
+      "destination": "/generated/tools/arxivpulse-x402.html"
+    },
+    {
+      "source": "/tools/consentpulse-x402",
+      "destination": "/generated/tools/consentpulse-x402.html"
+    },
+    {
+      "source": "/tools/receiptproof-x402",
+      "destination": "/generated/tools/receiptproof-x402.html"
+    },
+    {
+      "source": "/tools/bountypulse-x402",
+      "destination": "/generated/tools/bountypulse-x402.html"
+    },
+    {
+      "source": "/tools/steampulse-x402",
+      "destination": "/generated/tools/steampulse-x402.html"
+    },
+    {
+      "source": "/tools/marketpulse-x402",
+      "destination": "/generated/tools/marketpulse-x402.html"
+    },
+    {
+      "source": "/tools/promptgate-x402",
+      "destination": "/generated/tools/promptgate-x402.html"
+    },
+    {
+      "source": "/tools/routerpulse-x402",
+      "destination": "/generated/tools/routerpulse-x402.html"
+    },
+    {
+      "source": "/tools/triagepulse-x402",
+      "destination": "/generated/tools/triagepulse-x402.html"
+    },
+    {
+      "source": "/tools/errorpulse-x402",
+      "destination": "/generated/tools/errorpulse-x402.html"
+    },
+    {
+      "source": "/tools/asc-config-x402",
+      "destination": "/generated/tools/asc-config-x402.html"
+    },
+    {
+      "source": "/tools/perppulse-x402",
+      "destination": "/generated/tools/perppulse-x402.html"
+    },
+    {
+      "source": "/tools/schemapulse-x402",
+      "destination": "/generated/tools/schemapulse-x402.html"
+    },
+    {
+      "source": "/tools/cloudpulse-x402",
+      "destination": "/generated/tools/cloudpulse-x402.html"
+    },
+    {
+      "source": "/tools/offerpulse-x402",
+      "destination": "/generated/tools/offerpulse-x402.html"
+    },
+    {
+      "source": "/tools/nichepulse-x402",
+      "destination": "/generated/tools/nichepulse-x402.html"
+    },
+    {
+      "source": "/tools/oddspulse-x402",
+      "destination": "/generated/tools/oddspulse-x402.html"
+    },
+    {
+      "source": "/tools/tokenrisk-x402",
+      "destination": "/generated/tools/tokenrisk-x402.html"
+    },
+    {
+      "source": "/tools/rivalwatch-x402",
+      "destination": "/generated/tools/rivalwatch-x402.html"
+    },
+    {
+      "source": "/tools/leadpulse-x402",
+      "destination": "/generated/tools/leadpulse-x402.html"
+    },
+    {
+      "source": "/tools/taxnexus-x402",
+      "destination": "/generated/tools/taxnexus-x402.html"
+    },
+    {
+      "source": "/tools/chargeback-shield-x402",
+      "destination": "/generated/tools/chargeback-shield-x402.html"
+    },
+    {
+      "source": "/tools/filingpulse-x402",
+      "destination": "/generated/tools/filingpulse-x402.html"
+    },
+    {
+      "source": "/tools/pricecraft-x402",
+      "destination": "/generated/tools/pricecraft-x402.html"
+    },
+    {
+      "source": "/tools/invoicemint-x402",
+      "destination": "/generated/tools/invoicemint-x402.html"
+    },
+    {
+      "source": "/tools/launchatlas-x402",
+      "destination": "/generated/tools/launchatlas-x402.html"
+    },
+    {
+      "source": "/tools/mailpulse-x402",
+      "destination": "/generated/tools/mailpulse-x402.html"
+    },
+    {
+      "source": "/tools/saasstack-radar",
+      "destination": "/generated/tools/saasstack-radar.html"
+    },
+    {
+      "source": "/tools/yieldpulse-x402",
+      "destination": "/generated/tools/yieldpulse-x402.html"
+    },
+    {
+      "source": "/tools/clauseradar-x402",
+      "destination": "/generated/tools/clauseradar-x402.html"
+    },
+    {
+      "source": "/tools/depguard-x402",
+      "destination": "/generated/tools/depguard-x402.html"
+    },
+    {
+      "source": "/tools/namescope-x402",
+      "destination": "/generated/tools/namescope-x402.html"
+    },
+    {
+      "source": "/tools/skillguard-x402",
+      "destination": "/generated/tools/skillguard-x402.html"
+    },
+    {
+      "source": "/tools/policypulse-x402",
+      "destination": "/generated/tools/policypulse-x402.html"
+    },
+    {
+      "source": "/tools/geopulse-x402",
+      "destination": "/generated/tools/geopulse-x402.html"
+    },
+    {
+      "source": "/tools/shipguard-x402",
+      "destination": "/generated/tools/shipguard-x402.html"
+    },
+    {
+      "source": "/tools/mcp-shield-x402",
+      "destination": "/generated/tools/mcp-shield-x402.html"
+    },
+    {
+      "source": "/tools/x402-launch-kit",
+      "destination": "/generated/tools/x402-launch-kit.html"
+    },
+    {
+      "source": "/tools/tokenmargin-radar",
+      "destination": "/generated/tools/tokenmargin-radar.html"
+    },
+    {
+      "source": "/tools/payrail-radar",
+      "destination": "/generated/tools/payrail-radar.html"
+    },
+    {
+      "source": "/tools/agentread-x402",
+      "destination": "/generated/tools/agentread-x402.html"
+    },
+    {
+      "source": "/tools/chainpulse-x402",
+      "destination": "/generated/tools/chainpulse-x402.html"
+    },
+    {
+      "source": "/sample",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/tools/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/guides/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/.well-known/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "buildCommand": "node build-static.mjs",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/openapi.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/generated/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/icon.svg",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/og.png",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/guides/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/tools/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
   ]
 }
