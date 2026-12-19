@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "tariffpulse-x402",
+    name: "TariffPulse x402",
+    tagline: "Zero-API-key USITC Harmonized Tariff Schedule (HTS) lookup, FTA & MPF/HMF duty calculator, 22-country de minimis & multi-SKU landed cost ($0.002–$0.005 Base USDC)",
+    liveUrl: "https://tariff.psyverse.fun",
+    mcpUrl: "https://tariff.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/tariffpulse-x402",
+    freeEndpoint: "/api/sample/lookup",
+    paidEndpoint: "/api/tariff/lookup",
+    paidPriceUsd: 0.002,
+    kitName: "TariffPulse Customs & Landed Cost Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "cvepulse-x402",
     name: "CVEPulse x402",
     tagline: "Zero-API-key CISA KEV active exploitation, FIRST EPSS 30-day exploit probability, NVD CVSS & OSV patch triage ($0.002–$0.004 Base USDC)",
@@ -1032,11 +1045,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-71-Kit Bundle",
+      name: "Sovereign AI Builder All-72-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TariffPulse Customs & Landed Cost Kit", individualUsd: 19, folder: "72-tariffpulse-customs-kit/" },
         { name: "CVEPulse SecOps Triage Kit", individualUsd: 19, folder: "71-cvepulse-secops-kit/" },
         { name: "VatPulse EU Compliance Kit", individualUsd: 19, folder: "70-vatpulse-compliance-kit/" },
         { name: "KalshiPulse Quant Kit", individualUsd: 19, folder: "69-kalshipulse-quant-kit/" },
@@ -1183,6 +1197,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "tariffpulse-x402": "72-tariffpulse-customs-kit/",
   "cvepulse-x402": "71-cvepulse-secops-kit/",
   "vatpulse-x402": "70-vatpulse-compliance-kit/",
   "kalshipulse-x402": "69-kalshipulse-quant-kit/",

@@ -83,6 +83,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 69. \`69-kalshipulse-quant-kit/\` — Zero-API-key CFTC Kalshi prediction markets, binary L2 orderbook VWAP slippage & cross-venue Polymarket arb scanner.
 70. \`70-vatpulse-compliance-kit/\` — Zero-API-key European Commission VIES VAT reverse-charge verification, ISO 13616 IBAN/SEPA validator & ECB daily EuroFX compliance.
 71. \`71-cvepulse-secops-kit/\` — Zero-API-key CISA KEV active exploitation, FIRST EPSS batch triage, NVD CVSS & OSV patch CI/CD gate.
+72. \`72-tariffpulse-customs-kit/\` — Zero-API-key USITC HTS tariff lookup with 8-digit inheritance, USMCA/FTA matching, MPF/HMF & multi-SKU landed cost allocation.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1802,6 +1803,31 @@ export async function triageCvesWithKevEpss(cves = ["CVE-2024-3094", "CVE-2021-4
     const inKev = kevSet.has(cve);
     return { cve, inKev, epss: p, priority: inKev || p >= 0.7 ? "P0_IMMEDIATE" : p >= 0.25 ? "P1_URGENT" : "P2_SCHEDULED" };
   });
+}
+`,
+    },
+    {
+      name: "72-tariffpulse-customs-kit/tariffpulse-hts-duty.mjs",
+      content: `// Zero-API-key USITC HTS lookup with 8-digit inheritance + formal MPF/HMF duty calculator
+export async function lookupHtsAndDuty({ query = "6109.10.00.04", customsValueUsd = 5000, transportMode = "ocean" } = {}) {
+  let rows = await fetch(\`https://hts.usitc.gov/reststop/search?keyword=\${encodeURIComponent(query)}\`, {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; TariffPulseKit/1.0)", Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+  }).then((r) => r.json());
+  if (!Array.isArray(rows)) rows = [];
+  const p8 = query.replace(/\\D/g, "").length >= 10 ? query.slice(0, 10) : null;
+  if (p8 && !rows.some((r) => r.htsno === p8 && r.general)) {
+    const parentRows = await fetch(\`https://hts.usitc.gov/reststop/search?keyword=\${encodeURIComponent(p8)}\`, {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; TariffPulseKit/1.0)", Accept: "application/json" },
+    }).then((r) => r.json()).catch(() => []);
+    if (Array.isArray(parentRows)) rows = [...parentRows, ...rows];
+  }
+  const rateStr = rows.find((r) => r.general)?.general || "0%";
+  const pct = Number(rateStr.match(/(\\d+(?:\\.\\d+)?)\\s*%/)?.[1] || 0);
+  const dutyUsd = Math.round(customsValueUsd * (pct / 100) * 100) / 100;
+  const mpfUsd = customsValueUsd > 2500 ? Math.round(Math.min(634.62, Math.max(32.71, customsValueUsd * 0.003464)) * 100) / 100 : 0;
+  const hmfUsd = transportMode === "ocean" ? Math.round(customsValueUsd * 0.00125 * 100) / 100 : 0;
+  return { query, rateStr, dutyUsd, mpfUsd, hmfUsd, totalCustomsUsd: Math.round((dutyUsd + mpfUsd + hmfUsd) * 100) / 100 };
 }
 `,
     },
