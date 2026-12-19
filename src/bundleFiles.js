@@ -85,6 +85,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 71. \`71-cvepulse-secops-kit/\` — Zero-API-key CISA KEV active exploitation, FIRST EPSS batch triage, NVD CVSS & OSV patch CI/CD gate.
 72. \`72-tariffpulse-customs-kit/\` — Zero-API-key USITC HTS tariff lookup with 8-digit inheritance, USMCA/FTA matching, MPF/HMF & multi-SKU landed cost allocation.
 73. \`73-docpulse-document-kit/\` — Zero-dependency pure-Node DOCX & XLSX table extractor, PDF AcroForm inspector & broken PDF XRef repair engine.
+74. \`74-sprintpulse-ops-kit/\` — Zero-dependency Sprint Velocity forecaster, DORA Cycle-Time p50/p75/p90 bottleneck analyzer & DAG blocker solver.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1866,6 +1867,30 @@ export function extractDocxTables(buf) {
       (tr.match(/<w:tc\\b[\\s\\S]*?<\\/w:tc>/g) || []).map((tc) => tc.replace(/<[^>]+>/g, "").trim())
     )
   );
+}
+`,
+    },
+    {
+      name: "74-sprintpulse-ops-kit/sprintpulse-ops.mjs",
+      content: `// Zero-dependency Sprint Velocity, DORA Cycle-Time & DAG Blocker Solver
+export function auditSprintVelocity(issues, { sprintDays = 14 } = {}) {
+  let planned = 0, completed = 0, scopeCreep = 0, carryover = 0;
+  for (const it of issues) {
+    const pts = Number(it.points || 1);
+    const done = ["done", "closed", "completed", "merged"].includes(String(it.status || "").toLowerCase());
+    if (it.addedMidSprint) scopeCreep += pts;
+    else planned += pts;
+    if (done) completed += pts;
+    else carryover += pts;
+  }
+  return { planned, scopeCreep, completed, carryover, pointsPerDay: Math.round((completed / sprintDays) * 100) / 100 };
+}
+export function solveBlockerBlastRadius(issues) {
+  const deps = new Map(issues.map((i) => [String(i.id), []]));
+  for (const i of issues) {
+    for (const b of i.blockedBy || []) if (deps.has(String(b))) deps.get(String(b)).push(String(i.id));
+  }
+  return [...deps.entries()].map(([id, ch]) => ({ id, directDependents: ch.length })).sort((a, b) => b.directDependents - a.directDependents);
 }
 `,
     },

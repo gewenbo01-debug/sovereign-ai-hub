@@ -46,11 +46,11 @@ export function buildX402Discovery(baseUrl) {
         network: "eip155:8453",
         asset: BASE_USDC_ADDRESS,
         payTo: PAY_TO_ADDRESS,
-        description: "All-75 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+        description: "All-76 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
         paymentRequiredSample: buildPaymentRequiredBody({
           amountAtomic: PRICING.starterPackAtomic,
           resourceUrl: packUrl,
-          description: "All-75 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+          description: "All-76 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
         }),
       },
     ],
@@ -64,7 +64,7 @@ export function buildOpenApiSpec(baseUrl) {
       title: `${SERVICE_NAME} API`,
       version: SERVICE_VERSION,
       description:
-        "Catalog of 75 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-73-Kit Bundle.",
+        "Catalog of 76 live x402/MCP tools, free AI stack fee & token leakage calculator, $0.50 agent MCP starter pack, and 5-chain USDC/USDT checkout for the $59 All-74-Kit Bundle.",
       "x-guidance":
         "Use FREE GET /api/catalog and POST /api/roi-calc first. Use PAID GET /api/stack-brief ($0.01 Base USDC) or GET /api/starter-pack ($0.50 Base USDC via x402).",
       contact: {
@@ -85,7 +85,7 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/catalog": {
         get: {
           operationId: "getSovereignCatalog",
-          summary: "Full catalog of 75 live x402/MCP tools and the $59 All-73-Kit Bundle",
+          summary: "Full catalog of 76 live x402/MCP tools and the $59 All-74-Kit Bundle",
           security: [],
           responses: { "200": { description: "Catalog JSON" } },
         },
@@ -141,7 +141,7 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/starter-pack": {
         get: {
           operationId: "getPaidStarterPack",
-          summary: "Paid x402 All-75 MCP Client Config + Starter Code Pack ($0.50 Base USDC)",
+          summary: "Paid x402 All-76 MCP Client Config + Starter Code Pack ($0.50 Base USDC)",
           "x-payment-info": {
             protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
             price: { mode: "fixed", amount: String(PRICING.starterPackUsd), currency: "USD" },

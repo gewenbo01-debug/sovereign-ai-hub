@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "sprintpulse-x402",
+    name: "SprintPulse x402",
+    tagline: "Deterministic Sprint Velocity forecasting, DORA Cycle-Time percentiles & DAG Blocker Graph / load-balanced assignment ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://sprint.psyverse.fun",
+    mcpUrl: "https://sprint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/sprintpulse-x402",
+    freeEndpoint: "/api/sample/velocity",
+    paidEndpoint: "/api/sprint/velocity",
+    paidPriceUsd: 0.002,
+    kitName: "SprintPulse Ops & DORA Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "docpulse-x402",
     name: "DocPulse x402",
     tagline: "Zero-dependency pure-Node DOCX & XLSX table extraction, PDF AcroForm field inspection & malformed PDF XRef repair ($0.002–$0.003 Base USDC)",
@@ -1058,11 +1071,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-73-Kit Bundle",
+      name: "Sovereign AI Builder All-74-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SprintPulse Ops & DORA Kit", individualUsd: 19, folder: "74-sprintpulse-ops-kit/" },
         { name: "DocPulse Document & PDF Kit", individualUsd: 19, folder: "73-docpulse-document-kit/" },
         { name: "TariffPulse Customs & Landed Cost Kit", individualUsd: 19, folder: "72-tariffpulse-customs-kit/" },
         { name: "CVEPulse SecOps Triage Kit", individualUsd: 19, folder: "71-cvepulse-secops-kit/" },
@@ -1211,6 +1225,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "sprintpulse-x402": "74-sprintpulse-ops-kit/",
   "docpulse-x402": "73-docpulse-document-kit/",
   "tariffpulse-x402": "72-tariffpulse-customs-kit/",
   "cvepulse-x402": "71-cvepulse-secops-kit/",
