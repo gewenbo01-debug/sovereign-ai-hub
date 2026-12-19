@@ -82,6 +82,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 68. \`68-govpulse-govcon-kit/\` — Zero-API-key USASpending.gov v2 federal contract awards, 12-char SAM UEI contractor dossiers & Federal Register v1 regulatory radar.
 69. \`69-kalshipulse-quant-kit/\` — Zero-API-key CFTC Kalshi prediction markets, binary L2 orderbook VWAP slippage & cross-venue Polymarket arb scanner.
 70. \`70-vatpulse-compliance-kit/\` — Zero-API-key European Commission VIES VAT reverse-charge verification, ISO 13616 IBAN/SEPA validator & ECB daily EuroFX compliance.
+71. \`71-cvepulse-secops-kit/\` — Zero-API-key CISA KEV active exploitation, FIRST EPSS batch triage, NVD CVSS & OSV patch CI/CD gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1781,6 +1782,26 @@ export async function verifyEuVatAndIban({ vat = "IE6388047V", iban = "DE8937040
     rem = code >= 65 ? (rem * 100 + (code - 55)) % 97 : (rem * 10 + (code - 48)) % 97;
   }
   return { vat: cc + num, viesValid: Boolean(vies.isValid), traderName: vies.name || null, iban: cleanIban, ibanMod97Valid: rem === 1 };
+}
+`,
+    },
+    {
+      name: "71-cvepulse-secops-kit/cvepulse-kev-epss.mjs",
+      content: `// Zero-API-key CISA KEV + FIRST EPSS CVE prioritization gate
+export async function triageCvesWithKevEpss(cves = ["CVE-2024-3094", "CVE-2021-44228"]) {
+  const clean = [...new Set(cves.map((c) => String(c).trim().toUpperCase()).filter((c) => /^CVE-(1999|20\\d{2})-\\d{4,7}$/.test(c)))];
+  if (!clean.length) return [];
+  const [epss, kev] = await Promise.all([
+    fetch(\`https://api.first.org/data/v1/epss?cve=\${encodeURIComponent(clean.slice(0, 25).join(","))}\`, { signal: AbortSignal.timeout(7000) }).then((r) => r.json()),
+    fetch("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", { signal: AbortSignal.timeout(9000) }).then((r) => r.json()),
+  ]);
+  const epssMap = new Map((epss?.data || []).map((d) => [String(d.cve).toUpperCase(), Number(d.epss || 0)]));
+  const kevSet = new Set((kev?.vulnerabilities || []).map((v) => String(v.cveID).toUpperCase()));
+  return clean.map((cve) => {
+    const p = epssMap.get(cve) ?? 0;
+    const inKev = kevSet.has(cve);
+    return { cve, inKev, epss: p, priority: inKev || p >= 0.7 ? "P0_IMMEDIATE" : p >= 0.25 ? "P1_URGENT" : "P2_SCHEDULED" };
+  });
 }
 `,
     },

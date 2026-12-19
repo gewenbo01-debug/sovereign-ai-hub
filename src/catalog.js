@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "cvepulse-x402",
+    name: "CVEPulse x402",
+    tagline: "Zero-API-key CISA KEV active exploitation, FIRST EPSS 30-day exploit probability, NVD CVSS & OSV patch triage ($0.002–$0.004 Base USDC)",
+    liveUrl: "https://cve.psyverse.fun",
+    mcpUrl: "https://cve.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/cvepulse-x402",
+    freeEndpoint: "/api/sample/risk",
+    paidEndpoint: "/api/cve/risk",
+    paidPriceUsd: 0.002,
+    kitName: "CVEPulse SecOps Triage Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "vatpulse-x402",
     name: "VatPulse x402",
     tagline: "Zero-API-key EU VIES VAT reverse-charge verification, ISO 13616 IBAN/BIC/SEPA validation & ECB EuroFX EU invoice compliance ($0.002–$0.005 Base USDC)",
@@ -1019,11 +1032,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-70-Kit Bundle",
+      name: "Sovereign AI Builder All-71-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "CVEPulse SecOps Triage Kit", individualUsd: 19, folder: "71-cvepulse-secops-kit/" },
         { name: "VatPulse EU Compliance Kit", individualUsd: 19, folder: "70-vatpulse-compliance-kit/" },
         { name: "KalshiPulse Quant Kit", individualUsd: 19, folder: "69-kalshipulse-quant-kit/" },
         { name: "GovPulse GovCon Data Kit", individualUsd: 19, folder: "68-govpulse-govcon-kit/" },
@@ -1169,6 +1183,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "cvepulse-x402": "71-cvepulse-secops-kit/",
   "vatpulse-x402": "70-vatpulse-compliance-kit/",
   "kalshipulse-x402": "69-kalshipulse-quant-kit/",
   "govpulse-x402": "68-govpulse-govcon-kit/",
