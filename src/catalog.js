@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "kalshipulse-x402",
+    name: "KalshiPulse x402",
+    tagline: "Zero-API-key CFTC Kalshi prediction markets, binary L2 orderbook VWAP slippage & cross-venue Polymarket arb radar ($0.002–$0.005 Base USDC)",
+    liveUrl: "https://kalshi.psyverse.fun",
+    mcpUrl: "https://kalshi.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/kalshipulse-x402",
+    freeEndpoint: "/api/sample/markets",
+    paidEndpoint: "/api/kalshi/markets",
+    paidPriceUsd: 0.002,
+    kitName: "KalshiPulse Quant Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "govpulse-x402",
     name: "GovPulse x402",
     tagline: "Zero-API-key USASpending.gov v2 federal contract awards, 12-char SAM UEI contractor dossiers & Federal Register v1 regulatory radar ($0.002–$0.003 Base USDC)",
@@ -993,11 +1006,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-68-Kit Bundle",
+      name: "Sovereign AI Builder All-69-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "KalshiPulse Quant Kit", individualUsd: 19, folder: "69-kalshipulse-quant-kit/" },
         { name: "GovPulse GovCon Data Kit", individualUsd: 19, folder: "68-govpulse-govcon-kit/" },
         { name: "MedPulse Data Kit", individualUsd: 19, folder: "67-medpulse-data-kit/" },
         { name: "ChinaPulse Data & Compliance Kit", individualUsd: 19, folder: "66-chinapulse-data-kit/" },
@@ -1141,6 +1155,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "kalshipulse-x402": "69-kalshipulse-quant-kit/",
   "govpulse-x402": "68-govpulse-govcon-kit/",
   "medpulse-x402": "67-medpulse-data-kit/",
   "chinapulse-x402": "66-chinapulse-data-kit/",

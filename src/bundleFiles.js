@@ -80,6 +80,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 66. \`66-chinapulse-data-kit/\` — Zero-API-key China NBS macro (PMI/CPI/PPI/M2/GDP/Customs), live Tencent A-share/HKEX quotes, Tiaoxiu clock & GB 32100-2015 USCC Mod-31 validator.
 67. \`67-medpulse-data-kit/\` — Zero-API-key US CMS NPPES v2.1 NPI provider lookup (+ ISO 80840 Luhn check), OpenFDA drug labels/recalls/FAERS events & NIH ClinicalTrials.gov v2.
 68. \`68-govpulse-govcon-kit/\` — Zero-API-key USASpending.gov v2 federal contract awards, 12-char SAM UEI contractor dossiers & Federal Register v1 regulatory radar.
+69. \`69-kalshipulse-quant-kit/\` — Zero-API-key CFTC Kalshi prediction markets, binary L2 orderbook VWAP slippage & cross-venue Polymarket arb scanner.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1728,6 +1729,34 @@ export async function fetchFederalContracts({ keyword = "cybersecurity", naics =
   });
   if (!r.ok) throw new Error(\`USASpending HTTP \${r.status}\`);
   return r.json();
+}
+`,
+    },
+    {
+      name: "69-kalshipulse-quant-kit/kalshipulse-orderbook.mjs",
+      content: `// Zero-API-key Kalshi v2 prediction market & binary L2 orderbook VWAP helper
+export async function fetchKalshiOrderbook(ticker = "KXWARMING-50", clipUsd = 500) {
+  const r = await fetch(\`https://api.elections.kalshi.com/trade-api/v2/markets/\${encodeURIComponent(ticker)}/orderbook\`, {
+    headers: { "User-Agent": "KalshiPulseKit/1.0", Accept: "application/json" },
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!r.ok) throw new Error(\`Kalshi orderbook HTTP \${r.status}\`);
+  const { orderbook_fp = {} } = await r.json();
+  const yesAsks = (orderbook_fp.no_dollars || [])
+    .map(([p, q]) => ({ price: Number((1 - Number(p)).toFixed(4)), qty: Number(q) }))
+    .filter((l) => l.price > 0 && l.price < 1 && l.qty > 0)
+    .sort((a, b) => a.price - b.price);
+  let rem = clipUsd;
+  let spent = 0;
+  let contracts = 0;
+  for (const lvl of yesAsks) {
+    if (rem <= 0) break;
+    const takeUsd = Math.min(rem, lvl.price * lvl.qty);
+    contracts += takeUsd / lvl.price;
+    spent += takeUsd;
+    rem -= takeUsd;
+  }
+  return { ticker, bestAsk: yesAsks[0]?.price ?? null, vwap: contracts > 0 ? Number((spent / contracts).toFixed(4)) : null };
 }
 `,
     },
