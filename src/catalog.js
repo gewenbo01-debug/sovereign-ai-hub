@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "chinapulse-x402",
+    name: "ChinaPulse x402",
+    tagline: "Zero-API-key China NBS macro (PMI/CPI/PPI/M2/GDP/Customs), live A-share/HKEX/ADR quotes, State Council Tiaoxiu clock & GB 32100-2015 USCC KYB ($0.001–$0.002 Base USDC)",
+    liveUrl: "https://china.psyverse.fun",
+    mcpUrl: "https://china.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/chinapulse-x402",
+    freeEndpoint: "/api/sample/macro",
+    paidEndpoint: "/api/china/macro",
+    paidPriceUsd: 0.002,
+    kitName: "ChinaPulse Data & Compliance Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "brasilpulse-x402",
     name: "BrasilPulse x402",
     tagline: "Zero-API-key Brazil CNPJ corporate due diligence (BrasilAPI + ReceitaWS failover), CEP/IBGE + Mercosul NCM lookup & Selic/CDI/ISPB Pix banks ($0.001–$0.002 Base USDC)",
@@ -954,11 +967,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-65-Kit Bundle",
+      name: "Sovereign AI Builder All-66-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ChinaPulse Data & Compliance Kit", individualUsd: 19, folder: "66-chinapulse-data-kit/" },
         { name: "BrasilPulse KYB & Settlement Kit", individualUsd: 19, folder: "65-brasilpulse-kyb-kit/" },
         { name: "FxPulse Treasury & FX Ops Kit", individualUsd: 19, folder: "64-fxpulse-treasury-kit/" },
         { name: "CalendarPulse Settlement Ops Kit", individualUsd: 19, folder: "63-calendarpulse-settlement-kit/" },
@@ -1099,6 +1113,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "chinapulse-x402": "66-chinapulse-data-kit/",
   "brasilpulse-x402": "65-brasilpulse-kyb-kit/",
   "fxpulse-x402": "64-fxpulse-treasury-kit/",
   "calendarpulse-x402": "63-calendarpulse-settlement-kit/",

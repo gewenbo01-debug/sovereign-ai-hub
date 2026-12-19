@@ -77,6 +77,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 63. \`63-calendarpulse-settlement-kit/\` — Zero-API-key 110+ country bank holidays (Nager.Date v3), T+1/T+2 settlement business-day solver & DST-safe global market hours.
 64. \`64-fxpulse-treasury-kit/\` — Zero-API-key ECB & 200+ currency FX converter, ISO 4217 minor-unit rounding, 30d realized volatility & US Treasury yields/reporting FX.
 65. \`65-brasilpulse-kyb-kit/\` — Zero-API-key Brazil CNPJ Modulo-11 + BrasilAPI/ReceitaWS failover KYB, CEP/IBGE + Mercosul NCM & Selic/CDI 252-day yield math.
+66. \`66-chinapulse-data-kit/\` — Zero-API-key China NBS macro (PMI/CPI/PPI/M2/GDP/Customs), live Tencent A-share/HKEX quotes, Tiaoxiu clock & GB 32100-2015 USCC Mod-31 validator.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1639,6 +1640,33 @@ export async function lookupBrasilCnpj(rawCnpj = "00000000000191") {
   const r2 = await fetch(\`https://receitaws.com.br/v1/cnpj/\${cnpj}\`, { signal: AbortSignal.timeout(6000) });
   if (!r2.ok) throw new Error(\`ReceitaWS HTTP \${r2.status}\`);
   return { source: "receitaws", data: await r2.json() };
+}
+`,
+    },
+    {
+      name: "66-chinapulse-data-kit/chinapulse-kyb.mjs",
+      content: `// Zero-API-key GB 32100-2015 China USCC Mod-31 validator + Eastmoney NBS PMI helper
+const USCC_ALPHABET = "0123456789ABCDEFGHJKLMNPQRTUWXY";
+const USCC_WEIGHTS = [1, 3, 9, 27, 19, 26, 16, 17, 20, 29, 25, 13, 8, 24, 10, 30, 28];
+
+export function isValidChinaUscc(raw) {
+  const code = String(raw || "").trim().toUpperCase().replace(/[^0-9A-Z]/g, "");
+  if (code.length !== 18) return false;
+  let sum = 0;
+  for (let i = 0; i < 17; i++) {
+    const idx = USCC_ALPHABET.indexOf(code[i]);
+    if (idx < 0) return false;
+    sum += idx * USCC_WEIGHTS[i];
+  }
+  const check = USCC_ALPHABET[(31 - (sum % 31)) % 31];
+  return code[17] === check;
+}
+
+export async function fetchChinaNbsPmi(limit = 6) {
+  const url = \`https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_ECONOMY_PMI&columns=ALL&pageSize=\${limit}&sortColumns=REPORT_DATE&sortTypes=-1\`;
+  const r = await fetch(url, { signal: AbortSignal.timeout(6500) });
+  if (!r.ok) throw new Error(\`Eastmoney HTTP \${r.status}\`);
+  return (await r.json())?.result?.data || [];
 }
 `,
     },
