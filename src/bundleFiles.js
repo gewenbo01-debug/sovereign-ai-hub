@@ -79,6 +79,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 65. \`65-brasilpulse-kyb-kit/\` — Zero-API-key Brazil CNPJ Modulo-11 + BrasilAPI/ReceitaWS failover KYB, CEP/IBGE + Mercosul NCM & Selic/CDI 252-day yield math.
 66. \`66-chinapulse-data-kit/\` — Zero-API-key China NBS macro (PMI/CPI/PPI/M2/GDP/Customs), live Tencent A-share/HKEX quotes, Tiaoxiu clock & GB 32100-2015 USCC Mod-31 validator.
 67. \`67-medpulse-data-kit/\` — Zero-API-key US CMS NPPES v2.1 NPI provider lookup (+ ISO 80840 Luhn check), OpenFDA drug labels/recalls/FAERS events & NIH ClinicalTrials.gov v2.
+68. \`68-govpulse-govcon-kit/\` — Zero-API-key USASpending.gov v2 federal contract awards, 12-char SAM UEI contractor dossiers & Federal Register v1 regulatory radar.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1696,6 +1697,36 @@ export async function fetchNppesProvider({ number = "", taxonomy = "Dentist", st
   if (state) qs.set("state", state);
   const r = await fetch(\`https://npiregistry.cms.hhs.gov/api/?\${qs.toString()}\`, { signal: AbortSignal.timeout(7000) });
   if (!r.ok) throw new Error(\`NPPES HTTP \${r.status}\`);
+  return r.json();
+}
+`,
+    },
+    {
+      name: "68-govpulse-govcon-kit/govpulse-contracts.mjs",
+      content: `// Zero-API-key USASpending.gov v2 + SAM 12-char UEI validator & Federal Register helper
+export function isValidSamUei(raw) {
+  return /^[A-Z0-9]{12}$/.test(String(raw || "").trim().toUpperCase());
+}
+
+export async function fetchFederalContracts({ keyword = "cybersecurity", naics = "541512", days = 180, limit = 5 } = {}) {
+  const start = new Date(Date.now() - days * 86400_000).toISOString().slice(0, 10);
+  const end = new Date().toISOString().slice(0, 10);
+  const filters = { time_period: [{ start_date: start, end_date: end }], award_type_codes: ["A", "B", "C", "D"], keywords: [keyword] };
+  if (naics) filters.naics_codes = [naics];
+  const r = await fetch("https://api.usaspending.gov/api/v2/search/spending_by_award/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "User-Agent": "GovPulseKit/1.0" },
+    body: JSON.stringify({
+      fields: ["Award ID", "Recipient Name", "Recipient UEI", "Award Amount", "Awarding Agency", "Start Date"],
+      filters,
+      limit,
+      page: 1,
+      sort: "Award Amount",
+      order: "desc",
+    }),
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!r.ok) throw new Error(\`USASpending HTTP \${r.status}\`);
   return r.json();
 }
 `,

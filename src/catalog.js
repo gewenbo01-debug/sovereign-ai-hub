@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "govpulse-x402",
+    name: "GovPulse x402",
+    tagline: "Zero-API-key USASpending.gov v2 federal contract awards, 12-char SAM UEI contractor dossiers & Federal Register v1 regulatory radar ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://gov.psyverse.fun",
+    mcpUrl: "https://gov.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/govpulse-x402",
+    freeEndpoint: "/api/sample/contracts",
+    paidEndpoint: "/api/gov/contracts",
+    paidPriceUsd: 0.003,
+    kitName: "GovPulse GovCon Data Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "medpulse-x402",
     name: "MedPulse x402",
     tagline: "Zero-API-key US CMS NPPES v2.1 NPI provider & dental lookup (+ Luhn 80840), OpenFDA drug labels/recalls/FAERS events & ClinicalTrials.gov v2 ($0.002–$0.003 Base USDC)",
@@ -980,11 +993,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-67-Kit Bundle",
+      name: "Sovereign AI Builder All-68-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "GovPulse GovCon Data Kit", individualUsd: 19, folder: "68-govpulse-govcon-kit/" },
         { name: "MedPulse Data Kit", individualUsd: 19, folder: "67-medpulse-data-kit/" },
         { name: "ChinaPulse Data & Compliance Kit", individualUsd: 19, folder: "66-chinapulse-data-kit/" },
         { name: "BrasilPulse KYB & Settlement Kit", individualUsd: 19, folder: "65-brasilpulse-kyb-kit/" },
@@ -1127,6 +1141,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "govpulse-x402": "68-govpulse-govcon-kit/",
   "medpulse-x402": "67-medpulse-data-kit/",
   "chinapulse-x402": "66-chinapulse-data-kit/",
   "brasilpulse-x402": "65-brasilpulse-kyb-kit/",
