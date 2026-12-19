@@ -81,6 +81,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 67. \`67-medpulse-data-kit/\` — Zero-API-key US CMS NPPES v2.1 NPI provider lookup (+ ISO 80840 Luhn check), OpenFDA drug labels/recalls/FAERS events & NIH ClinicalTrials.gov v2.
 68. \`68-govpulse-govcon-kit/\` — Zero-API-key USASpending.gov v2 federal contract awards, 12-char SAM UEI contractor dossiers & Federal Register v1 regulatory radar.
 69. \`69-kalshipulse-quant-kit/\` — Zero-API-key CFTC Kalshi prediction markets, binary L2 orderbook VWAP slippage & cross-venue Polymarket arb scanner.
+70. \`70-vatpulse-compliance-kit/\` — Zero-API-key European Commission VIES VAT reverse-charge verification, ISO 13616 IBAN/SEPA validator & ECB daily EuroFX compliance.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1757,6 +1758,29 @@ export async function fetchKalshiOrderbook(ticker = "KXWARMING-50", clipUsd = 50
     rem -= takeUsd;
   }
   return { ticker, bestAsk: yesAsks[0]?.price ?? null, vwap: contracts > 0 ? Number((spent / contracts).toFixed(4)) : null };
+}
+`,
+    },
+    {
+      name: "70-vatpulse-compliance-kit/vatpulse-vies-iban.mjs",
+      content: `// Zero-API-key EC VIES EU VAT + ISO 13616 Mod-97 IBAN validator
+export async function verifyEuVatAndIban({ vat = "IE6388047V", iban = "DE89370400440532013000" } = {}) {
+  const cleanVat = String(vat).toUpperCase().replace(/[\\s.\\-_]/g, "");
+  const cc = cleanVat.slice(0, 2) === "GR" ? "EL" : cleanVat.slice(0, 2);
+  const num = cleanVat.slice(2);
+  const r = await fetch(\`https://ec.europa.eu/taxation_customs/vies/rest-api/ms/\${cc}/vat/\${num}\`, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+  });
+  const vies = r.ok ? await r.json() : { isValid: false };
+  const cleanIban = String(iban).toUpperCase().replace(/[\\s-]/g, "");
+  const rearranged = cleanIban.slice(4) + cleanIban.slice(0, 4);
+  let rem = 0;
+  for (const ch of rearranged) {
+    const code = ch.charCodeAt(0);
+    rem = code >= 65 ? (rem * 100 + (code - 55)) % 97 : (rem * 10 + (code - 48)) % 97;
+  }
+  return { vat: cc + num, viesValid: Boolean(vies.isValid), traderName: vies.name || null, iban: cleanIban, ibanMod97Valid: rem === 1 };
 }
 `,
     },

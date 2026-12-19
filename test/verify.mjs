@@ -45,8 +45,8 @@ async function runTests() {
   assert.ok(roi.summary.paybackDays > 0 && roi.summary.paybackDays < 10);
 
   const cat = buildFullCatalog("https://sovereign-ai.psyverse.fun");
-  assert.equal(cat.services.length, 71);
-  assert.equal(cat.bundle.includedKits.length, 69);
+  assert.equal(cat.services.length, 72);
+  assert.equal(cat.bundle.includedKits.length, 70);
   assert.equal(cat.bundle.priceUsd, 59);
 
   // 2. ZIP builder starts with PK header and includes all 8 kit folders
@@ -115,6 +115,7 @@ async function runTests() {
   assert.ok(zipText.includes("67-medpulse-data-kit/medpulse-npi.mjs"));
   assert.ok(zipText.includes("68-govpulse-govcon-kit/govpulse-contracts.mjs"));
   assert.ok(zipText.includes("69-kalshipulse-quant-kit/kalshipulse-orderbook.mjs"));
+  assert.ok(zipText.includes("70-vatpulse-compliance-kit/vatpulse-vies-iban.mjs"));
 
   // 2b. Free starter sample ZIP contains 6 runnable files
   const sampleZip = buildSampleZipBuffer();
@@ -223,7 +224,7 @@ async function runTests() {
     const home = await fetch(`${baseUrl}/`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Sovereign AI Builder All-69-Kit Bundle"));
+    assert.ok(homeHtml.includes("Sovereign AI Builder All-70-Kit Bundle"));
     assert.ok(homeHtml.includes("mcpConfigOut"));
     assert.ok(homeHtml.includes("1v1 Architecture Setup"));
     assert.ok(homeHtml.includes("/api/download-sample"));
@@ -250,7 +251,7 @@ async function runTests() {
     const mcpCfgAll = await fetch(`${baseUrl}/api/mcp-config?tools=all&client=claude_code`);
     assert.equal(mcpCfgAll.status, 200);
     const mcpCfgAllJson = await mcpCfgAll.json();
-    assert.equal(mcpCfgAllJson.serverCount, 72);
+    assert.equal(mcpCfgAllJson.serverCount, 73);
 
     const headHome = await fetch(`${baseUrl}/`, { method: "HEAD" });
     assert.equal(headHome.status, 200);
@@ -340,7 +341,8 @@ async function runTests() {
     assert.ok(sitemapXml.includes("/tools/medpulse-x402"));
     assert.ok(sitemapXml.includes("/tools/govpulse-x402"));
     assert.ok(sitemapXml.includes("/tools/kalshipulse-x402"));
-    assert.equal((sitemapXml.match(/<url>/g) || []).length, 75);
+    assert.ok(sitemapXml.includes("/tools/vatpulse-x402"));
+    assert.equal((sitemapXml.match(/<url>/g) || []).length, 76);
 
     const starter402 = await fetch(`${baseUrl}/api/starter-pack`);
     assert.equal(starter402.status, 402);

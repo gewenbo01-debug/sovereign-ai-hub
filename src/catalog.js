@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "vatpulse-x402",
+    name: "VatPulse x402",
+    tagline: "Zero-API-key EU VIES VAT reverse-charge verification, ISO 13616 IBAN/BIC/SEPA validation & ECB EuroFX EU invoice compliance ($0.002–$0.005 Base USDC)",
+    liveUrl: "https://vat.psyverse.fun",
+    mcpUrl: "https://vat.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/vatpulse-x402",
+    freeEndpoint: "/api/sample/vat",
+    paidEndpoint: "/api/vat/check",
+    paidPriceUsd: 0.003,
+    kitName: "VatPulse EU Compliance Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "kalshipulse-x402",
     name: "KalshiPulse x402",
     tagline: "Zero-API-key CFTC Kalshi prediction markets, binary L2 orderbook VWAP slippage & cross-venue Polymarket arb radar ($0.002–$0.005 Base USDC)",
@@ -1006,11 +1019,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-69-Kit Bundle",
+      name: "Sovereign AI Builder All-70-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "VatPulse EU Compliance Kit", individualUsd: 19, folder: "70-vatpulse-compliance-kit/" },
         { name: "KalshiPulse Quant Kit", individualUsd: 19, folder: "69-kalshipulse-quant-kit/" },
         { name: "GovPulse GovCon Data Kit", individualUsd: 19, folder: "68-govpulse-govcon-kit/" },
         { name: "MedPulse Data Kit", individualUsd: 19, folder: "67-medpulse-data-kit/" },
@@ -1155,6 +1169,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "vatpulse-x402": "70-vatpulse-compliance-kit/",
   "kalshipulse-x402": "69-kalshipulse-quant-kit/",
   "govpulse-x402": "68-govpulse-govcon-kit/",
   "medpulse-x402": "67-medpulse-data-kit/",
