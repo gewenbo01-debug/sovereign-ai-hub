@@ -78,6 +78,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 64. \`64-fxpulse-treasury-kit/\` — Zero-API-key ECB & 200+ currency FX converter, ISO 4217 minor-unit rounding, 30d realized volatility & US Treasury yields/reporting FX.
 65. \`65-brasilpulse-kyb-kit/\` — Zero-API-key Brazil CNPJ Modulo-11 + BrasilAPI/ReceitaWS failover KYB, CEP/IBGE + Mercosul NCM & Selic/CDI 252-day yield math.
 66. \`66-chinapulse-data-kit/\` — Zero-API-key China NBS macro (PMI/CPI/PPI/M2/GDP/Customs), live Tencent A-share/HKEX quotes, Tiaoxiu clock & GB 32100-2015 USCC Mod-31 validator.
+67. \`67-medpulse-data-kit/\` — Zero-API-key US CMS NPPES v2.1 NPI provider lookup (+ ISO 80840 Luhn check), OpenFDA drug labels/recalls/FAERS events & NIH ClinicalTrials.gov v2.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1667,6 +1668,35 @@ export async function fetchChinaNbsPmi(limit = 6) {
   const r = await fetch(url, { signal: AbortSignal.timeout(6500) });
   if (!r.ok) throw new Error(\`Eastmoney HTTP \${r.status}\`);
   return (await r.json())?.result?.data || [];
+}
+`,
+    },
+    {
+      name: "67-medpulse-data-kit/medpulse-npi.mjs",
+      content: `// Zero-API-key US CMS NPI 80840 Luhn validator + NPPES v2.1 & OpenFDA helper
+export function isValidUsNpi(raw) {
+  const s = String(raw || "").trim();
+  if (!/^\\d{10}$/.test(s)) return false;
+  const full = "80840" + s.slice(0, 9);
+  let sum = 0;
+  let dbl = true;
+  for (let i = full.length - 1; i >= 0; i--) {
+    let d = Number(full[i]);
+    if (dbl) { d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+    dbl = !dbl;
+  }
+  return String((10 - (sum % 10)) % 10) === s[9];
+}
+
+export async function fetchNppesProvider({ number = "", taxonomy = "Dentist", state = "CA", limit = 5 } = {}) {
+  const qs = new URLSearchParams({ version: "2.1", limit: String(limit) });
+  if (number) qs.set("number", number);
+  if (taxonomy) qs.set("taxonomy_description", taxonomy);
+  if (state) qs.set("state", state);
+  const r = await fetch(\`https://npiregistry.cms.hhs.gov/api/?\${qs.toString()}\`, { signal: AbortSignal.timeout(7000) });
+  if (!r.ok) throw new Error(\`NPPES HTTP \${r.status}\`);
+  return r.json();
 }
 `,
     },

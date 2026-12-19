@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "medpulse-x402",
+    name: "MedPulse x402",
+    tagline: "Zero-API-key US CMS NPPES v2.1 NPI provider & dental lookup (+ Luhn 80840), OpenFDA drug labels/recalls/FAERS events & ClinicalTrials.gov v2 ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://med.psyverse.fun",
+    mcpUrl: "https://med.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/medpulse-x402",
+    freeEndpoint: "/api/sample/npi",
+    paidEndpoint: "/api/med/npi",
+    paidPriceUsd: 0.002,
+    kitName: "MedPulse Data Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "chinapulse-x402",
     name: "ChinaPulse x402",
     tagline: "Zero-API-key China NBS macro (PMI/CPI/PPI/M2/GDP/Customs), live A-share/HKEX/ADR quotes, State Council Tiaoxiu clock & GB 32100-2015 USCC KYB ($0.001–$0.002 Base USDC)",
@@ -967,11 +980,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-66-Kit Bundle",
+      name: "Sovereign AI Builder All-67-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "MedPulse Data Kit", individualUsd: 19, folder: "67-medpulse-data-kit/" },
         { name: "ChinaPulse Data & Compliance Kit", individualUsd: 19, folder: "66-chinapulse-data-kit/" },
         { name: "BrasilPulse KYB & Settlement Kit", individualUsd: 19, folder: "65-brasilpulse-kyb-kit/" },
         { name: "FxPulse Treasury & FX Ops Kit", individualUsd: 19, folder: "64-fxpulse-treasury-kit/" },
@@ -1113,6 +1127,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "medpulse-x402": "67-medpulse-data-kit/",
   "chinapulse-x402": "66-chinapulse-data-kit/",
   "brasilpulse-x402": "65-brasilpulse-kyb-kit/",
   "fxpulse-x402": "64-fxpulse-treasury-kit/",
