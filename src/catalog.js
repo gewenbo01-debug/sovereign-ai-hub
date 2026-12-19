@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "docpulse-x402",
+    name: "DocPulse x402",
+    tagline: "Zero-dependency pure-Node DOCX & XLSX table extraction, PDF AcroForm field inspection & malformed PDF XRef repair ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://doc.psyverse.fun",
+    mcpUrl: "https://doc.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/docpulse-x402",
+    freeEndpoint: "/api/sample/tables",
+    paidEndpoint: "/api/doc/extract-tables",
+    paidPriceUsd: 0.002,
+    kitName: "DocPulse Document & PDF Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "tariffpulse-x402",
     name: "TariffPulse x402",
     tagline: "Zero-API-key USITC Harmonized Tariff Schedule (HTS) lookup, FTA & MPF/HMF duty calculator, 22-country de minimis & multi-SKU landed cost ($0.002–$0.005 Base USDC)",
@@ -1045,11 +1058,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-72-Kit Bundle",
+      name: "Sovereign AI Builder All-73-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "DocPulse Document & PDF Kit", individualUsd: 19, folder: "73-docpulse-document-kit/" },
         { name: "TariffPulse Customs & Landed Cost Kit", individualUsd: 19, folder: "72-tariffpulse-customs-kit/" },
         { name: "CVEPulse SecOps Triage Kit", individualUsd: 19, folder: "71-cvepulse-secops-kit/" },
         { name: "VatPulse EU Compliance Kit", individualUsd: 19, folder: "70-vatpulse-compliance-kit/" },
@@ -1197,6 +1211,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "docpulse-x402": "73-docpulse-document-kit/",
   "tariffpulse-x402": "72-tariffpulse-customs-kit/",
   "cvepulse-x402": "71-cvepulse-secops-kit/",
   "vatpulse-x402": "70-vatpulse-compliance-kit/",

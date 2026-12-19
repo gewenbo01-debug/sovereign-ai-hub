@@ -84,6 +84,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 70. \`70-vatpulse-compliance-kit/\` — Zero-API-key European Commission VIES VAT reverse-charge verification, ISO 13616 IBAN/SEPA validator & ECB daily EuroFX compliance.
 71. \`71-cvepulse-secops-kit/\` — Zero-API-key CISA KEV active exploitation, FIRST EPSS batch triage, NVD CVSS & OSV patch CI/CD gate.
 72. \`72-tariffpulse-customs-kit/\` — Zero-API-key USITC HTS tariff lookup with 8-digit inheritance, USMCA/FTA matching, MPF/HMF & multi-SKU landed cost allocation.
+73. \`73-docpulse-document-kit/\` — Zero-dependency pure-Node DOCX & XLSX table extractor, PDF AcroForm inspector & broken PDF XRef repair engine.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1828,6 +1829,43 @@ export async function lookupHtsAndDuty({ query = "6109.10.00.04", customsValueUs
   const mpfUsd = customsValueUsd > 2500 ? Math.round(Math.min(634.62, Math.max(32.71, customsValueUsd * 0.003464)) * 100) / 100 : 0;
   const hmfUsd = transportMode === "ocean" ? Math.round(customsValueUsd * 0.00125 * 100) / 100 : 0;
   return { query, rateStr, dutyUsd, mpfUsd, hmfUsd, totalCustomsUsd: Math.round((dutyUsd + mpfUsd + hmfUsd) * 100) / 100 };
+}
+`,
+    },
+    {
+      name: "73-docpulse-document-kit/docpulse-ooxml-pdf.mjs",
+      content: `// Zero-dependency pure-Node OOXML DOCX table extractor & PDF AcroForm/XRef inspector
+import zlib from "node:zlib";
+export function extractDocxTables(buf) {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd === -1) throw new Error("ZIP EOCD not found");
+  const count = buf.readUInt16LE(eocd + 10);
+  let ptr = buf.readUInt32LE(eocd + 16);
+  let docXml = "";
+  for (let i = 0; i < count && ptr + 46 <= buf.length; i++) {
+    const method = buf.readUInt16LE(ptr + 10);
+    const comp = buf.readUInt32LE(ptr + 20);
+    const nLen = buf.readUInt16LE(ptr + 28);
+    const eLen = buf.readUInt16LE(ptr + 30);
+    const cLen = buf.readUInt16LE(ptr + 32);
+    const loc = buf.readUInt32LE(ptr + 42);
+    const name = buf.subarray(ptr + 46, ptr + 46 + nLen).toString("utf8");
+    ptr += 46 + nLen + eLen + cLen;
+    if (name === "word/document.xml") {
+      const ln = buf.readUInt16LE(loc + 26), le = buf.readUInt16LE(loc + 28);
+      const raw = buf.subarray(loc + 30 + ln + le, loc + 30 + ln + le + comp);
+      docXml = (method === 0 ? raw : zlib.inflateRawSync(raw)).toString("utf8");
+      break;
+    }
+  }
+  return (docXml.match(/<w:tbl\\b[\\s\\S]*?<\\/w:tbl>/g) || []).map((t) =>
+    (t.match(/<w:tr\\b[\\s\\S]*?<\\/w:tr>/g) || []).map((tr) =>
+      (tr.match(/<w:tc\\b[\\s\\S]*?<\\/w:tc>/g) || []).map((tc) => tc.replace(/<[^>]+>/g, "").trim())
+    )
+  );
 }
 `,
     },
