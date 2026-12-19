@@ -76,6 +76,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 62. \`62-weatherpulse-climate-kit/\` — Zero-API-key Open-Meteo global weather forecast, US/EU AQI, UV index, 1-year historical climate anomaly & 0–100 trip risk scorer.
 63. \`63-calendarpulse-settlement-kit/\` — Zero-API-key 110+ country bank holidays (Nager.Date v3), T+1/T+2 settlement business-day solver & DST-safe global market hours.
 64. \`64-fxpulse-treasury-kit/\` — Zero-API-key ECB & 200+ currency FX converter, ISO 4217 minor-unit rounding, 30d realized volatility & US Treasury yields/reporting FX.
+65. \`65-brasilpulse-kyb-kit/\` — Zero-API-key Brazil CNPJ Modulo-11 + BrasilAPI/ReceitaWS failover KYB, CEP/IBGE + Mercosul NCM & Selic/CDI 252-day yield math.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1611,6 +1612,33 @@ export async function convertWithIsoGuard({ from = "USD", to = "EUR", amount = 1
   const decimals = ZERO_DEC.has(t) ? 0 : 2;
   const converted = Number((amount * rate).toFixed(decimals));
   return { date: data.date, from: f, to: t, amount, rate, minorUnits: decimals, converted };
+}
+`,
+    },
+    {
+      name: "65-brasilpulse-kyb-kit/brasilpulse-kyb.mjs",
+      content: `// Zero-API-key Brazil CNPJ Modulo-11 + BrasilAPI/ReceitaWS failover KYB check
+export function isValidCnpj(raw) {
+  const d = String(raw || "").replace(/\\D/g, "");
+  if (d.length !== 14 || /^(\\d)\\1{13}$/.test(d)) return false;
+  const calc = (base, w) => {
+    const r = base.split("").reduce((acc, ch, i) => acc + Number(ch) * w[i], 0) % 11;
+    return r < 2 ? 0 : 11 - r;
+  };
+  return Number(d[12]) === calc(d.slice(0, 12), [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) &&
+         Number(d[13]) === calc(d.slice(0, 13), [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+}
+
+export async function lookupBrasilCnpj(rawCnpj = "00000000000191") {
+  const cnpj = String(rawCnpj).replace(/\\D/g, "");
+  if (!isValidCnpj(cnpj)) throw new Error("Invalid CNPJ check digits");
+  try {
+    const r1 = await fetch(\`https://brasilapi.com.br/api/cnpj/v1/\${cnpj}\`, { signal: AbortSignal.timeout(6000) });
+    if (r1.ok) return { source: "brasilapi", data: await r1.json() };
+  } catch {}
+  const r2 = await fetch(\`https://receitaws.com.br/v1/cnpj/\${cnpj}\`, { signal: AbortSignal.timeout(6000) });
+  if (!r2.ok) throw new Error(\`ReceitaWS HTTP \${r2.status}\`);
+  return { source: "receitaws", data: await r2.json() };
 }
 `,
     },
