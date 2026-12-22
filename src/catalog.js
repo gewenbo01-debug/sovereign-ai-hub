@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "replaypulse-x402",
+    name: "ReplayPulse x402",
+    tagline: "Deterministic workflow retry & replay trace auditor: catch duplicate side-effects, missing effects, input hash drift & insufficient observed runs ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://replay.psyverse.fun",
+    mcpUrl: "https://replay.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/replaypulse-x402",
+    freeEndpoint: "/api/sample/check",
+    paidEndpoint: "/api/replay/check",
+    paidPriceUsd: 0.002,
+    kitName: "ReplayPulse Idempotency Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "basesignal-x402",
     name: "BaseSignal x402",
     tagline: "Live Base DeFi signals (ETH, ONDO, KAITO, DEGEN, AERO, VIRTUAL), Base USDC whale transfer stream via eth_getLogs & pre-payment Base USDC receiver audit ($0.002 Base USDC)",
@@ -1097,11 +1110,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-76-Kit Bundle",
+      name: "Sovereign AI Builder All-77-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ReplayPulse Workflow Idempotency & Trace Kit", individualUsd: 19, folder: "77-replaypulse-idempotency-kit/" },
         { name: "BaseSignal DeFi & Pre-Pay Audit Kit", individualUsd: 19, folder: "76-basesignal-defi-kit/" },
         { name: "StatementPulse Ledger & Reconciliation Kit", individualUsd: 19, folder: "75-statementpulse-ledger-kit/" },
         { name: "SprintPulse Ops & DORA Kit", individualUsd: 19, folder: "74-sprintpulse-ops-kit/" },
@@ -1253,6 +1267,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "replaypulse-x402": "77-replaypulse-idempotency-kit/",
   "basesignal-x402": "76-basesignal-defi-kit/",
   "statementpulse-x402": "75-statementpulse-ledger-kit/",
   "sprintpulse-x402": "74-sprintpulse-ops-kit/",

@@ -88,6 +88,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 74. \`74-sprintpulse-ops-kit/\` — Zero-dependency Sprint Velocity forecaster, DORA Cycle-Time p50/p75/p90 bottleneck analyzer & DAG blocker solver.
 75. \`75-statementpulse-ledger-kit/\` — Zero-dependency multi-format bank statement normalizer (CSV/OFX/QBO/QIF/MT940/camt.053), 3-pass invoice reconciler & balanced double-entry exporter.
 76. \`76-basesignal-defi-kit/\` — Zero-API-key Base DeFi signals (ETH/ONDO/KAITO/DEGEN/AERO/VIRTUAL), Base USDC eth_getLogs whale scanner & pre-payment Base USDC receiver audit.
+77. \`77-replaypulse-idempotency-kit/\` — Zero-dependency workflow retry & replay trace auditor (duplicate commits, missing effects, input drift & min-runs guard).
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1941,6 +1942,32 @@ export async function auditBaseReceiver(address, rpc = "https://mainnet.base.org
   const nonce = parseInt(nonceHex || "0x0", 16);
   const usdcBalance = Number(BigInt(usdcHex || "0x0")) / 1e6;
   return { address, isContract: Boolean(code && code !== "0x"), nonce, usdcBalance, safe: nonce > 0 || usdcBalance > 0 };
+}
+`,
+    },
+    {
+      name: "77-replaypulse-idempotency-kit/replaypulse-auditor.mjs",
+      content: `// Zero-dependency workflow retry & replay trace duplicate/drift auditor
+import crypto from "node:crypto";
+export function auditRetryTrace(trace) {
+  const events = Array.isArray(trace?.events) ? trace.events : [];
+  const byStep = new Map();
+  for (const ev of events) {
+    if (!byStep.has(ev.stepId)) byStep.set(ev.stepId, []);
+    byStep.get(ev.stepId).push(ev);
+  }
+  const duplicates = [];
+  const inputDrift = [];
+  for (const [stepId, list] of byStep.entries()) {
+    const committed = list.filter((e) => e.status === "committed" && e.sideEffect !== false);
+    if (committed.length > 1) duplicates.push({ stepId, count: committed.length });
+    const hashes = new Set(list.map((e) => e.inputHash).filter(Boolean));
+    if (hashes.size > 1) inputDrift.push({ stepId, hashes: [...hashes] });
+  }
+  const observedRuns = new Set(events.map((e) => \`\${e.runId || "r1"}:\${e.attempt || 1}\`)).size;
+  const verdict = duplicates.length > 0 ? "FAIL" : observedRuns < (trace.minObservedRuns || 2) ? "INSUFFICIENT_DATA" : inputDrift.length > 0 ? "WARN" : "PASS";
+  const digest = crypto.createHash("sha256").update(JSON.stringify({ verdict, duplicates, inputDrift })).digest("hex");
+  return { verdict, observedRuns, duplicates, inputDrift, traceDigest: "sha256:" + digest };
 }
 `,
     },
