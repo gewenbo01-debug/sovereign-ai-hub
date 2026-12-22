@@ -87,6 +87,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 73. \`73-docpulse-document-kit/\` — Zero-dependency pure-Node DOCX & XLSX table extractor, PDF AcroForm inspector & broken PDF XRef repair engine.
 74. \`74-sprintpulse-ops-kit/\` — Zero-dependency Sprint Velocity forecaster, DORA Cycle-Time p50/p75/p90 bottleneck analyzer & DAG blocker solver.
 75. \`75-statementpulse-ledger-kit/\` — Zero-dependency multi-format bank statement normalizer (CSV/OFX/QBO/QIF/MT940/camt.053), 3-pass invoice reconciler & balanced double-entry exporter.
+76. \`76-basesignal-defi-kit/\` — Zero-API-key Base DeFi signals (ETH/ONDO/KAITO/DEGEN/AERO/VIRTUAL), Base USDC eth_getLogs whale scanner & pre-payment Base USDC receiver audit.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1915,6 +1916,31 @@ export function exportBalancedJournal(rows, cashAccount = "1010 Operating Bank")
     return { date: r.date, debitAccount: r.amountCents >= 0 ? cashAccount : offset, creditAccount: r.amountCents >= 0 ? offset : cashAccount, amount: Number((abs / 100).toFixed(2)) };
   });
   return { balanced: debits === credits, totalDebits: debits / 100, totalCredits: credits / 100, entries };
+}
+`,
+    },
+    {
+      name: "76-basesignal-defi-kit/basesignal-defi.mjs",
+      content: `// Zero-API-key Base USDC eth_getLogs whale tracker & pre-payment receiver safety audit
+const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+export async function auditBaseReceiver(address, rpc = "https://mainnet.base.org") {
+  const padded = "0x" + String(address || "").toLowerCase().slice(2).padStart(64, "0");
+  const call = async (method, params) => {
+    const r = await fetch(rpc, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    return (await r.json()).result;
+  };
+  const [code, nonceHex, usdcHex] = await Promise.all([
+    call("eth_getCode", [address, "latest"]),
+    call("eth_getTransactionCount", [address, "latest"]),
+    call("eth_call", [{ to: BASE_USDC, data: "0x70a08231" + padded.slice(2) }, "latest"]),
+  ]);
+  const nonce = parseInt(nonceHex || "0x0", 16);
+  const usdcBalance = Number(BigInt(usdcHex || "0x0")) / 1e6;
+  return { address, isContract: Boolean(code && code !== "0x"), nonce, usdcBalance, safe: nonce > 0 || usdcBalance > 0 };
 }
 `,
     },

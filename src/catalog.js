@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "basesignal-x402",
+    name: "BaseSignal x402",
+    tagline: "Live Base DeFi signals (ETH, ONDO, KAITO, DEGEN, AERO, VIRTUAL), Base USDC whale transfer stream via eth_getLogs & pre-payment Base USDC receiver audit ($0.002 Base USDC)",
+    liveUrl: "https://basesignal.psyverse.fun",
+    mcpUrl: "https://basesignal.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/basesignal-x402",
+    freeEndpoint: "/api/sample/signals",
+    paidEndpoint: "/api/base/signals",
+    paidPriceUsd: 0.002,
+    kitName: "BaseSignal DeFi Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "statementpulse-x402",
     name: "StatementPulse x402",
     tagline: "Deterministic CSV, OFX, QBO, QIF, SWIFT MT940 & ISO 20022 camt.053 bank statement normalizer, 3-pass invoice/PSP reconciler & double-entry ledger exporter ($0.002–$0.003 Base USDC)",
@@ -1084,11 +1097,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-75-Kit Bundle",
+      name: "Sovereign AI Builder All-76-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "BaseSignal DeFi & Pre-Pay Audit Kit", individualUsd: 19, folder: "76-basesignal-defi-kit/" },
         { name: "StatementPulse Ledger & Reconciliation Kit", individualUsd: 19, folder: "75-statementpulse-ledger-kit/" },
         { name: "SprintPulse Ops & DORA Kit", individualUsd: 19, folder: "74-sprintpulse-ops-kit/" },
         { name: "DocPulse Document & PDF Kit", individualUsd: 19, folder: "73-docpulse-document-kit/" },
@@ -1239,6 +1253,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "basesignal-x402": "76-basesignal-defi-kit/",
   "statementpulse-x402": "75-statementpulse-ledger-kit/",
   "sprintpulse-x402": "74-sprintpulse-ops-kit/",
   "docpulse-x402": "73-docpulse-document-kit/",
