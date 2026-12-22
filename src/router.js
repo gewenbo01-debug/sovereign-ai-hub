@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildFullCatalog, buildMcpClientConfig, calculateStackRoi, findToolById } from "./catalog.js";
+import { LIVE_SUITE, buildFullCatalog, buildMcpClientConfig, calculateStackRoi, findToolById } from "./catalog.js";
 import { GUIDE_PAGES, PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import {
   buildAgentCard,
@@ -239,7 +239,7 @@ export async function routeRequest(req, res) {
 
   if (pathname === "/api/starter-pack" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/starter-pack`;
-    const description = "All-58 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).";
+    const description = `All-${LIVE_SUITE.length} MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).`;
     const paymentPayload = extractPaymentHeader(req.headers);
 
     if (!paymentPayload) {
@@ -279,7 +279,7 @@ export async function routeRequest(req, res) {
       200,
       {
         ok: true,
-        packVersion: "1.24.0",
+        packVersion: "2.0.0",
         serviceCount: catalog.services.length,
         claudeDesktopOrCursorConfig: { mcpServers },
         x402Services: catalog.services.map((s) => ({

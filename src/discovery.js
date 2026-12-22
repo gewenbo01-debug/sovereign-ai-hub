@@ -101,7 +101,7 @@ export function buildOpenApiSpec(baseUrl) {
       "/api/mcp-config": {
         get: {
           operationId: "getMcpClientConfig",
-          summary: "Generate ready-to-paste Cursor / Claude Desktop / Claude Code MCP config for core or all 44 servers",
+          summary: `Generate ready-to-paste Cursor / Claude Desktop / Claude Code MCP config for core or all ${LIVE_SUITE.length} servers`,
           security: [],
           parameters: [
             { name: "tools", in: "query", required: false, schema: { type: "string", default: "core" } },
@@ -151,7 +151,7 @@ export function buildOpenApiSpec(baseUrl) {
             { name: "tools", in: "query", required: false, schema: { type: "string", default: "all" } },
           ],
           responses: {
-            "200": { description: "All-66 MCP config & starter code pack JSON" },
+            "200": { description: `All-${LIVE_SUITE.length} MCP config & starter code pack JSON` },
             "402": { description: "x402 Payment Required challenge" },
           },
         },
@@ -199,13 +199,14 @@ export function buildMcpDiscovery(baseUrl) {
 }
 
 export function buildLlmsTxt(baseUrl) {
+  const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
   return `# ${SERVICE_NAME}
-> Unified storefront, 53 interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $59 All-51-Kit Bundle checkout ($1,169 value) for indie AI builders.
+> Unified storefront, ${LIVE_SUITE.length} interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $${PRICING.bundleUsd} All-${kitCount}-Kit Bundle checkout ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value) for indie AI builders.
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
-- Programmatic Tool Pages (53 live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
+- Programmatic Tool Pages (${LIVE_SUITE.length} live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
 - 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
 - Free Runnable 6-File Sample ZIP (GET): ${baseUrl}/api/download-sample
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
@@ -256,8 +257,8 @@ export function buildAgentCard(baseUrl) {
       },
       {
         id: "get-mcp-starter-pack",
-        name: "All-33 MCP Client Config Starter Pack",
-        description: "Retrieve a complete Cursor / Claude Desktop configuration bundle for all 33 live Sovereign AI x402 MCP endpoints.",
+        name: `All-${LIVE_SUITE.length} MCP Client Config Starter Pack`,
+        description: `Retrieve a complete Cursor / Claude Desktop configuration bundle for all ${LIVE_SUITE.length} live Sovereign AI x402 MCP endpoints.`,
         tags: ["mcp", "cursor", "claude", "starter-pack"],
         examples: ["GET /api/starter-pack"],
       },

@@ -19,6 +19,7 @@ function esc(s) {
 }
 
 export function renderHomePage(baseUrl) {
+  const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
   const toolCards = LIVE_SUITE.map(
     (item) => `
       <article class="card">
@@ -46,14 +47,14 @@ export function renderHomePage(baseUrl) {
   <meta charset="UTF-8" />
   <title>Stop Losing $400+/mo on 12% Fees &amp; Uncached LLM Burn | ${esc(SERVICE_NAME)}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="45 production x402/MCP tools and the $59 Sovereign AI Builder All-43-Kit Bundle ($1,017 value). Cut Base L2 gas waste 62%, webhook failures, repo postinstall honeypots, JSON/RAG token bloat 74%, dead bounty guesswork, Steam catalog SaaS bloat, ArXiv XML parsing, GDPR pre-consent cookie leaks, GitLab/GitHub indirect prompt injections, CoinGecko 429 rate limits, raw HTML token bloat 97%, $80/mo Sentry bloat, App Store Connect IAP headaches, Vercel $0.15/GB egress, Hyperliquid perp slippage, Stripe chargebacks, and LLM token burn in 15 minutes." />
+  <meta name="description" content="${LIVE_SUITE.length} production x402/MCP tools and the $${PRICING.bundleUsd} Sovereign AI Builder All-${kitCount}-Kit Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value). Cut Base L2 gas waste 62%, webhook failures, repo postinstall honeypots, JSON/RAG token bloat 74%, dead bounty guesswork, Steam catalog SaaS bloat, ArXiv XML parsing, GDPR pre-consent cookie leaks, GitLab/GitHub indirect prompt injections, CoinGecko 429 rate limits, raw HTML token bloat 97%, $80/mo Sentry bloat, App Store Connect IAP headaches, Vercel $0.15/GB egress, Hyperliquid perp slippage, Stripe chargebacks, and LLM token burn in 15 minutes." />
   <meta name="author" content="Gewenbo" />
   <link rel="canonical" href="https://sovereign-ai.psyverse.fun/" />
   <link rel="alternate" hreflang="en" href="https://sovereign-ai.psyverse.fun/" />
   <link rel="alternate" hreflang="zh-CN" href="https://sovereign-ai.psyverse.fun/" />
   <link rel="alternate" hreflang="x-default" href="https://sovereign-ai.psyverse.fun/" />
   <meta property="og:title" content="Sovereign AI Builder Hub — Cut 12% Fees &amp; LLM Burn" />
-  <meta property="og:description" content="45 production x402/MCP tools and the $59 Sovereign AI Builder All-43-Kit Bundle ($1,017 value)." />
+  <meta property="og:description" content="${LIVE_SUITE.length} production x402/MCP tools and the $${PRICING.bundleUsd} Sovereign AI Builder All-${kitCount}-Kit Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value)." />
   <meta property="og:url" content="https://sovereign-ai.psyverse.fun/" />
   <meta property="og:site_name" content="Psyverse" />
   <meta property="og:type" content="website" />
@@ -62,7 +63,7 @@ export function renderHomePage(baseUrl) {
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sovereign AI Builder Hub" />
-  <meta name="twitter:description" content="45 production x402/MCP tools and the $59 Sovereign AI Builder All-43-Kit Bundle ($1,017 value)." />
+  <meta name="twitter:description" content="${LIVE_SUITE.length} production x402/MCP tools and the $${PRICING.bundleUsd} Sovereign AI Builder All-${kitCount}-Kit Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value)." />
   <meta name="twitter:image" content="https://sovereign-ai.psyverse.fun/og.png" />
   <meta name="theme-color" content="#070b14" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -310,6 +311,7 @@ export function renderHomePage(baseUrl) {
 }
 
 export function renderGuidePage(guide, baseUrl) {
+  const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -354,8 +356,8 @@ export function renderGuidePage(guide, baseUrl) {
     ${faqHtml}
     <div class="panel">
       <h3>Ready to eliminate the leakage in 15 minutes?</h3>
-      <p>Get all 58 production kits (SearchPulse Zero-Bloat Web Search, Tech News &amp; Dev Q&amp;A Kit, TonPulse TON DEX Ston.fi/DeDust Quote &amp; Jetton Rug Audit, AppStorePulse Apple App Store ASO &amp; 1-2★ Review Pain Miner, A2APulse Google A2A Agent Card, MCP &amp; x402 payTo Spoofing Observatory, SolSwap Solana Jupiter v1 Swap Quote, Unsigned VersionedTx &amp; Slippage Guard, ModelPulse HuggingFace VRAM Sizing, License Audit &amp; OpenRouter Break-Even, SanctionPulse US Treasury OFAC SDN Wallet &amp; Entity Screening, BridgePulse Cross-Chain Bridge Aggregator &amp; Stablecoin Depeg Radar, QuantPulse 60-Min Crypto Forecast &amp; Quant Signals, SwapPulse Base DEX Quotes &amp; Calldata, CoinChart Token Charts &amp; 4-Venue Perp Funding, PlacePulse Places, Weather &amp; Haversine Geo, IpPulse IP &amp; Fraud Shield, EntityPulse Brazil CNPJ &amp; GLEIF KYB, SolPulse Solana Guard, GasPulse RPC Guard, CanaryHook Trust &amp; Webhook, ContextDiet Compressor, ArxivPulse Research &amp; RAG, ConsentPulse GDPR, ReceiptProof Verifier, BountyPulse Hunter, SteamPulse Indie Intel, MarketPulse Quant Feed, PromptGate Firewall, RouterPulse Failover Proxy, TriagePulse Feedback Triage, ErrorPulse 2KB Collector, StoreKit &amp; ASC Automation, PerpPulse Hyperliquid Quant, SchemaPulse Web-to-JSON, CloudPulse FinOps, OfferPulse ROAS, NichePulse, OddsPulse, TokenRisk, RivalWatch, LeadPulse, TaxNexus, ChargebackShield, FilingPulse, PriceCraft, InvoiceMint, LaunchAtlas, MailPulse, SaaSStack, YieldPulse, ClauseRadar, DepGuard, NameScope, SkillGuard, PolicyPulse, GeoPulse, ShipGuard, x402 + MCP Launch, MCP Security, TokenMargin Router, PayRail USDC Verifier) for $59 (saving $1,205).</p>
-      <a class="btn" href="/#bundle-checkout">Get the $59 All-61-Kit Bundle</a>
+      <p>Get all ${kitCount} production kits across ${LIVE_SUITE.length} live x402 &amp; MCP services for $${PRICING.bundleUsd} (individual total $${PRICING.individualTotalUsd.toLocaleString("en-US")}, saving $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}).</p>
+      <a class="btn" href="/#bundle-checkout">Get the $${PRICING.bundleUsd} All-${kitCount}-Kit Bundle</a>
     </div>
   </div>
 </body>
@@ -363,13 +365,14 @@ export function renderGuidePage(guide, baseUrl) {
 }
 
 export function renderToolPage(tool, baseUrl) {
+  const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
   const canonicalUrl = `https://sovereign-ai.psyverse.fun/tools/${tool.id}`;
   const kitFolder = TOOL_TO_KIT_FOLDER[tool.id] || "01-x402-mcp-launch-kit/";
   const manifest = getBundleManifest();
   const kitFiles = manifest.files.filter((f) => f.path.startsWith(kitFolder));
   const kitFileList = kitFiles.length
     ? kitFiles.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n")
-    : `${kitFolder} (included in All-34-Kit Bundle)`;
+    : `${kitFolder} (included in All-${kitCount}-Kit Bundle)`;
 
   const mcpSnippet = JSON.stringify({ mcpServers: { [tool.id]: { url: tool.mcpUrl } } }, null, 2);
   const claudeCmd = `claude mcp add --transport http ${tool.id} ${tool.mcpUrl}`;
@@ -389,8 +392,8 @@ export function renderToolPage(tool, baseUrl) {
       a: `Each automated x402 call settles $${tool.paidPriceUsd} USDC on Base (eip155:8453) with zero API keys or subscriptions.`,
     },
     {
-      q: `What is included in the ${tool.kitName || "production kit"} inside the $59 Sovereign Bundle?`,
-      a: `You get zero-dependency Node.js/Python source modules (${kitFiles.length || 1}+ files in ${kitFolder}) plus all 28 sibling kits (${manifest.totalFiles} files total, $${PRICING.individualTotalUsd} individual value) for $${PRICING.bundleUsd}, saving $${PRICING.bundleSavingsUsd}.`,
+      q: `What is included in the ${tool.kitName || "production kit"} inside the $${PRICING.bundleUsd} Sovereign Bundle?`,
+      a: `You get zero-dependency Node.js/Python source modules (${kitFiles.length || 1}+ files in ${kitFolder}) plus all ${kitCount} sibling kits (${manifest.totalFiles} files total, $${PRICING.individualTotalUsd} individual value) for $${PRICING.bundleUsd}, saving $${PRICING.bundleSavingsUsd}.`,
     },
   ];
 
@@ -406,7 +409,7 @@ export function renderToolPage(tool, baseUrl) {
     offers: [
       { "@type": "Offer", name: "Free Live Endpoint & MCP", price: "0", priceCurrency: "USD" },
       { "@type": "Offer", name: "x402 Per-Call Base USDC", price: String(tool.paidPriceUsd), priceCurrency: "USD" },
-      { "@type": "Offer", name: "Sovereign AI Builder All-34-Kit Bundle", price: String(PRICING.bundleUsd), priceCurrency: "USD" },
+      { "@type": "Offer", name: `Sovereign AI Builder All-${kitCount}-Kit Bundle`, price: String(PRICING.bundleUsd), priceCurrency: "USD" },
     ],
   };
 
@@ -430,7 +433,7 @@ export function renderToolPage(tool, baseUrl) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cut $400+/mo Leakage: ${esc(tool.name)} — Free Live Sandbox, MCP &amp; x402 API | ${esc(SERVICE_NAME)}</title>
-  <meta name="description" content="${esc(tool.tagline)} Free web sandbox, 1-click Cursor/Claude MCP config, and ${esc(kitPriceText)} source kit included in the $59 All-43-Kit Bundle." />
+  <meta name="description" content="${esc(tool.tagline)} Free web sandbox, 1-click Cursor/Claude MCP config, and ${esc(kitPriceText)} source kit included in the $${PRICING.bundleUsd} All-${kitCount}-Kit Bundle." />
   <meta name="author" content="Gewenbo" />
   <link rel="canonical" href="${esc(canonicalUrl)}" />
   <meta property="og:title" content="${esc(tool.name)} — Live Sandbox &amp; MCP" />
@@ -479,7 +482,7 @@ export function renderToolPage(tool, baseUrl) {
         Blind manual checks cost indie builders $400+/mo in leaked SaaS/LLM margin and failed audits across 25 days and 31 live tests — <strong>so</strong> ${esc(tool.name)} delivers deterministic checks in one HTTP or MCP call: ${esc(tool.tagline)}.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/#bundle-checkout">Unlock All 43 Kits ($59 · Save $958)</a>
+        <a class="btn btn-primary" href="/#bundle-checkout">Unlock All ${kitCount} Kits ($${PRICING.bundleUsd} · Save $${PRICING.bundleSavingsUsd})</a>
         <a class="btn btn-secondary" href="/api/download-sample">Download Free Sample ZIP</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
         <a class="btn btn-secondary" href="${esc(tool.repoUrl)}" target="_blank" rel="noopener">GitHub Source</a>
@@ -506,11 +509,11 @@ ${esc(npxCmd)} --help</pre>
     </section>
 
     <section class="panel price-box">
-      <h2>Included Source Code: ${esc(tool.kitName || tool.name)} (${esc(kitPriceText)} Single Kit or $59 All-43 Bundle)</h2>
-      <p>Need only this module? Unlock <strong>${esc(tool.kitName || tool.name)}</strong> standalone for <strong>${esc(kitPriceText)}</strong> via PayPal or 5-chain USDC/USDT — or unlock all 43 production kits (${manifest.totalFiles} zero-dependency files, $${PRICING.individualTotalUsd} value) for <strong>$${PRICING.bundleUsd}</strong> (saving $${PRICING.bundleSavingsUsd}).</p>
+      <h2>Included Source Code: ${esc(tool.kitName || tool.name)} (${esc(kitPriceText)} Single Kit or $${PRICING.bundleUsd} All-${kitCount} Bundle)</h2>
+      <p>Need only this module? Unlock <strong>${esc(tool.kitName || tool.name)}</strong> standalone for <strong>${esc(kitPriceText)}</strong> via PayPal or 5-chain USDC/USDT — or unlock all ${kitCount} production kits (${manifest.totalFiles} zero-dependency files, $${PRICING.individualTotalUsd} value) for <strong>$${PRICING.bundleUsd}</strong> (saving $${PRICING.bundleSavingsUsd}).</p>
       <pre>${esc(kitFileList)}</pre>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/#bundle-checkout">Unlock All 43 Kits ($59 · Save $958)</a>
+        <a class="btn btn-primary" href="/#bundle-checkout">Unlock All ${kitCount} Kits ($${PRICING.bundleUsd} · Save $${PRICING.bundleSavingsUsd})</a>
         <a class="btn btn-secondary" href="https://paypal.me/gewenbo888/${esc(tool.kitPriceUsd || 19)}" target="_blank" rel="noopener">Buy This Kit (${esc(kitPriceText)}) via PayPal</a>
         <a class="btn btn-secondary" href="/api/download-sample">Test Free Sample ZIP</a>
         <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
