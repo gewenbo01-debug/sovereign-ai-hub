@@ -2,15 +2,17 @@
  * Streamable HTTP MCP Server (JSON-RPC 2.0) for Sovereign AI Builder Hub.
  */
 
-import { buildFullCatalog, calculateStackRoi } from "./catalog.js";
+import { LIVE_SUITE, buildFullCatalog, calculateStackRoi } from "./catalog.js";
 import { PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import { buildPaymentRequiredBody, extractPaymentHeader, verifyAndSettleX402 } from "./x402.js";
+
+const _CATALOG_SUMMARY = buildFullCatalog("https://sovereign-ai.psyverse.fun");
 
 export const MCP_TOOLS = [
   {
     name: "list_sovereign_tools",
     description:
-      "FREE. List all 7 live Sovereign AI Builder tools, MCP endpoints, x402 paid routes, and the $59 All-5-Kit Bundle manifest ($125 value).",
+      `FREE. List all ${LIVE_SUITE.length} live Sovereign AI Builder tools, MCP endpoints, x402 paid routes, and the $${PRICING.bundleUsd} ${_CATALOG_SUMMARY.bundle.name} ($${PRICING.individualTotalUsd} value).`,
     annotations: {
       title: "List Sovereign AI Builder Suite",
       readOnlyHint: true,

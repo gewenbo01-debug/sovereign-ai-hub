@@ -425,6 +425,9 @@ async function runTests() {
     const mcpJson = await mcpList.json();
     assert.equal(mcpJson.result.tools.length, 3);
     assert.equal(mcpJson.result.tools[0].annotations.readOnlyHint, true);
+    assert.ok(mcpJson.result.tools[0].description.includes("79 live Sovereign AI Builder tools"));
+    assert.ok(mcpJson.result.tools[0].description.includes("All-77-Kit Bundle"));
+    assert.ok(!mcpJson.result.tools[0].description.includes("All-5-Kit"));
 
     const mcpCall = await fetch(`${baseUrl}/mcp`, {
       method: "POST",
