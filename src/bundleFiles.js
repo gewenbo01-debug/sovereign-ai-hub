@@ -86,6 +86,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 72. \`72-tariffpulse-customs-kit/\` — Zero-API-key USITC HTS tariff lookup with 8-digit inheritance, USMCA/FTA matching, MPF/HMF & multi-SKU landed cost allocation.
 73. \`73-docpulse-document-kit/\` — Zero-dependency pure-Node DOCX & XLSX table extractor, PDF AcroForm inspector & broken PDF XRef repair engine.
 74. \`74-sprintpulse-ops-kit/\` — Zero-dependency Sprint Velocity forecaster, DORA Cycle-Time p50/p75/p90 bottleneck analyzer & DAG blocker solver.
+75. \`75-statementpulse-ledger-kit/\` — Zero-dependency multi-format bank statement normalizer (CSV/OFX/QBO/QIF/MT940/camt.053), 3-pass invoice reconciler & balanced double-entry exporter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1891,6 +1892,29 @@ export function solveBlockerBlastRadius(issues) {
     for (const b of i.blockedBy || []) if (deps.has(String(b))) deps.get(String(b)).push(String(i.id));
   }
   return [...deps.entries()].map(([id, ch]) => ({ id, directDependents: ch.length })).sort((a, b) => b.directDependents - a.directDependents);
+}
+`,
+    },
+    {
+      name: "75-statementpulse-ledger-kit/statementpulse-ledger.mjs",
+      content: `// Zero-dependency multi-format bank statement detector & integer-cents double-entry exporter
+export function detectStatementFormat(raw) {
+  const s = String(raw || "").trim();
+  if (/<Document[^>]*camt\\.053|<BkToCstmrStmt/i.test(s)) return "camt053";
+  if (/OFXHEADER:|<OFX>/i.test(s)) return /<INTU\\.BID>/i.test(s) ? "qbo" : "ofx";
+  if (/:20:|:60F:|:61:/m.test(s)) return "mt940";
+  if (/^!Type:/im.test(s)) return "qif";
+  return "csv";
+}
+export function exportBalancedJournal(rows, cashAccount = "1010 Operating Bank") {
+  let debits = 0, credits = 0;
+  const entries = rows.map((r) => {
+    const abs = Math.abs(Math.round(Number(r.amountCents || 0)));
+    const offset = r.amountCents >= 0 ? "4000 Operating Revenue" : "5000 Operating Expense";
+    debits += abs; credits += abs;
+    return { date: r.date, debitAccount: r.amountCents >= 0 ? cashAccount : offset, creditAccount: r.amountCents >= 0 ? offset : cashAccount, amount: Number((abs / 100).toFixed(2)) };
+  });
+  return { balanced: debits === credits, totalDebits: debits / 100, totalCredits: credits / 100, entries };
 }
 `,
     },

@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "statementpulse-x402",
+    name: "StatementPulse x402",
+    tagline: "Deterministic CSV, OFX, QBO, QIF, SWIFT MT940 & ISO 20022 camt.053 bank statement normalizer, 3-pass invoice/PSP reconciler & double-entry ledger exporter ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://statement.psyverse.fun",
+    mcpUrl: "https://statement.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/statementpulse-x402",
+    freeEndpoint: "/api/sample/normalize",
+    paidEndpoint: "/api/statement/normalize",
+    paidPriceUsd: 0.002,
+    kitName: "StatementPulse Ledger Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "sprintpulse-x402",
     name: "SprintPulse x402",
     tagline: "Deterministic Sprint Velocity forecasting, DORA Cycle-Time percentiles & DAG Blocker Graph / load-balanced assignment ($0.002–$0.003 Base USDC)",
@@ -1071,11 +1084,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-74-Kit Bundle",
+      name: "Sovereign AI Builder All-75-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "StatementPulse Ledger & Reconciliation Kit", individualUsd: 19, folder: "75-statementpulse-ledger-kit/" },
         { name: "SprintPulse Ops & DORA Kit", individualUsd: 19, folder: "74-sprintpulse-ops-kit/" },
         { name: "DocPulse Document & PDF Kit", individualUsd: 19, folder: "73-docpulse-document-kit/" },
         { name: "TariffPulse Customs & Landed Cost Kit", individualUsd: 19, folder: "72-tariffpulse-customs-kit/" },
@@ -1225,6 +1239,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "statementpulse-x402": "75-statementpulse-ledger-kit/",
   "sprintpulse-x402": "74-sprintpulse-ops-kit/",
   "docpulse-x402": "73-docpulse-document-kit/",
   "tariffpulse-x402": "72-tariffpulse-customs-kit/",
