@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gewenbo01-debug/sovereign-ai-hub",
   "title": "Sovereign AI Builder Hub",
-  "description": "79 account-free x402 v2 & MCP tools, deterministic portfolio API router ($0.002), AI stack ROI calculator, and $59 All-77-Kit Bundle.",
+  "description": "79 account-free x402 v2 & MCP tools, portfolio router ($0.002), and $59 All-77-Kit Bundle.",
   "version": "1.1.0",
   "websiteUrl": "https://sovereign-ai.psyverse.fun",
   "repository": {
