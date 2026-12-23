@@ -1,7 +1,7 @@
 {
   "name": "sovereign-ai-hub",
-  "version": "1.0.0",
-  "description": "Unified Storefront, 30 Live x402/MCP Tools, AI Stack ROI Calculator, $59 Sovereign AI Builder All-28-Kit Bundle ($682 value) & x402 Starter Pack.",
+  "version": "1.1.0",
+  "description": "Unified Storefront, 79 Account-Free x402 v2 & MCP Tools, Portfolio Router ($0.002), AI Stack ROI Calculator, and $59 Sovereign AI Builder All-77-Kit Bundle ($1,663 value).",
   "type": "module",
   "main": "server.js",
   "bin": {

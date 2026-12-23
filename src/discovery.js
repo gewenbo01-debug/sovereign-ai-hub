@@ -11,13 +11,14 @@ import {
 import { buildPaymentRequiredBody } from "./x402.js";
 
 export function buildX402Discovery(baseUrl) {
+  const routeUrl = `${baseUrl}/api/portfolio-route`;
   const briefUrl = `${baseUrl}/api/stack-brief`;
   const packUrl = `${baseUrl}/api/starter-pack`;
   return {
     version: 2,
     service: SERVICE_NAME,
     description:
-      "Unified Sovereign AI Builder Hub: 79 live x402/MCP tools, AI stack fee & token leakage calculator, $0.50 MCP starter pack & $59 All-77-Kit Bundle ($1,663 value).",
+      `Unified Sovereign AI Builder Hub: ${LIVE_SUITE.length} account-free x402 v2 / MCP tools, portfolio router ($0.002), AI stack fee & token leakage calculator, $0.50 MCP starter pack & $${PRICING.bundleUsd} All-${LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length}-Kit Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value).`,
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,
@@ -25,6 +26,22 @@ export function buildX402Discovery(baseUrl) {
     mcp_discovery: `${baseUrl}/.well-known/mcp.json`,
     openapi: `${baseUrl}/openapi.json`,
     resources: [
+      {
+        url: routeUrl,
+        method: "GET",
+        priceUsd: PRICING.portfolioRouteUsd,
+        network: "eip155:8453",
+        asset: BASE_USDC_ADDRESS,
+        payTo: PAY_TO_ADDRESS,
+        description: `Query and route across all ${LIVE_SUITE.length} account-free x402 v2 APIs & MCP tools ($0.002 Base USDC).`,
+        paymentRequiredSample: buildPaymentRequiredBody({
+          amountAtomic: PRICING.portfolioRouteAtomic,
+          resourceUrl: routeUrl,
+          description: `Query and route across all ${LIVE_SUITE.length} account-free x402 v2 APIs & MCP tools ($0.002 Base USDC).`,
+          queryParams: { q: "base usdc", maxPriceUsd: "0.01", limit: "5" },
+          exampleOutput: { ok: true, totalLiveApis: LIVE_SUITE.length, matchedCount: 4, returnedCount: 4 },
+        }),
+      },
       {
         url: briefUrl,
         method: "GET",
@@ -46,11 +63,11 @@ export function buildX402Discovery(baseUrl) {
         network: "eip155:8453",
         asset: BASE_USDC_ADDRESS,
         payTo: PAY_TO_ADDRESS,
-        description: "All-79 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+        description: `All-${LIVE_SUITE.length} MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).`,
         paymentRequiredSample: buildPaymentRequiredBody({
           amountAtomic: PRICING.starterPackAtomic,
           resourceUrl: packUrl,
-          description: "All-79 MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).",
+          description: `All-${LIVE_SUITE.length} MCP Client Config + Sovereign AI Stack Starter Pack ($0.50 Base USDC).`,
         }),
       },
     ],
@@ -116,6 +133,38 @@ export function buildOpenApiSpec(baseUrl) {
           summary: "Free runnable 6-file Sovereign AI Builder starter sample ZIP (0 external deps)",
           security: [],
           responses: { "200": { description: "ZIP archive (sovereign-ai-starter-sample-v1.0.zip)" } },
+        },
+      },
+      "/api/sample/portfolio-route": {
+        get: {
+          operationId: "samplePortfolioRoute",
+          summary: `Free preview of the ${LIVE_SUITE.length}-API account-free x402 v2 & MCP portfolio router`,
+          security: [],
+          parameters: [
+            { name: "q", in: "query", required: false, schema: { type: "string", default: "base usdc" } },
+            { name: "maxPriceUsd", in: "query", required: false, schema: { type: "number", default: 0.05 } },
+            { name: "limit", in: "query", required: false, schema: { type: "integer", default: 3 } },
+          ],
+          responses: { "200": { description: "Sample matched x402/MCP routes JSON" } },
+        },
+      },
+      "/api/portfolio-route": {
+        get: {
+          operationId: "routeSovereignPortfolioApis",
+          summary: `Paid x402 router across all ${LIVE_SUITE.length} account-free x402 v2 APIs ($0.002 Base USDC)`,
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: String(PRICING.portfolioRouteUsd), currency: "USD" },
+          },
+          parameters: [
+            { name: "q", in: "query", required: false, schema: { type: "string", default: "base usdc" } },
+            { name: "maxPriceUsd", in: "query", required: false, schema: { type: "number", default: 0.05 } },
+            { name: "limit", in: "query", required: false, schema: { type: "integer", default: 8 } },
+          ],
+          responses: {
+            "200": { description: "Matched x402 v2 endpoints, OpenAPI, MCP URLs, and kit metadata JSON" },
+            "402": { description: "x402 Payment Required challenge" },
+          },
         },
       },
       "/api/stack-brief": {
@@ -194,18 +243,20 @@ export function buildMcpDiscovery(baseUrl) {
     endpoint: `${baseUrl}/mcp`,
     openapi: `${baseUrl}/openapi.json`,
     x402: `${baseUrl}/.well-known/x402.json`,
-    tools: ["list_sovereign_tools", "calculate_stack_leakage", "audit_stack_brief"],
+    tools: ["list_sovereign_tools", "route_sovereign_apis", "calculate_stack_leakage", "audit_stack_brief"],
   };
 }
 
 export function buildLlmsTxt(baseUrl) {
   const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
   return `# ${SERVICE_NAME}
-> Unified storefront, ${LIVE_SUITE.length} interactive tool sandboxes (/tools/{id}), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $${PRICING.bundleUsd} All-${kitCount}-Kit Bundle checkout ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value) for indie AI builders.
+> Unified storefront, ${LIVE_SUITE.length} interactive tool sandboxes (/tools/{id}), account-free x402 v2 portfolio router ($0.002), AI stack fee/token leakage calculator, $0.50 agent MCP starter pack, and $${PRICING.bundleUsd} All-${kitCount}-Kit Bundle checkout ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value) for indie AI builders.
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
+- Free Portfolio Router Sample (GET): ${baseUrl}/api/sample/portfolio-route?q=base+usdc
+- Paid x402 ${LIVE_SUITE.length}-API Portfolio Router ($0.002 Base USDC): ${baseUrl}/api/portfolio-route
 - Programmatic Tool Pages (${LIVE_SUITE.length} live sandboxes): ${baseUrl}/tools/schemapulse-x402 (see ${baseUrl}/sitemap.xml)
 - 1-Click MCP Config Generator (GET): ${baseUrl}/api/mcp-config?tools=core&client=cursor
 - Free Runnable 6-File Sample ZIP (GET): ${baseUrl}/api/download-sample

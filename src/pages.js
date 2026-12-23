@@ -143,7 +143,7 @@ export function renderHomePage(baseUrl) {
       <p>Pick your client and preset to connect our live zero-auth Streamable HTTP MCP servers in 5 seconds (live API: <code>GET /api/mcp-config</code>):</p>
       <div class="cta-row" style="margin:0 0 12px;">
         <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('core','cursor')">Top 7 Core (.cursor/mcp.json)</button>
-        <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('all','cursor')">All 61 Servers (.cursor/mcp.json)</button>
+        <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('all','cursor')">All ${LIVE_SUITE.length} Servers (.cursor/mcp.json)</button>
         <button class="btn btn-secondary" type="button" onclick="loadMcpConfig('core','claude_code')">Claude Code CLI Commands</button>
         <button class="btn btn-primary" type="button" onclick="copyMcpConfig()">Copy Config</button>
       </div>
@@ -195,7 +195,7 @@ export function renderHomePage(baseUrl) {
         <a class="btn btn-secondary" href="/api/download-sample">Test Free 6-File Sample ZIP First</a>
         <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
       </div>
-      <p style="font-size:13px;"><strong>Verified Live Proof:</strong> Official MCP Registry (34 active servers) · PayAPI Market (Base USDC settlement-verified) · 0 external npm deps. PayPal / WeChat / Alipay buyers receive the ZIP link immediately via <code>gewenbo888@gmail.com</code> or <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">psyverse.fun/payment</a>.</p>
+      <p style="font-size:13px;"><strong>Verified Live Proof:</strong> Official MCP Registry (${LIVE_SUITE.length} live servers) · PayAPI Market (Base USDC settlement-verified) · 0 external npm deps. PayPal / WeChat / Alipay buyers receive the ZIP link immediately via <code>gewenbo888@gmail.com</code> or <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">psyverse.fun/payment</a>.</p>
       <p><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.bundleUsd} USDC or USDT</code> on <strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Ethereum</strong>, or <strong>Optimism</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
       <div class="form-grid">
         <div>
@@ -220,7 +220,7 @@ export function renderHomePage(baseUrl) {
     <section class="panel">
       <h2>Engineering Playbooks &amp; Machine Endpoints</h2>
       <ul>${guideLinks}</ul>
-      <p>Agent endpoints: <a href="/llms.txt">/llms.txt</a> · <a href="/openapi.json">/openapi.json</a> · <a href="/.well-known/agent.json">/.well-known/agent.json</a> · <a href="/.well-known/x402.json">/.well-known/x402.json</a> · <a href="/api/catalog">/api/catalog</a> · <a href="/api/mcp-config">/api/mcp-config</a> · <code>POST /mcp</code> · <code>GET /api/stack-brief</code> ($0.01 Base USDC) · <code>GET /api/starter-pack</code> ($0.50 Base USDC)</p>
+      <p>Agent endpoints: <a href="/llms.txt">/llms.txt</a> · <a href="/openapi.json">/openapi.json</a> · <a href="/.well-known/agent.json">/.well-known/agent.json</a> · <a href="/.well-known/x402.json">/.well-known/x402.json</a> · <a href="/api/catalog">/api/catalog</a> · <a href="/api/sample/portfolio-route">/api/sample/portfolio-route</a> · <a href="/api/mcp-config">/api/mcp-config</a> · <code>POST /mcp</code> · <code>GET /api/portfolio-route</code> ($0.002 Base USDC) · <code>GET /api/stack-brief</code> ($0.01 Base USDC) · <code>GET /api/starter-pack</code> ($0.50 Base USDC)</p>
     </section>
 
     <footer>
@@ -285,12 +285,12 @@ export function renderHomePage(baseUrl) {
 
     let currentLang = 'en';
     const ZH_COPY = {
-      badge: '77 款在线 x402 + MCP 工具 · 75 套生产级零依赖源码 · 零月租平台抽成',
+      badge: '${LIVE_SUITE.length} 款在线 x402 + MCP 工具 · ${kitCount} 套生产级零依赖源码 · 零月租平台抽成',
       heroTitle: '别再让 12% 平台抽成与无缓存 AI 死循环每月烧掉 $400+',
-      heroLead: '多数独立 AI 开发者每月在无缓存大模型循环与 Gumroad/Stripe 高手续费上白白损失 $400–$900。经过 27 天 124 轮真实端到端压测，我们把全部 77 款诊断工具免费开放 MCP/CLI，并将 75 套零依赖生产源码（单买总值 $1,625）打包为 $59（约 ¥399）全家桶。',
+      heroLead: '多数独立 AI 开发者每月在无缓存大模型循环与 Gumroad/Stripe 高手续费上白白损失 $400–$900。经过 29 天 180 轮真实端到端压测，我们把全部 ${LIVE_SUITE.length} 款诊断工具免费开放 MCP/CLI，并将 ${kitCount} 套零依赖生产源码（单买总值 $${PRICING.individualTotalUsd.toLocaleString("en-US")}）打包为 $${PRICING.bundleUsd}（约 ¥399）全家桶。',
       tier1Title: '1. 免费在线 MCP 与 CLI ($0)',
       tier1Desc: '5 秒一键接入 Cursor / Claude Code，或用 npx 零配置本地运行。',
-      tier2Title: '2. 单套独立源码 ($19–$29 / ¥139–¥199) 或 75 件套合辑 ($59 / ¥399)',
+      tier2Title: '2. 单套独立源码 ($19–$29 / ¥139–¥199) 或 ${kitCount} 件套合辑 ($${PRICING.bundleUsd} / ¥399)',
       tier2Desc: '5 条 EVM 链 USDC/USDT 自助验签秒发 ZIP，或通过 PayPal / 微信 / 支付宝直付。',
       tier3Title: '3. 1v1 硅基架构私享部署 ($499 / 2 小时)',
       tier3Desc: '为您部署全套 x402 + MCP 零抽成收款架构（微信/支付宝/PayPal/链上直结）。'

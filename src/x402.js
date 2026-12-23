@@ -2,7 +2,7 @@
  * x402 Payment Required (v2 + v1) verification and settlement via PayAI Facilitator on Base Mainnet.
  */
 
-import { BASE_USDC_ADDRESS, FACILITATOR_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS } from "./config.js";
+import { BASE_USDC_ADDRESS, FACILITATOR_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./config.js";
 
 export function buildPaymentRequirements({ amountAtomic, resourceUrl, description }) {
   return {
@@ -21,9 +21,26 @@ export function buildPaymentRequirements({ amountAtomic, resourceUrl, descriptio
   };
 }
 
-export function buildPaymentRequiredBody({ amountAtomic, resourceUrl, description }) {
+export function buildPaymentRequiredBody({
+  amountAtomic,
+  resourceUrl,
+  description,
+  queryParams,
+  exampleOutput,
+}) {
   const requirements = buildPaymentRequirements({ amountAtomic, resourceUrl, description });
   const priceUsd = (Number(amountAtomic) / 1e6).toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+  const defaultQueryParams = queryParams || {
+    monthlyGmvUsd: "3000",
+    monthlyInputTokensM: "50",
+    monthlyOutputTokensM: "10",
+    currentRail: "gumroad",
+  };
+  const defaultExample = exampleOutput || {
+    totalMonthlySavedUsd: 641.2,
+    annualSavedUsd: 7694.4,
+    paybackDays: 2.8,
+  };
 
   return {
     x402Version: 2,
@@ -45,23 +62,14 @@ export function buildPaymentRequiredBody({ amountAtomic, resourceUrl, descriptio
           input: {
             type: "http",
             method: "GET",
-            queryParams: {
-              monthlyGmvUsd: "3000",
-              monthlyInputTokensM: "50",
-              monthlyOutputTokensM: "10",
-              currentRail: "gumroad",
-            },
+            queryParams: defaultQueryParams,
             headers: {
               "PAYMENT-SIGNATURE": "x402 EIP-3009 USDC payment signature (Base mainnet)",
             },
           },
           output: {
             type: "json",
-            example: {
-              totalMonthlySavedUsd: 641.2,
-              annualSavedUsd: 7694.4,
-              paybackDays: 2.8,
-            },
+            example: defaultExample,
           },
         },
         schema: {
@@ -74,12 +82,7 @@ export function buildPaymentRequiredBody({ amountAtomic, resourceUrl, descriptio
                 method: { type: "string", const: "GET" },
                 queryParams: {
                   type: "object",
-                  properties: {
-                    monthlyGmvUsd: { type: "string", description: "Monthly digital sales GMV in USD" },
-                    monthlyInputTokensM: { type: "string", description: "Monthly LLM input tokens in millions" },
-                    monthlyOutputTokensM: { type: "string", description: "Monthly LLM output tokens in millions" },
-                    currentRail: { type: "string", description: "gumroad | stripe | paddle | lemonsqueezy | paypal" },
-                  },
+                  additionalProperties: { type: "string" },
                 },
               },
               required: ["method"],
@@ -99,7 +102,7 @@ export function buildPaymentRequiredBody({ amountAtomic, resourceUrl, descriptio
       payment_portal: PAYMENT_PORTAL,
       ens: "gewenbo.eth",
       wallet: PAY_TO_ADDRESS,
-      note: "For the $59 Sovereign AI Builder All-61-Kit Bundle ($1,359 value, save $1,300), pay via Base/Arbitrum/Polygon/Ethereum/Optimism USDC/USDT or PayPal.",
+      note: `For the $${PRICING.bundleUsd} Sovereign AI Builder Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value, save $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}), pay via Base/Arbitrum/Polygon/Ethereum/Optimism USDC/USDT or PayPal.`,
     },
   };
 }

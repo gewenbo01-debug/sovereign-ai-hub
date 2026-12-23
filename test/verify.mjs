@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildFullCatalog, calculateStackRoi } from "../src/catalog.js";
+import { buildFullCatalog, calculateStackRoi, routePortfolioApis } from "../src/catalog.js";
 import { BASE_USDC_ADDRESS, EVM_PAYMENT_CHAINS, PAY_TO_ADDRESS, PRICING } from "../src/config.js";
 import { routeRequest } from "../src/router.js";
 import {
@@ -286,7 +286,32 @@ async function runTests() {
     const body402 = await brief402.json();
     assert.equal(body402.x402Version, 2);
     assert.equal(body402.accepts[0].payTo, PAY_TO_ADDRESS);
-    assert.ok(body402.human_fallback.note.includes("All-61-Kit Bundle"));
+    assert.ok(body402.human_fallback.note.includes("$1,663 value, save $1,604"));
+
+    // Portfolio router (API Acre style aggregate discovery)
+    const routedLocal = routePortfolioApis({ q: "base usdc", maxPriceUsd: 0.01, limit: 5 });
+    assert.equal(routedLocal.totalLiveApis, 79);
+    assert.ok(routedLocal.matchedCount >= 3);
+    assert.ok(routedLocal.routes.every((r) => r.paidPriceUsd <= 0.01));
+
+    const sampleRouteRes = await fetch(`${baseUrl}/api/sample/portfolio-route?q=receipt`);
+    assert.equal(sampleRouteRes.status, 200);
+    const sampleRouteJson = await sampleRouteRes.json();
+    assert.equal(sampleRouteJson.sample, true);
+    assert.ok(sampleRouteJson.routes.some((r) => r.id === "receiptproof-x402"));
+
+    const route402 = await fetch(`${baseUrl}/api/portfolio-route?q=base+usdc`);
+    assert.equal(route402.status, 402);
+    assert.ok(route402.headers.get("payment-required"));
+    const route402Json = await route402.json();
+    assert.equal(route402Json.accepts[0].amount, "2000");
+
+    const routePost402 = await fetch(`${baseUrl}/api/portfolio-route`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ q: "weather", limit: 3 }),
+    });
+    assert.equal(routePost402.status, 402);
 
     // Programmatic SEO tool sandbox pages & sitemap
     const toolPageRes = await fetch(`${baseUrl}/tools/mcp-shield-x402`);
@@ -423,11 +448,26 @@ async function runTests() {
     });
     assert.equal(mcpList.status, 200);
     const mcpJson = await mcpList.json();
-    assert.equal(mcpJson.result.tools.length, 3);
+    assert.equal(mcpJson.result.tools.length, 4);
     assert.equal(mcpJson.result.tools[0].annotations.readOnlyHint, true);
+    assert.equal(mcpJson.result.tools[1].name, "route_sovereign_apis");
+    assert.equal(mcpJson.result.tools[1].annotations.readOnlyHint, true);
     assert.ok(mcpJson.result.tools[0].description.includes("79 live Sovereign AI Builder tools"));
     assert.ok(mcpJson.result.tools[0].description.includes("All-77-Kit Bundle"));
     assert.ok(!mcpJson.result.tools[0].description.includes("All-5-Kit"));
+
+    const mcpRouteCall = await fetch(`${baseUrl}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 20,
+        method: "tools/call",
+        params: { name: "route_sovereign_apis", arguments: { q: "weather", limit: 3 } },
+      }),
+    });
+    const mcpRouteJson = await mcpRouteCall.json();
+    assert.ok(mcpRouteJson.result.structuredContent.routes.some((r) => r.id === "weatherpulse-x402"));
 
     const mcpCall = await fetch(`${baseUrl}/mcp`, {
       method: "POST",
@@ -461,7 +501,7 @@ async function runTests() {
   });
   const lines = stdioOut.trim().split("\n").map((l) => JSON.parse(l));
   assert.equal(lines[0].result.serverInfo.name, "io.github.gewenbo01-debug/sovereign-ai-hub");
-  assert.equal(lines[1].result.tools.length, 3);
+  assert.equal(lines[1].result.tools.length, 4);
 
   console.log("ALL SOVEREIGN AI HUB TESTS PASSED");
 }

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { LIVE_SUITE, buildFullCatalog, buildMcpClientConfig, calculateStackRoi, findToolById } from "./catalog.js";
+import { LIVE_SUITE, buildFullCatalog, buildMcpClientConfig, calculateStackRoi, findToolById, routePortfolioApis } from "./catalog.js";
 import { GUIDE_PAGES, PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import {
   buildAgentCard,
@@ -146,6 +146,97 @@ export async function routeRequest(req, res) {
 
   if (pathname === "/api/roi-calc" && method === "GET") {
     return sendJson(res, 200, calculateStackRoi(query), {}, isHead);
+  }
+
+  if (pathname === "/api/sample/portfolio-route" && method === "GET") {
+    return sendJson(
+      res,
+      200,
+      {
+        sample: true,
+        ...routePortfolioApis({
+          q: query.q || "base usdc",
+          maxPriceUsd: query.maxPriceUsd || 0.05,
+          limit: Math.min(3, Number(query.limit) || 3),
+          baseUrl,
+        }),
+      },
+      {},
+      isHead
+    );
+  }
+
+  if (pathname === "/api/portfolio-route" && (method === "GET" || rawMethod === "POST")) {
+    const resourceUrl = `${baseUrl}/api/portfolio-route`;
+    const description = `Query and route across all ${LIVE_SUITE.length} account-free x402 v2 APIs & MCP tools ($0.002 Base USDC).`;
+    let bodyParams = {};
+    if (rawMethod === "POST") {
+      try {
+        bodyParams = await readJsonBody(req);
+      } catch {
+        bodyParams = {};
+      }
+    }
+    const routeOpts = { ...query, ...bodyParams, baseUrl };
+    const routeQueryParams = { q: "base usdc", maxPriceUsd: "0.01", limit: "5" };
+    const routeExampleOutput = {
+      ok: true,
+      totalLiveApis: LIVE_SUITE.length,
+      matchedCount: 4,
+      returnedCount: 4,
+      routes: [
+        {
+          id: "basesignal-x402",
+          paidEndpoint: "https://basesignal.psyverse.fun/api/base/signals",
+          paidPriceUsd: 0.002,
+          mcpUrl: "https://basesignal.psyverse.fun/mcp",
+        },
+      ],
+    };
+    const paymentPayload = extractPaymentHeader(req.headers);
+
+    if (!paymentPayload) {
+      const body402 = buildPaymentRequiredBody({
+        amountAtomic: PRICING.portfolioRouteAtomic,
+        resourceUrl,
+        description,
+        queryParams: routeQueryParams,
+        exampleOutput: routeExampleOutput,
+      });
+      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
+    }
+
+    const settled = await verifyAndSettleX402({
+      paymentPayload,
+      amountAtomic: PRICING.portfolioRouteAtomic,
+      resourceUrl,
+      description,
+    });
+
+    if (!settled.ok) {
+      const body402 = {
+        ...buildPaymentRequiredBody({
+          amountAtomic: PRICING.portfolioRouteAtomic,
+          resourceUrl,
+          description,
+          queryParams: routeQueryParams,
+          exampleOutput: routeExampleOutput,
+        }),
+        verificationFailedReason: settled.reason,
+        verificationDetail: settled.detail || null,
+      };
+      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
+    }
+
+    const routed = routePortfolioApis(routeOpts);
+    const receiptHeader = encodeBase64Json({ success: true, payer: settled.payer, settlement: settled.settlement });
+    return sendJson(
+      res,
+      200,
+      { ...routed, x402_settlement: settled.settlement },
+      { "PAYMENT-RESPONSE": receiptHeader, "X-PAYMENT-RESPONSE": receiptHeader },
+      isHead
+    );
   }
 
   if ((pathname === "/.well-known/x402.json" || pathname === "/.well-known/x402") && method === "GET") {

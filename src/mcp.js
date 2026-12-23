@@ -2,7 +2,7 @@
  * Streamable HTTP MCP Server (JSON-RPC 2.0) for Sovereign AI Builder Hub.
  */
 
-import { LIVE_SUITE, buildFullCatalog, calculateStackRoi } from "./catalog.js";
+import { LIVE_SUITE, buildFullCatalog, calculateStackRoi, routePortfolioApis } from "./catalog.js";
 import { PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import { buildPaymentRequiredBody, extractPaymentHeader, verifyAndSettleX402 } from "./x402.js";
 
@@ -23,6 +23,27 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {},
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "route_sovereign_apis",
+    description:
+      `FREE. Search and rank across all ${LIVE_SUITE.length} account-free x402 v2 APIs & MCP servers by capability query, maxPriceUsd, and limit.`,
+    annotations: {
+      title: "Route Across 79 Account-Free x402 APIs",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: "object",
+      properties: {
+        q: { type: "string", description: "Capability keywords e.g. 'base usdc', 'receipt', 'weather', 'mcp security', 'tariff'" },
+        maxPriceUsd: { type: "number", description: "Maximum per-call USDC price filter (default 1)" },
+        limit: { type: "number", description: "Maximum results to return (1-25, default 10)" },
+      },
       additionalProperties: false,
     },
   },
@@ -119,6 +140,19 @@ export async function handleMcpRequest({ body, headers, baseUrl }) {
 
     if (toolName === "list_sovereign_tools") {
       const data = buildFullCatalog(baseUrl);
+      return okJsonRpc(id, {
+        content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+        structuredContent: data,
+      });
+    }
+
+    if (toolName === "route_sovereign_apis") {
+      const data = routePortfolioApis({
+        q: args.q,
+        maxPriceUsd: args.maxPriceUsd,
+        limit: args.limit,
+        baseUrl,
+      });
       return okJsonRpc(id, {
         content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
         structuredContent: data,

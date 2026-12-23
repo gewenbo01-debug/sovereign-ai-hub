@@ -1361,3 +1361,74 @@ export function getAdjacentTools(id) {
   const related = LIVE_SUITE.filter((t) => t.id !== id).slice(0, 4);
   return { prev, next, related };
 }
+
+/**
+ * Deterministic multi-API discovery & routing across all account-free x402 v2 tools.
+ */
+export function routePortfolioApis({
+  q = "",
+  maxPriceUsd = 1,
+  limit = 10,
+  baseUrl = "https://sovereign-ai.psyverse.fun",
+} = {}) {
+  const rawQuery = String(q || "").trim();
+  const terms = rawQuery
+    .toLowerCase()
+    .split(/[^a-z0-9._-]+/)
+    .filter((t) => t.length >= 2);
+  const priceCap = Number.isFinite(Number(maxPriceUsd)) && Number(maxPriceUsd) > 0 ? Number(maxPriceUsd) : 1;
+  const maxItems = Math.min(25, Math.max(1, Math.floor(Number(limit) || 10)));
+  const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
+
+  const scored = LIVE_SUITE.filter((s) => Number(s.paidPriceUsd) <= priceCap).map((s) => {
+    const haystack = `${s.id} ${s.name} ${s.tagline} ${s.paidEndpoint} ${s.freeEndpoint} ${s.kitName}`.toLowerCase();
+    let score = terms.length === 0 ? 1 : 0;
+    for (const term of terms) {
+      if (s.id.toLowerCase().includes(term)) score += 5;
+      else if (s.name.toLowerCase().includes(term)) score += 4;
+      else if (haystack.includes(term)) score += 2;
+    }
+    return { item: s, score };
+  });
+
+  const filtered = (terms.length > 0 ? scored.filter((x) => x.score > 0) : scored)
+    .sort((a, b) => b.score - a.score || a.item.paidPriceUsd - b.item.paidPriceUsd || a.item.id.localeCompare(b.item.id));
+
+  const routes = filtered.slice(0, maxItems).map(({ item, score }) => ({
+    id: item.id,
+    name: item.name,
+    tagline: item.tagline,
+    matchScore: score,
+    liveUrl: item.liveUrl,
+    freeEndpoint: `${item.liveUrl}${item.freeEndpoint}`,
+    paidEndpoint: `${item.liveUrl}${item.paidEndpoint}`,
+    paidPriceUsd: item.paidPriceUsd,
+    network: "eip155:8453",
+    asset: "USDC",
+    mcpUrl: item.mcpUrl,
+    openapiUrl: `${item.liveUrl}/openapi.json`,
+    x402DiscoveryUrl: `${item.liveUrl}/.well-known/x402.json`,
+    kitName: item.kitName,
+    kitPriceUsd: item.kitPriceUsd,
+  }));
+
+  return {
+    ok: true,
+    query: rawQuery || null,
+    maxPriceUsd: priceCap,
+    totalLiveApis: LIVE_SUITE.length,
+    matchedCount: filtered.length,
+    returnedCount: routes.length,
+    routes,
+    claudeCodeInstallCommands: routes.map((r) => `claude mcp add --transport http ${r.id} ${r.mcpUrl}`),
+    bundleDeal: {
+      name: `Sovereign AI Builder All-${kitCount}-Kit Bundle`,
+      priceUsd: PRICING.bundleUsd,
+      individualTotalUsd: PRICING.individualTotalUsd,
+      savingsUsd: PRICING.bundleSavingsUsd,
+      checkoutUrl: `${baseUrl}/#bundle-checkout`,
+      paymentPortal: PAYMENT_PORTAL,
+    },
+    sampleQueries: ["base usdc", "receipt", "weather", "mcp security", "tariff", "cve", "llm", "bounty"],
+  };
+}

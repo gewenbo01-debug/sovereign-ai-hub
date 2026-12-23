@@ -3,11 +3,11 @@
  * Local stdio MCP server & zero-dependency CLI for Sovereign AI Builder Hub.
  */
 import readline from "node:readline";
-import { calculateStackRoi } from "../src/catalog.js";
+import { calculateStackRoi, routePortfolioApis } from "../src/catalog.js";
 import { handleMcpRequest } from "../src/mcp.js";
 import { getBundleManifest } from "../src/txVerifier.js";
 
-const DEFAULT_BASE_URL = "https://sovereign-ai-hub.vercel.app";
+const DEFAULT_BASE_URL = "https://sovereign-ai.psyverse.fun";
 
 function runStdioMcp() {
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
@@ -44,6 +44,14 @@ async function main() {
 
   if (args.includes("--manifest")) {
     console.log(JSON.stringify(getBundleManifest(), null, 2));
+    return;
+  }
+
+  if (args.includes("--route")) {
+    const idx = args.indexOf("--route");
+    const q = args[idx + 1] || "base usdc";
+    const maxPriceUsd = Number(args[idx + 2] ?? 1);
+    console.log(JSON.stringify(routePortfolioApis({ q, maxPriceUsd, baseUrl: DEFAULT_BASE_URL }), null, 2));
     return;
   }
 
