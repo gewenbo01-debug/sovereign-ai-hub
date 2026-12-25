@@ -246,9 +246,18 @@ export async function assertSafeUrl(raw) {
       content: `// Zero-dependency Node.js LLM token estimator, budget circuit breaker & tiered router
 export class BudgetExceededError extends Error {}
 
+export function isDeepSeekPeakUtc(date = new Date()) {
+  const day = date.getUTCDay();
+  if (day === 0 || day === 6) return false;
+  const h = date.getUTCHours();
+  return (h >= 1 && h < 4) || (h >= 6 && h < 10);
+}
+
 const RATES = {
   "gemini-2.5-flash": { in: 0.15, cached: 0.0375, out: 0.6 },
-  "deepseek-chat": { in: 0.27, cached: 0.07, out: 1.1 },
+  "deepseek-flash": { in: 0.15, cached: 0.003, out: 0.6, peakIn: 0.3, peakCached: 0.006, peakOut: 1.2 },
+  "deepseek-v4-pro": { in: 0.66, cached: 0.022, out: 1.98, peakIn: 1.32, peakCached: 0.044, peakOut: 3.96 },
+  "deepseek-chat": { in: 0.15, cached: 0.003, out: 0.6, peakIn: 0.3, peakCached: 0.006, peakOut: 1.2 },
   "gpt-4.1": { in: 2.0, cached: 0.5, out: 8.0 },
   "claude-sonnet-4": { in: 3.0, cached: 0.3, out: 15.0 },
   "claude-opus-4": { in: 15.0, cached: 1.5, out: 75.0 },
@@ -260,15 +269,19 @@ export class CostGuardRouter {
     this.spendByDay = new Map();
   }
   _day() { return new Date().toISOString().slice(0, 10); }
-  estimateUsd(model, inTok, outTok, cachedRatio = 0) {
+  estimateUsd(model, inTok, outTok, cachedRatio = 0, window = "auto") {
     const r = RATES[model];
     if (!r) throw new Error(\`Unknown model: \${model}\`);
-    return Number((((inTok * (1 - cachedRatio) * r.in) + (inTok * cachedRatio * r.cached) + (outTok * r.out)) / 1e6).toFixed(6));
+    const peak = (window === "peak" || (window === "auto" && isDeepSeekPeakUtc())) && r.peakIn !== undefined;
+    const inRate = peak ? r.peakIn : r.in;
+    const cachedRate = peak ? r.peakCached : r.cached;
+    const outRate = peak ? r.peakOut : r.out;
+    return Number((((inTok * (1 - cachedRatio) * inRate) + (inTok * cachedRatio * cachedRate) + (outTok * outRate)) / 1e6).toFixed(6));
   }
   selectModel({ complexity = "routine", preferred = "gpt-4.1" } = {}) {
     const spent = this.spendByDay.get(this._day()) || 0;
     if (spent >= this.dailyBudgetUsd) throw new BudgetExceededError("Daily LLM budget reached");
-    if (spent >= this.dailyBudgetUsd * 0.85 || complexity === "routine") return "gemini-2.5-flash";
+    if (spent >= this.dailyBudgetUsd * 0.85 || complexity === "routine") return isDeepSeekPeakUtc() ? "gemini-2.5-flash" : "deepseek-flash";
     return complexity === "critical" ? "claude-opus-4" : preferred;
   }
 }
@@ -283,7 +296,11 @@ class BudgetExceededError(RuntimeError):
 
 RATES_PER_1M = {
     "gemini-2.5-flash": (0.15, 0.0375, 0.60),
-    "deepseek-chat": (0.27, 0.07, 1.10),
+    "deepseek-flash": (0.15, 0.003, 0.60),
+    "deepseek-flash-peak": (0.30, 0.006, 1.20),
+    "deepseek-v4-pro": (0.66, 0.022, 1.98),
+    "deepseek-v4-pro-peak": (1.32, 0.044, 3.96),
+    "deepseek-chat": (0.15, 0.003, 0.60),
     "gpt-4.1": (2.00, 0.50, 8.00),
     "claude-sonnet-4": (3.00, 0.30, 15.00),
 }
