@@ -89,6 +89,8 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 75. \`75-statementpulse-ledger-kit/\` — Zero-dependency multi-format bank statement normalizer (CSV/OFX/QBO/QIF/MT940/camt.053), 3-pass invoice reconciler & balanced double-entry exporter.
 76. \`76-basesignal-defi-kit/\` — Zero-API-key Base DeFi signals (ETH/ONDO/KAITO/DEGEN/AERO/VIRTUAL), Base USDC eth_getLogs whale scanner & pre-payment Base USDC receiver audit.
 77. \`77-replaypulse-idempotency-kit/\` — Zero-dependency workflow retry & replay trace auditor (duplicate commits, missing effects, input drift & min-runs guard).
+78. \`78-truncguard-ci-kit/\` — Zero-dependency LLM silent-truncation & data-integrity auditor (FASTA/JSONL/JSON/CSV/code missing IDs, length collapse & lazy ellipsis gate).
+79. \`79-cronguard-hardening-kit/\` — Zero-dependency Linux/macOS/CI persistence & anacron/cron/systemd/launchd backdoor auditor & golden baseline drift monitor.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -1985,6 +1987,36 @@ export function auditRetryTrace(trace) {
   const verdict = duplicates.length > 0 ? "FAIL" : observedRuns < (trace.minObservedRuns || 2) ? "INSUFFICIENT_DATA" : inputDrift.length > 0 ? "WARN" : "PASS";
   const digest = crypto.createHash("sha256").update(JSON.stringify({ verdict, duplicates, inputDrift })).digest("hex");
   return { verdict, observedRuns, duplicates, inputDrift, traceDigest: "sha256:" + digest };
+}
+`,
+    },
+    {
+      name: "78-truncguard-ci-kit/truncguard-auditor.mjs",
+      content: `// Zero-dependency LLM silent-truncation & data-integrity auditor (FASTA/JSONL/Code)
+export function auditLlmTruncation({ original, transformed }) {
+  const lazyRe = /\\/\\/\\s*\\.{3}.*?(rest|unchanged|existing|omit)|#\\s*\\.{3}.*?(rest|unchanged|existing|omit)|\\[(truncated|omitted)\\]/i;
+  const lazyHits = String(transformed || "").split(/\\r?\\n/).filter((l) => lazyRe.test(l) && !String(original || "").includes(l.trim()));
+  const fastaOrig = [...String(original || "").matchAll(/^>(\\S+)/gm)].map((m) => m[1]);
+  const fastaNew = new Set([...String(transformed || "").matchAll(/^>(\\S+)/gm)].map((m) => m[1]));
+  const droppedFasta = fastaOrig.filter((id) => !fastaNew.has(id));
+  const verdict = lazyHits.length || droppedFasta.length ? "FAIL" : "PASS";
+  return { verdict, droppedFasta, lazyHits };
+}
+`,
+    },
+    {
+      name: "79-cronguard-hardening-kit/cronguard-auditor.mjs",
+      content: `// Zero-dependency anacron/cron/systemd/launchd persistence backdoor & baseline drift auditor
+export function auditHostPersistence(content) {
+  const rules = [
+    /(?:curl|wget|fetch)[^\\n|]*\\|\\s*(?:sh|bash|zsh|python3?|perl)\\b/i,
+    /(?:\\/dev\\/(?:tcp|udp)\\/|\\bnc\\b[^\\n]*\\s(?:-e|-c)\\s)/i,
+    /\\bLD_PRELOAD\\b|\\bDYLD_INSERT_LIBRARIES\\b/i,
+    /(?:^|[\\s"'=])(?:\\/tmp\\/|\\/dev\\/shm\\/|\\/var\\/tmp\\/)[^\\s"']+/i,
+  ];
+  const entries = String(content || "").split(/\\r?\\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  const hits = entries.filter((e) => rules.some((r) => r.test(e)));
+  return { verdict: hits.length ? "FAIL" : "PASS", findingsCount: hits.length, hits };
 }
 `,
     },

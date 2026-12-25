@@ -2,6 +2,32 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "cronguard-x402",
+    name: "CronGuard x402",
+    tagline: "Deterministic Linux/macOS/CI persistence & anacron/cron/systemd/launchd backdoor auditor catching curl|sh, LD_PRELOAD & /dev/shm implants ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://cronguard.psyverse.fun",
+    mcpUrl: "https://cronguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/cronguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/persistence/audit",
+    paidPriceUsd: 0.002,
+    kitName: "CronGuard Persistence & Backdoor Hardening Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "truncguard-x402",
+    name: "TruncGuard x402",
+    tagline: "Deterministic LLM silent-truncation & data-integrity auditor for FASTA protein SFT datasets, JSONL/JSON configs & AI code edits ($0.002–$0.005 Base USDC)",
+    liveUrl: "https://truncguard.psyverse.fun",
+    mcpUrl: "https://truncguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/truncguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/integrity/audit",
+    paidPriceUsd: 0.002,
+    kitName: "TruncGuard CI & SDK Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "replaypulse-x402",
     name: "ReplayPulse x402",
     tagline: "Deterministic workflow retry & replay trace auditor: catch duplicate side-effects, missing effects, input hash drift & insufficient observed runs ($0.002–$0.003 Base USDC)",
@@ -1110,11 +1136,13 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-77-Kit Bundle",
+      name: "Sovereign AI Builder All-79-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "CronGuard Persistence & Backdoor Hardening Kit", individualUsd: 19, folder: "79-cronguard-hardening-kit/" },
+        { name: "TruncGuard LLM Output Integrity & CI Kit", individualUsd: 19, folder: "78-truncguard-ci-kit/" },
         { name: "ReplayPulse Workflow Idempotency & Trace Kit", individualUsd: 19, folder: "77-replaypulse-idempotency-kit/" },
         { name: "BaseSignal DeFi & Pre-Pay Audit Kit", individualUsd: 19, folder: "76-basesignal-defi-kit/" },
         { name: "StatementPulse Ledger & Reconciliation Kit", individualUsd: 19, folder: "75-statementpulse-ledger-kit/" },
@@ -1267,6 +1295,8 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "cronguard-x402": "79-cronguard-hardening-kit/",
+  "truncguard-x402": "78-truncguard-ci-kit/",
   "replaypulse-x402": "77-replaypulse-idempotency-kit/",
   "basesignal-x402": "76-basesignal-defi-kit/",
   "statementpulse-x402": "75-statementpulse-ledger-kit/",
