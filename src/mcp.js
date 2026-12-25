@@ -31,7 +31,7 @@ export const MCP_TOOLS = [
     description:
       `FREE. Search and rank across all ${LIVE_SUITE.length} account-free x402 v2 APIs & MCP servers by capability query, maxPriceUsd, and limit.`,
     annotations: {
-      title: "Route Across 81 Account-Free x402 APIs",
+      title: "Route Across 82 Account-Free x402 APIs",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,

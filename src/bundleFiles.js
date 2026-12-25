@@ -91,6 +91,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 77. \`77-replaypulse-idempotency-kit/\` — Zero-dependency workflow retry & replay trace auditor (duplicate commits, missing effects, input drift & min-runs guard).
 78. \`78-truncguard-ci-kit/\` — Zero-dependency LLM silent-truncation & data-integrity auditor (FASTA/JSONL/JSON/CSV/code missing IDs, length collapse & lazy ellipsis gate).
 79. \`79-cronguard-hardening-kit/\` — Zero-dependency Linux/macOS/CI persistence & anacron/cron/systemd/launchd backdoor auditor & golden baseline drift monitor.
+80. \`80-tlsguard-hardening-kit/\` — Zero-dependency X.509 PEM certificate, Node/Python/Go/Nginx/Caddy TLS verification bypass & live TLS/CAA/HSTS auditor.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2017,6 +2018,29 @@ export function auditHostPersistence(content) {
   const entries = String(content || "").split(/\\r?\\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
   const hits = entries.filter((e) => rules.some((r) => r.test(e)));
   return { verdict: hits.length ? "FAIL" : "PASS", findingsCount: hits.length, hits };
+}
+`,
+    },
+    {
+      name: "80-tlsguard-hardening-kit/tlsguard-auditor.mjs",
+      content: `// Zero-dependency X.509 PEM & TLS/mTLS verification bypass auditor
+import crypto from "node:crypto";
+
+export function auditTlsSnippet(content) {
+  const rules = [
+    /NODE_TLS_REJECT_UNAUTHORIZED\\s*[:=]\\s*["']?0["']?/i,
+    /rejectUnauthorized\\s*:\\s*false\\b/i,
+    /(?:verify\\s*=\\s*False\\b|ssl\\.CERT_NONE|InsecureSkipVerify\\s*:\\s*true\\b)/i,
+    /(\\bSSLv[23]\\b|\\bTLSv1(?:\\.0|\\.1)?\\b(?!\\.)|\\bRC4\\b|\\b3DES\\b)/,
+  ];
+  const hits = String(content || "").split(/\\r?\\n/).filter((l) => rules.some((r) => r.test(l)));
+  const pems = String(content || "").match(/-----BEGIN CERTIFICATE-----[\\s\\S]*?-----END CERTIFICATE-----/g) || [];
+  const weakCerts = pems.filter((pem) => {
+    const c = new crypto.X509Certificate(pem);
+    const bits = c.publicKey?.asymmetricKeyDetails?.modulusLength;
+    return Date.parse(c.validTo) <= Date.now() || (c.publicKey?.asymmetricKeyType === "rsa" && bits < 2048);
+  });
+  return { verdict: hits.length || weakCerts.length ? "FAIL" : "PASS", configHits: hits.length, weakCerts: weakCerts.length };
 }
 `,
     },

@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "tlsguard-x402",
+    name: "TLSGuard x402",
+    tagline: "Deterministic X.509 PEM certificate, mTLS/Nginx/Node/Go TLS config & SSRF-safe live TLS handshake, HSTS & DNS CAA auditor ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://tlsguard.psyverse.fun",
+    mcpUrl: "https://tlsguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/tlsguard-x402",
+    freeEndpoint: "/api/sample/config",
+    paidEndpoint: "/api/tls/audit-config",
+    paidPriceUsd: 0.002,
+    kitName: "TLSGuard X.509 & mTLS Hardening Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "cronguard-x402",
     name: "CronGuard x402",
     tagline: "Deterministic Linux/macOS/CI persistence & anacron/cron/systemd/launchd backdoor auditor catching curl|sh, LD_PRELOAD & /dev/shm implants ($0.002–$0.003 Base USDC)",
@@ -1136,11 +1149,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-79-Kit Bundle",
+      name: "Sovereign AI Builder All-80-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TLSGuard X.509 & mTLS Hardening Kit", individualUsd: 19, folder: "80-tlsguard-hardening-kit/" },
         { name: "CronGuard Persistence & Backdoor Hardening Kit", individualUsd: 19, folder: "79-cronguard-hardening-kit/" },
         { name: "TruncGuard LLM Output Integrity & CI Kit", individualUsd: 19, folder: "78-truncguard-ci-kit/" },
         { name: "ReplayPulse Workflow Idempotency & Trace Kit", individualUsd: 19, folder: "77-replaypulse-idempotency-kit/" },
@@ -1295,6 +1309,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "tlsguard-x402": "80-tlsguard-hardening-kit/",
   "cronguard-x402": "79-cronguard-hardening-kit/",
   "truncguard-x402": "78-truncguard-ci-kit/",
   "replaypulse-x402": "77-replaypulse-idempotency-kit/",
