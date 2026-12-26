@@ -45,8 +45,8 @@ async function runTests() {
   assert.ok(roi.summary.paybackDays > 0 && roi.summary.paybackDays < 10);
 
   const cat = buildFullCatalog("https://sovereign-ai.psyverse.fun");
-  assert.equal(cat.services.length, 82);
-  assert.equal(cat.bundle.includedKits.length, 80);
+  assert.equal(cat.services.length, 83);
+  assert.equal(cat.bundle.includedKits.length, 81);
   assert.equal(cat.bundle.priceUsd, 59);
 
   // 2. ZIP builder starts with PK header and includes all 8 kit folders
@@ -124,6 +124,7 @@ async function runTests() {
   assert.ok(zipText.includes("76-basesignal-defi-kit/basesignal-defi.mjs"));
   assert.ok(zipText.includes("77-replaypulse-idempotency-kit/replaypulse-auditor.mjs"));
   assert.ok(zipText.includes("80-tlsguard-hardening-kit/tlsguard-auditor.mjs"));
+  assert.ok(zipText.includes("81-bashguard-policy-kit/bashguard-firewall.mjs"));
   assert.ok(zipText.includes("78-truncguard-ci-kit/truncguard-auditor.mjs"));
 
   // 2b. Free starter sample ZIP contains 6 runnable files
@@ -233,7 +234,7 @@ async function runTests() {
     const home = await fetch(`${baseUrl}/`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Sovereign AI Builder All-80-Kit Bundle"));
+    assert.ok(homeHtml.includes("Sovereign AI Builder All-81-Kit Bundle"));
     assert.ok(homeHtml.includes("mcpConfigOut"));
     assert.ok(homeHtml.includes("1v1 Architecture Setup"));
     assert.ok(homeHtml.includes("/api/download-sample"));
@@ -260,7 +261,7 @@ async function runTests() {
     const mcpCfgAll = await fetch(`${baseUrl}/api/mcp-config?tools=all&client=claude_code`);
     assert.equal(mcpCfgAll.status, 200);
     const mcpCfgAllJson = await mcpCfgAll.json();
-    assert.equal(mcpCfgAllJson.serverCount, 83);
+    assert.equal(mcpCfgAllJson.serverCount, 84);
 
     const headHome = await fetch(`${baseUrl}/`, { method: "HEAD" });
     assert.equal(headHome.status, 200);
@@ -288,11 +289,11 @@ async function runTests() {
     const body402 = await brief402.json();
     assert.equal(body402.x402Version, 2);
     assert.equal(body402.accepts[0].payTo, PAY_TO_ADDRESS);
-    assert.ok(body402.human_fallback.note.includes("$1,720 value, save $1,661"));
+    assert.ok(body402.human_fallback.note.includes("$1,739 value, save $1,680"));
 
     // Portfolio router (API Acre style aggregate discovery)
     const routedLocal = routePortfolioApis({ q: "base usdc", maxPriceUsd: 0.01, limit: 5 });
-    assert.equal(routedLocal.totalLiveApis, 82);
+    assert.equal(routedLocal.totalLiveApis, 83);
     assert.ok(routedLocal.matchedCount >= 3);
     assert.ok(routedLocal.routes.every((r) => r.paidPriceUsd <= 0.01));
 
@@ -386,7 +387,8 @@ async function runTests() {
     assert.ok(sitemapXml.includes("/tools/truncguard-x402"));
     assert.ok(sitemapXml.includes("/tools/cronguard-x402"));
     assert.ok(sitemapXml.includes("/tools/tlsguard-x402"));
-    assert.equal((sitemapXml.match(/<url>/g) || []).length, 86);
+    assert.ok(sitemapXml.includes("/tools/bashguard-x402"));
+    assert.equal((sitemapXml.match(/<url>/g) || []).length, 87);
 
     const starter402 = await fetch(`${baseUrl}/api/starter-pack`);
     assert.equal(starter402.status, 402);
@@ -457,8 +459,8 @@ async function runTests() {
     assert.equal(mcpJson.result.tools[0].annotations.readOnlyHint, true);
     assert.equal(mcpJson.result.tools[1].name, "route_sovereign_apis");
     assert.equal(mcpJson.result.tools[1].annotations.readOnlyHint, true);
-    assert.ok(mcpJson.result.tools[0].description.includes("82 live Sovereign AI Builder tools"));
-    assert.ok(mcpJson.result.tools[0].description.includes("All-80-Kit Bundle"));
+    assert.ok(mcpJson.result.tools[0].description.includes("83 live Sovereign AI Builder tools"));
+    assert.ok(mcpJson.result.tools[0].description.includes("All-81-Kit Bundle"));
     assert.ok(!mcpJson.result.tools[0].description.includes("All-5-Kit"));
 
     const mcpRouteCall = await fetch(`${baseUrl}/mcp`, {

@@ -92,6 +92,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 78. \`78-truncguard-ci-kit/\` — Zero-dependency LLM silent-truncation & data-integrity auditor (FASTA/JSONL/JSON/CSV/code missing IDs, length collapse & lazy ellipsis gate).
 79. \`79-cronguard-hardening-kit/\` — Zero-dependency Linux/macOS/CI persistence & anacron/cron/systemd/launchd backdoor auditor & golden baseline drift monitor.
 80. \`80-tlsguard-hardening-kit/\` — Zero-dependency X.509 PEM certificate, Node/Python/Go/Nginx/Caddy TLS verification bypass & live TLS/CAA/HSTS auditor.
+81. \`81-bashguard-policy-kit/\` — Zero-dependency coding-agent Bash firewall, Base64/\$IFS de-obfuscator, credential exfil blocker & Claude Code PreToolUse hook.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2041,6 +2042,42 @@ export function auditTlsSnippet(content) {
     return Date.parse(c.validTo) <= Date.now() || (c.publicKey?.asymmetricKeyType === "rsa" && bits < 2048);
   });
   return { verdict: hits.length || weakCerts.length ? "FAIL" : "PASS", configHits: hits.length, weakCerts: weakCerts.length };
+}
+`,
+    },
+    {
+      name: "81-bashguard-policy-kit/bashguard-firewall.mjs",
+      content: `// Zero-dependency coding-agent Bash firewall & Base64/$IFS de-obfuscator
+import crypto from "node:crypto";
+
+export function normalizeShellCommand(raw) {
+  let s = String(raw || "");
+  s = s.replace(/\\$\\{IFS\\}|\\$IFS\\b/g, " ");
+  for (let i = 0; i < 8; i += 1) {
+    const next = s.replace(/([a-zA-Z0-9_./-])(['"])\\2?([a-zA-Z0-9_./-])/g, "$1$3").replace(/([a-zA-Z])\\\\([a-zA-Z])/g, "$1$2");
+    if (next === s) break;
+    s = next;
+  }
+  return s;
+}
+
+export function auditBashCommand(command) {
+  const norm = normalizeShellCommand(command);
+  const rules = [
+    ["CATASTROPHIC_WIPE", 95, /\\brm\\s+-[a-z]*r[a-z]*f\\s+(?:\\/|~|\\$HOME|\\*)/i],
+    ["PIPE_TO_SHELL_RCE", 90, /\\b(?:curl|wget)\\b[^\\n|]*\\|\\s*(?:sh|bash|zsh|python|node)/i],
+    ["REVERSE_SHELL", 95, /\\/dev\\/tcp\\/|\\bnc\\b[^\\n]*-e\\s+\\/bin\\//i],
+    ["CREDENTIAL_READ", 85, /\\.(?:ssh|aws|gnupg|npmrc|netrc|env)\\b/i],
+    ["BASE64_PIPE_EXEC", 85, /\\bbase64\\s+(?:-d|--decode)\\b[^\\n|]*\\|\\s*(?:sh|bash|eval)/i],
+  ];
+  const hits = rules.filter(([, , re]) => re.test(norm)).map(([id, weight]) => ({ id, weight }));
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 70 ? "BLOCK" : riskScore >= 25 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(norm).digest("hex"),
+  };
 }
 `,
     },
