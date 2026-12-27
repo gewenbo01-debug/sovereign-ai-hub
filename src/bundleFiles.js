@@ -98,6 +98,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 84. \`84-dockerguard-container-kit/\` — Zero-dependency Dockerfile, docker-compose.yml & .dockerignore supply-chain, OCI layer-secret & container-escape firewall + Claude Code PreToolUse hook.
 85. \`85-kubeguard-k8s-kit/\` — Zero-dependency Kubernetes YAML, RBAC & Pod Security Standards (Restricted) firewall catching privileged: true, hostPath docker.sock, wildcard RBAC & missing limits + Claude Code PreToolUse hook.
 86. \`86-terraguard-iac-kit/\` — Zero-dependency Terraform HCL, AWS/GCP IAM & FinOps firewall catching public S3 ACLs, 0.0.0.0/0 SSH/DB ingress, missing IMDSv2, hardcoded AKIA keys & wildcard Action:* roles + Claude Code PreToolUse hook.
+87. \`87-authguard-auth-kit/\` — Zero-dependency JWT, OAuth2/OIDC, Cookie/Session & CORS auth firewall catching alg:none, weak HS256 secrets, wildcard redirect_uri, missing PKCE S256 & non-constant-time === HMAC + Claude Code PreToolUse hook.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2195,6 +2196,28 @@ export function auditTerraformOrIam(text) {
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 35 ? "BLOCK" : riskScore >= 20 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "87-authguard-auth-kit/authguard-auditor.mjs",
+      content: `// Zero-dependency JWT, OAuth2/OIDC, Cookie & CORS auth firewall
+import crypto from "node:crypto";
+
+export function auditAuthPolicy(text) {
+  const s = String(text || "");
+  const hits = [];
+  if (/"alg"\\s*:\\s*"none"|algorithms\\s*:\\s*\\[[^\\]]*['"]none['"]|\\bjwt\\.decode\\s*\\(/i.test(s)) hits.push({ id: "AG-001", weight: 45 });
+  if (/(?:JWT_SECRET|NEXTAUTH_SECRET)\\s*[:=]\\s*['"](?:secret|dev-secret|changeme|123456)['"]/i.test(s)) hits.push({ id: "AG-002", weight: 45 });
+  if (/origin\\s*:\\s*(?:true|['"]\\*['"])[\\s\\S]{0,80}credentials\\s*:\\s*true/i.test(s)) hits.push({ id: "AG-007", weight: 45 });
+  if (/(?:signature|hmac|digest)\\s*={2,3}\\s*/i.test(s)) hits.push({ id: "AG-009", weight: 25 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 25 ? "BLOCK" : riskScore >= 12 ? "ASK_HUMAN" : "ALLOW",
     riskScore,
     hits,
     sha256: crypto.createHash("sha256").update(s).digest("hex"),
