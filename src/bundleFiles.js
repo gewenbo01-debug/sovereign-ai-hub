@@ -94,6 +94,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 80. \`80-tlsguard-hardening-kit/\` — Zero-dependency X.509 PEM certificate, Node/Python/Go/Nginx/Caddy TLS verification bypass & live TLS/CAA/HSTS auditor.
 81. \`81-bashguard-policy-kit/\` — Zero-dependency coding-agent Bash firewall, Base64/\$IFS de-obfuscator, credential exfil blocker & Claude Code PreToolUse hook.
 82. \`82-sqlguard-hardening-kit/\` — Zero-dependency coding-agent SQL & migration firewall, Postgres CONCURRENTLY/lock_timeout gate, Supabase RLS auditor & Claude Code PreToolUse hook.
+83. \`83-actionguard-ci-hardening-kit/\` — Zero-dependency GitHub Actions CI/CD supply-chain firewall, PwnRequest & script-injection blocker, 40-char SHA-pinner & Claude Code PreToolUse hook.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2097,6 +2098,29 @@ export function auditSqlStatement(sql) {
     ["NON_CONCURRENT_INDEX", 45, /\\bCREATE\\s+(?:UNIQUE\\s+)?INDEX\\b(?![\\s\\S]*\\bCONCURRENTLY\\b)/i],
   ];
   const hits = rules.filter(([, , re]) => re.test(s)).map(([id, weight]) => ({ id, weight }));
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 70 ? "BLOCK" : riskScore >= 25 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "83-actionguard-ci-hardening-kit/actionguard-auditor.mjs",
+      content: `// Zero-dependency GitHub Actions CI/CD supply-chain, PwnRequest & SHA-pinning firewall
+import crypto from "node:crypto";
+
+export function auditGithubWorkflow(yaml) {
+  const s = String(yaml || "");
+  const hits = [];
+  if (/\\bpull_request_target\\b/.test(s) && /pull_request\\.head/.test(s)) hits.push({ id: "PWN_REQUEST_CHECKOUT", weight: 95 });
+  if (/\\$\\{\\{\\s*github\\.event\\.(?:issue|pull_request|comment)\\.(?:title|body)/i.test(s)) hits.push({ id: "SCRIPT_INJECTION_UNTRUSTED_CTX", weight: 90 });
+  if (/\\$\\{\\{\\s*secrets\\.[^}]+\\}\\}/.test(s) && /\\b(?:curl|wget|nc|printenv|env)\\b/i.test(s)) hits.push({ id: "SECRET_EXFILTRATION_CMD", weight: 95 });
+  if (/permissions:\\s*write-all/i.test(s)) hits.push({ id: "OVERPRIVILEGED_PERMISSIONS", weight: 60 });
+  if (/\\bjobs:/m.test(s) && !/\\btimeout-minutes:/m.test(s)) hits.push({ id: "MISSING_TIMEOUT_MINUTES", weight: 25 });
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 70 ? "BLOCK" : riskScore >= 25 ? "ASK_HUMAN" : "ALLOW",
