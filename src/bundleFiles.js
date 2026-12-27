@@ -93,6 +93,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 79. \`79-cronguard-hardening-kit/\` — Zero-dependency Linux/macOS/CI persistence & anacron/cron/systemd/launchd backdoor auditor & golden baseline drift monitor.
 80. \`80-tlsguard-hardening-kit/\` — Zero-dependency X.509 PEM certificate, Node/Python/Go/Nginx/Caddy TLS verification bypass & live TLS/CAA/HSTS auditor.
 81. \`81-bashguard-policy-kit/\` — Zero-dependency coding-agent Bash firewall, Base64/\$IFS de-obfuscator, credential exfil blocker & Claude Code PreToolUse hook.
+82. \`82-sqlguard-hardening-kit/\` — Zero-dependency coding-agent SQL & migration firewall, Postgres CONCURRENTLY/lock_timeout gate, Supabase RLS auditor & Claude Code PreToolUse hook.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2077,6 +2078,31 @@ export function auditBashCommand(command) {
     riskScore,
     hits,
     sha256: crypto.createHash("sha256").update(norm).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "82-sqlguard-hardening-kit/sqlguard-firewall.mjs",
+      content: `// Zero-dependency coding-agent SQL, migration lock & Supabase RLS firewall
+import crypto from "node:crypto";
+
+export function auditSqlStatement(sql) {
+  const s = String(sql || "").replace(/--[^\\n]*/g, " ").replace(/\\/\\*[\\s\\S]*?\\*\\//g, " ").trim();
+  const rules = [
+    ["PG_RCE_COPY_PROGRAM", 95, /\\bCOPY\\b[\\s\\S]*\\b(?:FROM|TO)\\s+PROGRAM\\b|\\bxp_cmdshell\\b|\\bINTO\\s+OUTFILE\\b/i],
+    ["DESTRUCTIVE_DROP_OR_TRUNCATE", 90, /\\b(?:DROP\\s+(?:TABLE|DATABASE|SCHEMA)|TRUNCATE\\s+TABLE)\\b/i],
+    ["UNBOUNDED_DELETE", 90, /^\\s*DELETE\\s+FROM\\b(?![\\s\\S]*\\bWHERE\\b)/i],
+    ["RLS_USING_TRUE", 85, /\\bDISABLE\\s+ROW\\s+LEVEL\\s+SECURITY\\b|\\bUSING\\s*\\(\\s*true\\s*\\)/i],
+    ["NON_CONCURRENT_INDEX", 45, /\\bCREATE\\s+(?:UNIQUE\\s+)?INDEX\\b(?![\\s\\S]*\\bCONCURRENTLY\\b)/i],
+  ];
+  const hits = rules.filter(([, , re]) => re.test(s)).map(([id, weight]) => ({ id, weight }));
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 70 ? "BLOCK" : riskScore >= 25 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
   };
 }
 `,

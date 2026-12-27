@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "sqlguard-x402",
+    name: "SQLGuard x402",
+    tagline: "Deterministic sub-5ms coding-agent SQL & migration firewall, Postgres/Supabase RLS policy auditor, table-lock detector & Claude Code PreToolUse hook ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://sqlguard.psyverse.fun",
+    mcpUrl: "https://sqlguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/sqlguard-x402",
+    freeEndpoint: "/api/sample/query",
+    paidEndpoint: "/api/sql/audit-query",
+    paidPriceUsd: 0.002,
+    kitName: "SQLGuard Policy & Migration Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "bashguard-x402",
     name: "BashGuard x402",
     tagline: "Deterministic sub-5ms coding-agent Bash & shell firewall, Base64/$IFS/quote de-obfuscator, ~/.ssh/.aws/.env exfil blocker & Claude Code PreToolUse hook ($0.002–$0.003 Base USDC)",
@@ -1162,11 +1175,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-81-Kit Bundle",
+      name: "Sovereign AI Builder All-82-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SQLGuard Policy & Migration Kit", individualUsd: 19, folder: "82-sqlguard-hardening-kit/" },
         { name: "BashGuard Policy & Hook Kit", individualUsd: 19, folder: "81-bashguard-policy-kit/" },
         { name: "TLSGuard X.509 & mTLS Hardening Kit", individualUsd: 19, folder: "80-tlsguard-hardening-kit/" },
         { name: "CronGuard Persistence & Backdoor Hardening Kit", individualUsd: 19, folder: "79-cronguard-hardening-kit/" },
@@ -1323,6 +1337,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "sqlguard-x402": "82-sqlguard-hardening-kit/",
   "bashguard-x402": "81-bashguard-policy-kit/",
   "tlsguard-x402": "80-tlsguard-hardening-kit/",
   "cronguard-x402": "79-cronguard-hardening-kit/",
