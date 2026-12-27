@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "kubeguard-x402",
+    name: "KubeGuard x402",
+    tagline: "Deterministic sub-5ms Kubernetes YAML, RBAC & Pod Security Standards firewall catching privileged pods, hostPath escapes & missing resource limits ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://kubeguard.psyverse.fun",
+    mcpUrl: "https://kubeguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/kubeguard-x402",
+    freeEndpoint: "/api/sample/manifest",
+    paidEndpoint: "/api/k8s/audit-manifest",
+    paidPriceUsd: 0.002,
+    kitName: "KubeGuard Kubernetes & RBAC Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "dockerguard-x402",
     name: "DockerGuard x402",
     tagline: "Deterministic sub-5ms Dockerfile, docker-compose.yml & .dockerignore supply-chain, OCI layer-secret & container-escape firewall ($0.002–$0.003 Base USDC)",
@@ -1201,11 +1214,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-84-Kit Bundle",
+      name: "Sovereign AI Builder All-85-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "KubeGuard Kubernetes & RBAC Kit", individualUsd: 19, folder: "85-kubeguard-k8s-kit/" },
         { name: "DockerGuard Container Hardening Kit", individualUsd: 19, folder: "84-dockerguard-container-kit/" },
         { name: "ActionGuard CI Hardening Kit", individualUsd: 19, folder: "83-actionguard-ci-hardening-kit/" },
         { name: "SQLGuard Policy & Migration Kit", individualUsd: 19, folder: "82-sqlguard-hardening-kit/" },
@@ -1365,6 +1379,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "kubeguard-x402": "85-kubeguard-k8s-kit/",
   "dockerguard-x402": "84-dockerguard-container-kit/",
   "actionguard-x402": "83-actionguard-ci-hardening-kit/",
   "sqlguard-x402": "82-sqlguard-hardening-kit/",

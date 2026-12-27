@@ -96,6 +96,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 82. \`82-sqlguard-hardening-kit/\` — Zero-dependency coding-agent SQL & migration firewall, Postgres CONCURRENTLY/lock_timeout gate, Supabase RLS auditor & Claude Code PreToolUse hook.
 83. \`83-actionguard-ci-hardening-kit/\` — Zero-dependency GitHub Actions CI/CD supply-chain firewall, PwnRequest & script-injection blocker, 40-char SHA-pinner & Claude Code PreToolUse hook.
 84. \`84-dockerguard-container-kit/\` — Zero-dependency Dockerfile, docker-compose.yml & .dockerignore supply-chain, OCI layer-secret & container-escape firewall + Claude Code PreToolUse hook.
+85. \`85-kubeguard-k8s-kit/\` — Zero-dependency Kubernetes YAML, RBAC & Pod Security Standards (Restricted) firewall catching privileged: true, hostPath docker.sock, wildcard RBAC & missing limits + Claude Code PreToolUse hook.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2147,6 +2148,29 @@ export function auditContainerConfig(text) {
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 45 ? "BLOCK" : riskScore >= 20 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "85-kubeguard-k8s-kit/kubeguard-auditor.mjs",
+      content: `// Zero-dependency Kubernetes manifest, RBAC & Pod Security Standards (Restricted) firewall
+import crypto from "node:crypto";
+
+export function auditK8sYaml(text) {
+  const s = String(text || "");
+  const hits = [];
+  if (/\\bprivileged\\s*:\\s*true\\b/i.test(s) || /\\ballowPrivilegeEscalation\\s*:\\s*true\\b/i.test(s)) hits.push({ id: "KG-001", weight: 35 });
+  if (/\\bhost(?:Network|PID|IPC)\\s*:\\s*true\\b/i.test(s)) hits.push({ id: "KG-002", weight: 35 });
+  if (/hostPath:/i.test(s) && /(docker\\.sock|containerd\\.sock|\\/(?:etc|proc|sys|root)\\b|\\bpath\\s*:\\s*\\/(?:\\s|$))/i.test(s)) hits.push({ id: "KG-003", weight: 35 });
+  if (/verbs\\s*:\\s*(?:\\[[^\\]]*["']?\\*["']?[^\\]]*\\]|\\n\\s*-\\s*["']?\\*["']?)/i.test(s) || /name\\s*:\\s*cluster-admin\\b/i.test(s)) hits.push({ id: "KG-005", weight: 35 });
+  if (/\\bkind\\s*:\\s*(?:Deployment|StatefulSet|DaemonSet|Pod|Job|CronJob)\\b/i.test(s) && !/\\blimits\\s*:/i.test(s)) hits.push({ id: "KG-007", weight: 20 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 35 ? "BLOCK" : riskScore >= 15 ? "ASK_HUMAN" : "ALLOW",
     riskScore,
     hits,
     sha256: crypto.createHash("sha256").update(s).digest("hex"),
