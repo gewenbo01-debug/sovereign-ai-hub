@@ -95,6 +95,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 81. \`81-bashguard-policy-kit/\` — Zero-dependency coding-agent Bash firewall, Base64/\$IFS de-obfuscator, credential exfil blocker & Claude Code PreToolUse hook.
 82. \`82-sqlguard-hardening-kit/\` — Zero-dependency coding-agent SQL & migration firewall, Postgres CONCURRENTLY/lock_timeout gate, Supabase RLS auditor & Claude Code PreToolUse hook.
 83. \`83-actionguard-ci-hardening-kit/\` — Zero-dependency GitHub Actions CI/CD supply-chain firewall, PwnRequest & script-injection blocker, 40-char SHA-pinner & Claude Code PreToolUse hook.
+84. \`84-dockerguard-container-kit/\` — Zero-dependency Dockerfile, docker-compose.yml & .dockerignore supply-chain, OCI layer-secret & container-escape firewall + Claude Code PreToolUse hook.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2124,6 +2125,28 @@ export function auditGithubWorkflow(yaml) {
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 70 ? "BLOCK" : riskScore >= 25 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "84-dockerguard-container-kit/dockerguard-auditor.mjs",
+      content: `// Zero-dependency Dockerfile & docker-compose.yml supply-chain, layer-secret & escape firewall
+import crypto from "node:crypto";
+
+export function auditContainerConfig(text) {
+  const s = String(text || "");
+  const hits = [];
+  if (/^\\s*(?:ARG|ENV)\\s+[^\\n]*(?:SECRET|PASSWORD|API_KEY|TOKEN|OPENAI_|STRIPE_|AWS_)/im.test(s)) hits.push({ id: "ENV_ARG_LAYER_SECRET", weight: 45 });
+  if (/\\bprivileged\\s*:\\s*true\\b/i.test(s) || /\\/var\\/run\\/docker\\.sock/i.test(s)) hits.push({ id: "CONTAINER_ESCAPE_PRIMITIVE", weight: 90 });
+  if (/\\bFROM\\s+[^\\s:]+(?::latest)?(?:\\s|$)/im.test(s) && !/@sha256:/i.test(s)) hits.push({ id: "UNPINNED_BASE_IMAGE", weight: 25 });
+  if (/\\bFROM\\s+/i.test(s) && !/^\\s*USER\\s+(?!root\\b|0\\b)\\S+/im.test(s)) hits.push({ id: "ROOT_UID0_CONTAINER", weight: 45 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 45 ? "BLOCK" : riskScore >= 20 ? "ASK_HUMAN" : "ALLOW",
     riskScore,
     hits,
     sha256: crypto.createHash("sha256").update(s).digest("hex"),

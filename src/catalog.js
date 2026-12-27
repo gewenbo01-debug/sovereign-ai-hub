@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "dockerguard-x402",
+    name: "DockerGuard x402",
+    tagline: "Deterministic sub-5ms Dockerfile, docker-compose.yml & .dockerignore supply-chain, OCI layer-secret & container-escape firewall ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://dockerguard.psyverse.fun",
+    mcpUrl: "https://dockerguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/dockerguard-x402",
+    freeEndpoint: "/api/sample/dockerfile",
+    paidEndpoint: "/api/container/audit-dockerfile",
+    paidPriceUsd: 0.002,
+    kitName: "DockerGuard Container Hardening Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "actionguard-x402",
     name: "ActionGuard x402",
     tagline: "Deterministic sub-5ms GitHub Actions CI/CD supply-chain, PwnRequest, script-injection, unpinned-SHA & billing-timeout firewall ($0.002–$0.003 Base USDC)",
@@ -1188,11 +1201,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-83-Kit Bundle",
+      name: "Sovereign AI Builder All-84-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "DockerGuard Container Hardening Kit", individualUsd: 19, folder: "84-dockerguard-container-kit/" },
         { name: "ActionGuard CI Hardening Kit", individualUsd: 19, folder: "83-actionguard-ci-hardening-kit/" },
         { name: "SQLGuard Policy & Migration Kit", individualUsd: 19, folder: "82-sqlguard-hardening-kit/" },
         { name: "BashGuard Policy & Hook Kit", individualUsd: 19, folder: "81-bashguard-policy-kit/" },
@@ -1351,6 +1365,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "dockerguard-x402": "84-dockerguard-container-kit/",
   "actionguard-x402": "83-actionguard-ci-hardening-kit/",
   "sqlguard-x402": "82-sqlguard-hardening-kit/",
   "bashguard-x402": "81-bashguard-policy-kit/",
