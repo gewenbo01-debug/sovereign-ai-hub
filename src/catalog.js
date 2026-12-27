@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "terraguard-x402",
+    name: "TerraGuard x402",
+    tagline: "Deterministic sub-5ms Terraform HCL, AWS/GCP IAM & FinOps firewall catching public S3, 0.0.0.0/0 SSH/DB, missing IMDSv2 & wildcard Action:* roles ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://terraguard.psyverse.fun",
+    mcpUrl: "https://terraguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/terraguard-x402",
+    freeEndpoint: "/api/sample/terraform",
+    paidEndpoint: "/api/iac/audit-tf",
+    paidPriceUsd: 0.002,
+    kitName: "TerraGuard Terraform & IAM Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "kubeguard-x402",
     name: "KubeGuard x402",
     tagline: "Deterministic sub-5ms Kubernetes YAML, RBAC & Pod Security Standards firewall catching privileged pods, hostPath escapes & missing resource limits ($0.002–$0.003 Base USDC)",
@@ -1214,11 +1227,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-85-Kit Bundle",
+      name: "Sovereign AI Builder All-86-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TerraGuard Terraform & IAM Kit", individualUsd: 19, folder: "86-terraguard-iac-kit/" },
         { name: "KubeGuard Kubernetes & RBAC Kit", individualUsd: 19, folder: "85-kubeguard-k8s-kit/" },
         { name: "DockerGuard Container Hardening Kit", individualUsd: 19, folder: "84-dockerguard-container-kit/" },
         { name: "ActionGuard CI Hardening Kit", individualUsd: 19, folder: "83-actionguard-ci-hardening-kit/" },
@@ -1379,6 +1393,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "terraguard-x402": "86-terraguard-iac-kit/",
   "kubeguard-x402": "85-kubeguard-k8s-kit/",
   "dockerguard-x402": "84-dockerguard-container-kit/",
   "actionguard-x402": "83-actionguard-ci-hardening-kit/",
