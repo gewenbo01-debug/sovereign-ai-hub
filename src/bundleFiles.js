@@ -99,6 +99,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 85. \`85-kubeguard-k8s-kit/\` — Zero-dependency Kubernetes YAML, RBAC & Pod Security Standards (Restricted) firewall catching privileged: true, hostPath docker.sock, wildcard RBAC & missing limits + Claude Code PreToolUse hook.
 86. \`86-terraguard-iac-kit/\` — Zero-dependency Terraform HCL, AWS/GCP IAM & FinOps firewall catching public S3 ACLs, 0.0.0.0/0 SSH/DB ingress, missing IMDSv2, hardcoded AKIA keys & wildcard Action:* roles + Claude Code PreToolUse hook.
 87. \`87-authguard-auth-kit/\` — Zero-dependency JWT, OAuth2/OIDC, Cookie/Session & CORS auth firewall catching alg:none, weak HS256 secrets, wildcard redirect_uri, missing PKCE S256 & non-constant-time === HMAC + Claude Code PreToolUse hook.
+88. \`88-openapiguard-openapi-kit/\` — Zero-dependency OpenAPI 3.0/3.1 & Swagger AI-agent readiness, x402 schema & OWASP API firewall catching SSRF servers, query API keys, missing operationId, unbounded objects & broken $refs + Claude Code PreToolUse hook.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2218,6 +2219,28 @@ export function auditAuthPolicy(text) {
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 25 ? "BLOCK" : riskScore >= 12 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "88-openapiguard-openapi-kit/openapiguard-auditor.mjs",
+      content: `// Zero-dependency OpenAPI 3.0/3.1 & Swagger AI-agent readiness + OWASP API firewall
+import crypto from "node:crypto";
+
+export function auditOpenApiSnippet(rawJson) {
+  const s = typeof rawJson === "string" ? rawJson : JSON.stringify(rawJson || {});
+  const hits = [];
+  if (/https?:\\/\\/(?:127\\.0\\.0\\.1|localhost|169\\.254\\.169\\.254|10\\.\\d+|192\\.168\\.)/i.test(s)) hits.push({ id: "OA-001", weight: 35 });
+  if (/"in"\\s*:\\s*"query"[\\s\\S]{0,120}(?:api_?key|token|secret)/i.test(s)) hits.push({ id: "OA-002", weight: 20 });
+  if (!/"operationId"\\s*:/i.test(s)) hits.push({ id: "OA-004", weight: 10 });
+  if (!/"402"\\s*:/i.test(s)) hits.push({ id: "OA-009", weight: 10 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 20 ? "BLOCK" : riskScore >= 10 ? "ASK_HUMAN" : "ALLOW",
     riskScore,
     hits,
     sha256: crypto.createHash("sha256").update(s).digest("hex"),

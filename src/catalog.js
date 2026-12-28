@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "openapiguard-x402",
+    name: "OpenAPIGuard x402",
+    tagline: "Deterministic sub-5ms OpenAPI 3.0/3.1 & Swagger AI-agent readiness, x402 Bazaar schema & OWASP API firewall catching SSRF servers, query API keys, missing operationId & broken $refs ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://openapiguard.psyverse.fun",
+    mcpUrl: "https://openapiguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/openapiguard-x402",
+    freeEndpoint: "/api/sample/spec",
+    paidEndpoint: "/api/openapi/audit-spec",
+    paidPriceUsd: 0.002,
+    kitName: "OpenAPIGuard OpenAPI & x402 Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "authguard-x402",
     name: "AuthGuard x402",
     tagline: "Deterministic sub-5ms JWT, OAuth2/OIDC, Cookie/Session & CORS firewall catching alg:none, weak HS256 secrets, wildcard redirect_uri & credentials reflection ($0.002–$0.003 Base USDC)",
@@ -1240,11 +1253,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-87-Kit Bundle",
+      name: "Sovereign AI Builder All-88-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "OpenAPIGuard OpenAPI & x402 Kit", individualUsd: 19, folder: "88-openapiguard-openapi-kit/" },
         { name: "AuthGuard JWT, OAuth2 & CORS Kit", individualUsd: 19, folder: "87-authguard-auth-kit/" },
         { name: "TerraGuard Terraform & IAM Kit", individualUsd: 19, folder: "86-terraguard-iac-kit/" },
         { name: "KubeGuard Kubernetes & RBAC Kit", individualUsd: 19, folder: "85-kubeguard-k8s-kit/" },
@@ -1407,6 +1421,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "openapiguard-x402": "88-openapiguard-openapi-kit/",
   "authguard-x402": "87-authguard-auth-kit/",
   "terraguard-x402": "86-terraguard-iac-kit/",
   "kubeguard-x402": "85-kubeguard-k8s-kit/",
