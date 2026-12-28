@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "memoryguard-x402",
+    name: "MemoryGuard x402",
+    tagline: "Deterministic sub-5ms AI Agent Persistent Memory Firewall catching MEMORY.md sleeper prompts, U+E0000 Unicode tags, plaintext keys & Mem0/Zep cross-tenant isolation gaps ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://memoryguard.psyverse.fun",
+    mcpUrl: "https://memoryguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/memoryguard-x402",
+    freeEndpoint: "/api/sample/file",
+    paidEndpoint: "/api/memory/audit-file",
+    paidPriceUsd: 0.002,
+    kitName: "MemoryGuard Memory & Mem0 Security Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "browserguard-x402",
     name: "BrowserGuard x402",
     tagline: "Deterministic sub-5ms AI Browser-Use, Playwright, Puppeteer & CDP Security Firewall catching 0.0.0.0:9222 exposure, file:///IMDS SSRF, shared cookie leaks & DOM/ARIA prompt injection ($0.002–$0.003 Base USDC)",
@@ -1331,11 +1344,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-94-Kit Bundle",
+      name: "Sovereign AI Builder All-95-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "MemoryGuard Memory & Mem0 Security Kit", individualUsd: 19, folder: "95-memoryguard-memory-kit/" },
         { name: "BrowserGuard Playwright & CDP Security Kit", individualUsd: 19, folder: "94-browserguard-browser-kit/" },
         { name: "WebhookGuard Stripe & Svix Security Kit", individualUsd: 19, folder: "93-webhookguard-webhook-kit/" },
         { name: "RAGGuard RAG & Vector Isolation Kit", individualUsd: 19, folder: "92-ragguard-rag-kit/" },
@@ -1505,6 +1519,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "memoryguard-x402": "95-memoryguard-memory-kit/",
   "browserguard-x402": "94-browserguard-browser-kit/",
   "webhookguard-x402": "93-webhookguard-webhook-kit/",
   "ragguard-x402": "92-ragguard-rag-kit/",
