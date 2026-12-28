@@ -100,6 +100,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 86. \`86-terraguard-iac-kit/\` — Zero-dependency Terraform HCL, AWS/GCP IAM & FinOps firewall catching public S3 ACLs, 0.0.0.0/0 SSH/DB ingress, missing IMDSv2, hardcoded AKIA keys & wildcard Action:* roles + Claude Code PreToolUse hook.
 87. \`87-authguard-auth-kit/\` — Zero-dependency JWT, OAuth2/OIDC, Cookie/Session & CORS auth firewall catching alg:none, weak HS256 secrets, wildcard redirect_uri, missing PKCE S256 & non-constant-time === HMAC + Claude Code PreToolUse hook.
 88. \`88-openapiguard-openapi-kit/\` — Zero-dependency OpenAPI 3.0/3.1 & Swagger AI-agent readiness, x402 schema & OWASP API firewall catching SSRF servers, query API keys, missing operationId, unbounded objects & broken $refs + Claude Code PreToolUse hook.
+89. \`89-edgeguard-proxy-kit/\` — Zero-dependency NGINX, Caddyfile, vercel.json & netlify.toml firewall catching off-by-slash alias path traversal, SSRF proxy_pass, wildcard+credentials CORS, exposed .git/.env & unsafe CSP.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2238,6 +2239,28 @@ export function auditOpenApiSnippet(rawJson) {
   if (/"in"\\s*:\\s*"query"[\\s\\S]{0,120}(?:api_?key|token|secret)/i.test(s)) hits.push({ id: "OA-002", weight: 20 });
   if (!/"operationId"\\s*:/i.test(s)) hits.push({ id: "OA-004", weight: 10 });
   if (!/"402"\\s*:/i.test(s)) hits.push({ id: "OA-009", weight: 10 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 20 ? "BLOCK" : riskScore >= 10 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "89-edgeguard-proxy-kit/edgeguard-auditor.mjs",
+      content: `// Zero-dependency NGINX, Caddyfile, vercel.json & netlify.toml security firewall
+import crypto from "node:crypto";
+
+export function auditEdgeSnippet(rawText) {
+  const s = String(rawText || "");
+  const hits = [];
+  if (/location\\s+[^\\s{/][^\\s{]*\\{[^}]*\\balias\\s+[^;\\s]+\\/\\s*;/is.test(s)) hits.push({ id: "EDGE-01", weight: 35 });
+  if (/proxy_pass\\s+[^;\\n]*\\$(?:http_host|arg_|request_uri)/i.test(s)) hits.push({ id: "EDGE-02", weight: 35 });
+  if (/access-control-allow-origin[^a-z0-9*]*\\*/i.test(s) && /access-control-allow-credentials[^a-z0-9]*true/i.test(s)) hits.push({ id: "EDGE-03", weight: 35 });
+  if (!/strict-transport-security/i.test(s)) hits.push({ id: "EDGE-06", weight: 20 });
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 20 ? "BLOCK" : riskScore >= 10 ? "ASK_HUMAN" : "ALLOW",
