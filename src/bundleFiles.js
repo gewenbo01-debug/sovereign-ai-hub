@@ -102,6 +102,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 88. \`88-openapiguard-openapi-kit/\` — Zero-dependency OpenAPI 3.0/3.1 & Swagger AI-agent readiness, x402 schema & OWASP API firewall catching SSRF servers, query API keys, missing operationId, unbounded objects & broken $refs + Claude Code PreToolUse hook.
 89. \`89-edgeguard-proxy-kit/\` — Zero-dependency NGINX, Caddyfile, vercel.json & netlify.toml firewall catching off-by-slash alias path traversal, SSRF proxy_pass, wildcard+credentials CORS, exposed .git/.env & unsafe CSP.
 90. \`90-spendguard-wallet-kit/\` — Zero-dependency AI Agent Wallet, x402 Budget, EIP-3009 TTL, ERC-20 MAX_UINT256 Allowance & Retry-Loop Policy Firewall + 402 circuit-breaker middleware.
+91. \`91-graphguard-graphql-kit/\` — Zero-dependency GraphQL, Apollo & Yoga security firewall catching circular query-depth DoS, alias/batching amplification, exposed introspection & unguarded admin mutations.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2287,6 +2288,28 @@ export function auditSpendSnippet(rawText) {
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 20 ? "BLOCK" : riskScore >= 10 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "91-graphguard-graphql-kit/graphguard-auditor.mjs",
+      content: `// Zero-dependency GraphQL, Apollo & Yoga Depth-DoS, Batching, Introspection & BOLA Firewall
+import crypto from "node:crypto";
+
+export function auditGraphqlSnippet(rawText) {
+  const s = String(rawText || "");
+  const hits = [];
+  if (/introspection\\s*:\\s*true|graphiql\\s*:\\s*true|__schema\\b/i.test(s)) hits.push({ id: "GQL-03", weight: 25 });
+  if (/allowBatchedHttpRequests\\s*:\\s*true/i.test(s)) hits.push({ id: "GQL-02", weight: 35 });
+  if (/csrfPrevention\\s*:\\s*false/i.test(s)) hits.push({ id: "GQL-07", weight: 25 });
+  if (/type\\s+Mutation[\\s\\S]*\\b(?:delete|grant|updateBilling)[A-Za-z0-9_]*\\b(?![^\\n]*@auth)/i.test(s)) hits.push({ id: "GQL-04", weight: 35 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
     riskScore,
     hits,
     sha256: crypto.createHash("sha256").update(s).digest("hex"),

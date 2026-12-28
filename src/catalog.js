@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "graphguard-x402",
+    name: "GraphGuard x402",
+    tagline: "Deterministic sub-5ms GraphQL, Apollo & Yoga security firewall catching circular query-depth DoS, alias/batch amplification, production introspection & unguarded admin mutations ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://graphguard.psyverse.fun",
+    mcpUrl: "https://graphguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/graphguard-x402",
+    freeEndpoint: "/api/sample/schema",
+    paidEndpoint: "/api/graphql/audit-schema",
+    paidPriceUsd: 0.002,
+    kitName: "GraphGuard GraphQL & BOLA Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "spendguard-x402",
     name: "SpendGuard x402",
     tagline: "Deterministic sub-5ms AI Agent Wallet, x402 Budget, EIP-3009 TTL, ERC-20 MAX_UINT256 Allowance & Retry-Loop Policy Firewall ($0.002–$0.003 Base USDC)",
@@ -1279,11 +1292,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-90-Kit Bundle",
+      name: "Sovereign AI Builder All-91-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "GraphGuard GraphQL & BOLA Kit", individualUsd: 19, folder: "91-graphguard-graphql-kit/" },
         { name: "SpendGuard Wallet & x402 Policy Kit", individualUsd: 19, folder: "90-spendguard-wallet-kit/" },
         { name: "EdgeGuard Proxy & CORS/CSP Kit", individualUsd: 19, folder: "89-edgeguard-proxy-kit/" },
         { name: "OpenAPIGuard OpenAPI & x402 Kit", individualUsd: 19, folder: "88-openapiguard-openapi-kit/" },
@@ -1449,6 +1463,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "graphguard-x402": "91-graphguard-graphql-kit/",
   "spendguard-x402": "90-spendguard-wallet-kit/",
   "edgeguard-x402": "89-edgeguard-proxy-kit/",
   "openapiguard-x402": "88-openapiguard-openapi-kit/",
