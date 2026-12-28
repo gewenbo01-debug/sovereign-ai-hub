@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "browserguard-x402",
+    name: "BrowserGuard x402",
+    tagline: "Deterministic sub-5ms AI Browser-Use, Playwright, Puppeteer & CDP Security Firewall catching 0.0.0.0:9222 exposure, file:///IMDS SSRF, shared cookie leaks & DOM/ARIA prompt injection ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://browserguard.psyverse.fun",
+    mcpUrl: "https://browserguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/browserguard-x402",
+    freeEndpoint: "/api/sample/config",
+    paidEndpoint: "/api/browser/audit-config",
+    paidPriceUsd: 0.002,
+    kitName: "BrowserGuard Playwright & CDP Security Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "webhookguard-x402",
     name: "WebhookGuard x402",
     tagline: "Deterministic sub-5ms Webhook & Payment Callback Security Firewall catching forged Stripe/GitHub/Svix signatures, === timing attacks, raw-body loss, replay double-credits & outbound SSRF ($0.002–$0.003 Base USDC)",
@@ -1318,11 +1331,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-93-Kit Bundle",
+      name: "Sovereign AI Builder All-94-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "BrowserGuard Playwright & CDP Security Kit", individualUsd: 19, folder: "94-browserguard-browser-kit/" },
         { name: "WebhookGuard Stripe & Svix Security Kit", individualUsd: 19, folder: "93-webhookguard-webhook-kit/" },
         { name: "RAGGuard RAG & Vector Isolation Kit", individualUsd: 19, folder: "92-ragguard-rag-kit/" },
         { name: "GraphGuard GraphQL & BOLA Kit", individualUsd: 19, folder: "91-graphguard-graphql-kit/" },
@@ -1491,6 +1505,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "browserguard-x402": "94-browserguard-browser-kit/",
   "webhookguard-x402": "93-webhookguard-webhook-kit/",
   "ragguard-x402": "92-ragguard-rag-kit/",
   "graphguard-x402": "91-graphguard-graphql-kit/",

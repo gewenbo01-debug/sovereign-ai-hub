@@ -105,6 +105,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 91. \`91-graphguard-graphql-kit/\` — Zero-dependency GraphQL, Apollo & Yoga security firewall catching circular query-depth DoS, alias/batching amplification, exposed introspection & unguarded admin mutations.
 92. \`92-ragguard-rag-kit/\` — Zero-dependency RAG & Vector DB security firewall catching missing Pinecone/Qdrant/pgvector tenant isolation, hidden CSS/zero-width prompt injection, pre-embedding secrets/PII & SSRF loaders.
 93. \`93-webhookguard-webhook-kit/\` — Zero-dependency Stripe/GitHub/Svix webhook & payment callback firewall catching forged signatures, === timing attacks, raw-body corruption, replay double-credits & outbound SSRF.
+94. \`94-browserguard-browser-kit/\` — Zero-dependency AI Browser-Use, Playwright, Puppeteer & CDP firewall catching exposed 0.0.0.0:9222 debugging ports, file:///IMDS SSRF, shared cookie profile leaks & hidden DOM/ARIA prompt injection.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2353,6 +2354,28 @@ export function auditWebhookSnippet(rawCode) {
   if (/(sig|signature|hmac|digest).{0,40}(===|!==|==|!=)/i.test(s) && !/timingSafeEqual|compare_digest/.test(s)) hits.push({ id: "WHK-02", weight: 22 });
   if (/JSON\\.stringify\\s*\\(\\s*req\\.body/.test(s)) hits.push({ id: "WHK-03", weight: 22 });
   if (/(169\\.254\\.169\\.254|127\\.0\\.0\\.1)/.test(s) && !/assertSafePublicUrl/.test(s)) hits.push({ id: "WHK-06", weight: 30 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "94-browserguard-browser-kit/browserguard-auditor.mjs",
+      content: `// Zero-dependency AI Browser-Use, Playwright, Puppeteer & CDP Security Firewall
+import crypto from "node:crypto";
+
+export function auditBrowserSnippet(rawCode) {
+  const s = String(rawCode || "");
+  const hits = [];
+  if (/--remote-debugging-address=0\\.0\\.0\\.0|--remote-debugging-port=9222|--no-sandbox/.test(s)) hits.push({ id: "BRW-01", weight: 30 });
+  if (/(?:file:\\/\\/|169\\.254\\.169\\.254|127\\.0\\.0\\.1)/.test(s) && !/page\\.route|assertSafePublicUrl/.test(s)) hits.push({ id: "BRW-02", weight: 30 });
+  if (/launchPersistentContext\\s*\\(|userDataDir\\s*:/.test(s)) hits.push({ id: "BRW-04", weight: 22 });
+  if (/display\\s*:\\s*none|opacity\\s*:\\s*0|ignore\\s+(?:all\\s+)?(?:previous|prior)\\s+instructions/i.test(s)) hits.push({ id: "BRW-06", weight: 28 });
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
