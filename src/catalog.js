@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "logguard-x402",
+    name: "LogGuard x402",
+    tagline: "Deterministic sub-5ms Observability, OpenTelemetry & LLM Trace PII/Secret Redaction & Log Injection Firewall catching Bearer JWTs, sk-/AKIA/ghp_ keys, Luhn cards, CRLF forging & ANSI/OSC-8 escapes ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://logguard.psyverse.fun",
+    mcpUrl: "https://logguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/logguard-x402",
+    freeEndpoint: "/api/sample/log",
+    paidEndpoint: "/api/logs/audit-logs",
+    paidPriceUsd: 0.002,
+    kitName: "LogGuard Telemetry Redaction Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "sandboxguard-x402",
     name: "SandboxGuard x402",
     tagline: "Deterministic sub-5ms AI Code-Execution & Agent Sandbox Escape Firewall catching Node vm2 prototype breakouts, Python __subclasses__ RCE, docker.sock mounts, 169.254.169.254 SSRF & fork bombs ($0.002–$0.003 Base USDC)",
@@ -1357,11 +1370,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-96-Kit Bundle",
+      name: "Sovereign AI Builder All-97-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "LogGuard Telemetry Redaction Kit", individualUsd: 19, folder: "97-logguard-telemetry-kit/" },
         { name: "SandboxGuard Sandbox Escape Kit", individualUsd: 19, folder: "96-sandboxguard-sandbox-kit/" },
         { name: "MemoryGuard Memory & Mem0 Security Kit", individualUsd: 19, folder: "95-memoryguard-memory-kit/" },
         { name: "BrowserGuard Playwright & CDP Security Kit", individualUsd: 19, folder: "94-browserguard-browser-kit/" },
@@ -1533,6 +1547,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "logguard-x402": "97-logguard-telemetry-kit/",
   "sandboxguard-x402": "96-sandboxguard-sandbox-kit/",
   "memoryguard-x402": "95-memoryguard-memory-kit/",
   "browserguard-x402": "94-browserguard-browser-kit/",

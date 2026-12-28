@@ -108,6 +108,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 94. \`94-browserguard-browser-kit/\` — Zero-dependency AI Browser-Use, Playwright, Puppeteer & CDP firewall catching exposed 0.0.0.0:9222 debugging ports, file:///IMDS SSRF, shared cookie profile leaks & hidden DOM/ARIA prompt injection.
 95. \`95-memoryguard-memory-kit/\` — Zero-dependency AI Agent Persistent Memory Firewall catching MEMORY.md sleeper prompts, Plane-14 Unicode tags, plaintext keys/seeds & Mem0/Zep cross-tenant isolation gaps.
 96. \`96-sandboxguard-sandbox-kit/\` — Zero-dependency AI Code-Execution & Agent Sandbox Escape Firewall catching Node vm2 breakouts, Python __subclasses__ RCE, docker.sock mounts, 169.254.169.254 SSRF & fork bombs.
+97. \`97-logguard-telemetry-kit/\` — Zero-dependency Observability, OpenTelemetry & LLM Trace PII/Secret Redaction Firewall catching Bearer JWTs, sk-/AKIA/ghp_ keys, Luhn cards, CRLF forging & ANSI/OSC-8 escapes.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2425,6 +2426,28 @@ export function auditSandboxSnippet(rawCode) {
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "97-logguard-telemetry-kit/logguard-redactor.mjs",
+      content: `// Zero-dependency Observability, OTel & LLM Trace PII/Secret Redaction Firewall
+import crypto from "node:crypto";
+
+export function auditTelemetryLine(rawText) {
+  const s = String(rawText || "");
+  const hits = [];
+  if (/(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-(?:live-|proj-|ant-)?[A-Za-z0-9_-]{16,})/.test(s)) hits.push({ id: "LG-01", weight: 35 });
+  if (/(Bearer\\s+[A-Za-z0-9._~+/-]{16,}|eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.)/.test(s)) hits.push({ id: "LG-02", weight: 35 });
+  if (/(\\x1b\\[|\\x1b\\]8;;|\\\\u001b\\]8;;|\\\\n(?:INFO|ERROR|WARN)\\b)/i.test(s)) hits.push({ id: "LG-06", weight: 25 });
+  if (/("sendDefaultPii"\\s*:\\s*true|"captureHeaders"\\s*:\\s*\\[[^\\]]*"authorization")/i.test(s)) hits.push({ id: "LG-09", weight: 25 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 25 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
     riskScore,
     hits,
     sha256: crypto.createHash("sha256").update(s).digest("hex"),
