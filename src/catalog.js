@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "ragguard-x402",
+    name: "RAGGuard x402",
+    tagline: "Deterministic sub-5ms RAG, Vector DB & Knowledge-Base Ingestion Security Firewall catching missing Pinecone/Qdrant/pgvector tenant isolation, hidden CSS/zero-width prompt injection & pre-embedding PII ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://ragguard.psyverse.fun",
+    mcpUrl: "https://ragguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/ragguard-x402",
+    freeEndpoint: "/api/sample/pipeline",
+    paidEndpoint: "/api/rag/audit-pipeline",
+    paidPriceUsd: 0.002,
+    kitName: "RAGGuard RAG & Vector Isolation Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "graphguard-x402",
     name: "GraphGuard x402",
     tagline: "Deterministic sub-5ms GraphQL, Apollo & Yoga security firewall catching circular query-depth DoS, alias/batch amplification, production introspection & unguarded admin mutations ($0.002–$0.003 Base USDC)",
@@ -1292,11 +1305,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-91-Kit Bundle",
+      name: "Sovereign AI Builder All-92-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "RAGGuard RAG & Vector Isolation Kit", individualUsd: 19, folder: "92-ragguard-rag-kit/" },
         { name: "GraphGuard GraphQL & BOLA Kit", individualUsd: 19, folder: "91-graphguard-graphql-kit/" },
         { name: "SpendGuard Wallet & x402 Policy Kit", individualUsd: 19, folder: "90-spendguard-wallet-kit/" },
         { name: "EdgeGuard Proxy & CORS/CSP Kit", individualUsd: 19, folder: "89-edgeguard-proxy-kit/" },
@@ -1463,6 +1477,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "ragguard-x402": "92-ragguard-rag-kit/",
   "graphguard-x402": "91-graphguard-graphql-kit/",
   "spendguard-x402": "90-spendguard-wallet-kit/",
   "edgeguard-x402": "89-edgeguard-proxy-kit/",

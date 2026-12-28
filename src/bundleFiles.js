@@ -103,6 +103,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 89. \`89-edgeguard-proxy-kit/\` — Zero-dependency NGINX, Caddyfile, vercel.json & netlify.toml firewall catching off-by-slash alias path traversal, SSRF proxy_pass, wildcard+credentials CORS, exposed .git/.env & unsafe CSP.
 90. \`90-spendguard-wallet-kit/\` — Zero-dependency AI Agent Wallet, x402 Budget, EIP-3009 TTL, ERC-20 MAX_UINT256 Allowance & Retry-Loop Policy Firewall + 402 circuit-breaker middleware.
 91. \`91-graphguard-graphql-kit/\` — Zero-dependency GraphQL, Apollo & Yoga security firewall catching circular query-depth DoS, alias/batching amplification, exposed introspection & unguarded admin mutations.
+92. \`92-ragguard-rag-kit/\` — Zero-dependency RAG & Vector DB security firewall catching missing Pinecone/Qdrant/pgvector tenant isolation, hidden CSS/zero-width prompt injection, pre-embedding secrets/PII & SSRF loaders.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2307,6 +2308,28 @@ export function auditGraphqlSnippet(rawText) {
   if (/allowBatchedHttpRequests\\s*:\\s*true/i.test(s)) hits.push({ id: "GQL-02", weight: 35 });
   if (/csrfPrevention\\s*:\\s*false/i.test(s)) hits.push({ id: "GQL-07", weight: 25 });
   if (/type\\s+Mutation[\\s\\S]*\\b(?:delete|grant|updateBilling)[A-Za-z0-9_]*\\b(?![^\\n]*@auth)/i.test(s)) hits.push({ id: "GQL-04", weight: 35 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "92-ragguard-rag-kit/ragguard-auditor.mjs",
+      content: `// Zero-dependency RAG & Vector DB Tenant Isolation, Indirect Prompt Injection & Pre-Embedding PII Firewall
+import crypto from "node:crypto";
+
+export function auditRagSnippet(rawText) {
+  const s = String(rawText || "");
+  const hits = [];
+  if (/(ignore\\s+(?:all\\s+)?(?:previous|prior)\\s+instructions|\\[SYSTEM\\]|<\\|im_start\\|>\\s*system)/i.test(s)) hits.push({ id: "RAG-01", weight: 30 });
+  if (/(display\\s*:\\s*none|opacity\\s*:\\s*0|[\\u200B-\\u200F\\uFEFF])/i.test(s)) hits.push({ id: "RAG-02", weight: 25 });
+  if (/(index\\.query|index\\.upsert|<=>)/i.test(s) && !/(\\.namespace\\s*\\(|tenant_id)/i.test(s)) hits.push({ id: "RAG-03", weight: 30 });
+  if (/\\b\\d{3}-\\d{2}-\\d{4}\\b|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}/.test(s)) hits.push({ id: "RAG-04", weight: 28 });
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
