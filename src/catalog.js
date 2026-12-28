@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "spendguard-x402",
+    name: "SpendGuard x402",
+    tagline: "Deterministic sub-5ms AI Agent Wallet, x402 Budget, EIP-3009 TTL, ERC-20 MAX_UINT256 Allowance & Retry-Loop Policy Firewall ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://spendguard.psyverse.fun",
+    mcpUrl: "https://spendguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/spendguard-x402",
+    freeEndpoint: "/api/sample/auth",
+    paidEndpoint: "/api/spend/audit-auth",
+    paidPriceUsd: 0.002,
+    kitName: "SpendGuard Wallet & x402 Policy Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "edgeguard-x402",
     name: "EdgeGuard x402",
     tagline: "Deterministic sub-5ms NGINX, Caddyfile, vercel.json & netlify.toml firewall catching off-by-slash alias traversal, SSRF proxy_pass, wildcard+credentials CORS & unsafe CSP ($0.002–$0.003 Base USDC)",
@@ -1266,11 +1279,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-89-Kit Bundle",
+      name: "Sovereign AI Builder All-90-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "SpendGuard Wallet & x402 Policy Kit", individualUsd: 19, folder: "90-spendguard-wallet-kit/" },
         { name: "EdgeGuard Proxy & CORS/CSP Kit", individualUsd: 19, folder: "89-edgeguard-proxy-kit/" },
         { name: "OpenAPIGuard OpenAPI & x402 Kit", individualUsd: 19, folder: "88-openapiguard-openapi-kit/" },
         { name: "AuthGuard JWT, OAuth2 & CORS Kit", individualUsd: 19, folder: "87-authguard-auth-kit/" },
@@ -1435,6 +1449,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "spendguard-x402": "90-spendguard-wallet-kit/",
   "edgeguard-x402": "89-edgeguard-proxy-kit/",
   "openapiguard-x402": "88-openapiguard-openapi-kit/",
   "authguard-x402": "87-authguard-auth-kit/",

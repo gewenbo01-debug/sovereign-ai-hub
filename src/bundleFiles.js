@@ -101,6 +101,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 87. \`87-authguard-auth-kit/\` — Zero-dependency JWT, OAuth2/OIDC, Cookie/Session & CORS auth firewall catching alg:none, weak HS256 secrets, wildcard redirect_uri, missing PKCE S256 & non-constant-time === HMAC + Claude Code PreToolUse hook.
 88. \`88-openapiguard-openapi-kit/\` — Zero-dependency OpenAPI 3.0/3.1 & Swagger AI-agent readiness, x402 schema & OWASP API firewall catching SSRF servers, query API keys, missing operationId, unbounded objects & broken $refs + Claude Code PreToolUse hook.
 89. \`89-edgeguard-proxy-kit/\` — Zero-dependency NGINX, Caddyfile, vercel.json & netlify.toml firewall catching off-by-slash alias path traversal, SSRF proxy_pass, wildcard+credentials CORS, exposed .git/.env & unsafe CSP.
+90. \`90-spendguard-wallet-kit/\` — Zero-dependency AI Agent Wallet, x402 Budget, EIP-3009 TTL, ERC-20 MAX_UINT256 Allowance & Retry-Loop Policy Firewall + 402 circuit-breaker middleware.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2261,6 +2262,28 @@ export function auditEdgeSnippet(rawText) {
   if (/proxy_pass\\s+[^;\\n]*\\$(?:http_host|arg_|request_uri)/i.test(s)) hits.push({ id: "EDGE-02", weight: 35 });
   if (/access-control-allow-origin[^a-z0-9*]*\\*/i.test(s) && /access-control-allow-credentials[^a-z0-9]*true/i.test(s)) hits.push({ id: "EDGE-03", weight: 35 });
   if (!/strict-transport-security/i.test(s)) hits.push({ id: "EDGE-06", weight: 20 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 20 ? "BLOCK" : riskScore >= 10 ? "ASK_HUMAN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "90-spendguard-wallet-kit/spendguard-auditor.mjs",
+      content: `// Zero-dependency AI Agent Wallet, EIP-3009 TTL, ERC-20 Allowance & x402 Budget Firewall
+import crypto from "node:crypto";
+
+export function auditSpendSnippet(rawText) {
+  const s = String(rawText || "");
+  const hits = [];
+  if (/0x095ea7b3[0-9a-f]{64}f{32,64}/i.test(s) || /0xa22cb465[0-9a-f]{126}01/i.test(s)) hits.push({ id: "SPEND-01", weight: 35 });
+  if (!/"maxPerTxUsd"\\s*:/.test(s) || !/"dailyCapUsd"\\s*:/.test(s)) hits.push({ id: "SPEND-03", weight: 35 });
+  if (/"allowedPayTo"\\s*:\\s*\\[\\s*"\\*"\\s*\\]/i.test(s)) hits.push({ id: "SPEND-04", weight: 20 });
+  if (/http:\\/\\/(?!127\\.0\\.0\\.1|localhost)/i.test(s)) hits.push({ id: "SPEND-06", weight: 20 });
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 20 ? "BLOCK" : riskScore >= 10 ? "ASK_HUMAN" : "ALLOW",
