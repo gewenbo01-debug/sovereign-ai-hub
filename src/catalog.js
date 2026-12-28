@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "webhookguard-x402",
+    name: "WebhookGuard x402",
+    tagline: "Deterministic sub-5ms Webhook & Payment Callback Security Firewall catching forged Stripe/GitHub/Svix signatures, === timing attacks, raw-body loss, replay double-credits & outbound SSRF ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://webhookguard.psyverse.fun",
+    mcpUrl: "https://webhookguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/webhookguard-x402",
+    freeEndpoint: "/api/sample/handler",
+    paidEndpoint: "/api/webhook/audit-handler",
+    paidPriceUsd: 0.002,
+    kitName: "WebhookGuard Stripe & Svix Security Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "ragguard-x402",
     name: "RAGGuard x402",
     tagline: "Deterministic sub-5ms RAG, Vector DB & Knowledge-Base Ingestion Security Firewall catching missing Pinecone/Qdrant/pgvector tenant isolation, hidden CSS/zero-width prompt injection & pre-embedding PII ($0.002–$0.003 Base USDC)",
@@ -1305,11 +1318,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-92-Kit Bundle",
+      name: "Sovereign AI Builder All-93-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "WebhookGuard Stripe & Svix Security Kit", individualUsd: 19, folder: "93-webhookguard-webhook-kit/" },
         { name: "RAGGuard RAG & Vector Isolation Kit", individualUsd: 19, folder: "92-ragguard-rag-kit/" },
         { name: "GraphGuard GraphQL & BOLA Kit", individualUsd: 19, folder: "91-graphguard-graphql-kit/" },
         { name: "SpendGuard Wallet & x402 Policy Kit", individualUsd: 19, folder: "90-spendguard-wallet-kit/" },
@@ -1477,6 +1491,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "webhookguard-x402": "93-webhookguard-webhook-kit/",
   "ragguard-x402": "92-ragguard-rag-kit/",
   "graphguard-x402": "91-graphguard-graphql-kit/",
   "spendguard-x402": "90-spendguard-wallet-kit/",

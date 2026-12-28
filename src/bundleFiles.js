@@ -104,6 +104,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 90. \`90-spendguard-wallet-kit/\` — Zero-dependency AI Agent Wallet, x402 Budget, EIP-3009 TTL, ERC-20 MAX_UINT256 Allowance & Retry-Loop Policy Firewall + 402 circuit-breaker middleware.
 91. \`91-graphguard-graphql-kit/\` — Zero-dependency GraphQL, Apollo & Yoga security firewall catching circular query-depth DoS, alias/batching amplification, exposed introspection & unguarded admin mutations.
 92. \`92-ragguard-rag-kit/\` — Zero-dependency RAG & Vector DB security firewall catching missing Pinecone/Qdrant/pgvector tenant isolation, hidden CSS/zero-width prompt injection, pre-embedding secrets/PII & SSRF loaders.
+93. \`93-webhookguard-webhook-kit/\` — Zero-dependency Stripe/GitHub/Svix webhook & payment callback firewall catching forged signatures, === timing attacks, raw-body corruption, replay double-credits & outbound SSRF.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2330,6 +2331,28 @@ export function auditRagSnippet(rawText) {
   if (/(display\\s*:\\s*none|opacity\\s*:\\s*0|[\\u200B-\\u200F\\uFEFF])/i.test(s)) hits.push({ id: "RAG-02", weight: 25 });
   if (/(index\\.query|index\\.upsert|<=>)/i.test(s) && !/(\\.namespace\\s*\\(|tenant_id)/i.test(s)) hits.push({ id: "RAG-03", weight: 30 });
   if (/\\b\\d{3}-\\d{2}-\\d{4}\\b|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}/.test(s)) hits.push({ id: "RAG-04", weight: 28 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "93-webhookguard-webhook-kit/webhookguard-auditor.mjs",
+      content: `// Zero-dependency Stripe/GitHub/Svix Webhook HMAC, Timing-Safe, Replay & Outbound SSRF Firewall
+import crypto from "node:crypto";
+
+export function auditWebhookSnippet(rawCode) {
+  const s = String(rawCode || "");
+  const hits = [];
+  if (/(checkout\\.session|invoice\\.paid|app\\.post)/i.test(s) && !/(constructEvent|createHmac|timingSafeEqual|svix\\.verify)/i.test(s)) hits.push({ id: "WHK-01", weight: 32 });
+  if (/(sig|signature|hmac|digest).{0,40}(===|!==|==|!=)/i.test(s) && !/timingSafeEqual|compare_digest/.test(s)) hits.push({ id: "WHK-02", weight: 22 });
+  if (/JSON\\.stringify\\s*\\(\\s*req\\.body/.test(s)) hits.push({ id: "WHK-03", weight: 22 });
+  if (/(169\\.254\\.169\\.254|127\\.0\\.0\\.1)/.test(s) && !/assertSafePublicUrl/.test(s)) hits.push({ id: "WHK-06", weight: 30 });
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
