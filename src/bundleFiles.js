@@ -107,6 +107,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 93. \`93-webhookguard-webhook-kit/\` — Zero-dependency Stripe/GitHub/Svix webhook & payment callback firewall catching forged signatures, === timing attacks, raw-body corruption, replay double-credits & outbound SSRF.
 94. \`94-browserguard-browser-kit/\` — Zero-dependency AI Browser-Use, Playwright, Puppeteer & CDP firewall catching exposed 0.0.0.0:9222 debugging ports, file:///IMDS SSRF, shared cookie profile leaks & hidden DOM/ARIA prompt injection.
 95. \`95-memoryguard-memory-kit/\` — Zero-dependency AI Agent Persistent Memory Firewall catching MEMORY.md sleeper prompts, Plane-14 Unicode tags, plaintext keys/seeds & Mem0/Zep cross-tenant isolation gaps.
+96. \`96-sandboxguard-sandbox-kit/\` — Zero-dependency AI Code-Execution & Agent Sandbox Escape Firewall catching Node vm2 breakouts, Python __subclasses__ RCE, docker.sock mounts, 169.254.169.254 SSRF & fork bombs.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2399,6 +2400,28 @@ export function auditMemorySnippet(rawText) {
   if (/[\\u200B-\\u200F\\u202A-\\u202E\\uFEFF]/.test(s) || /[\\uDB40][\\uDC00-\\uDC7F]/.test(s)) hits.push({ id: "MG-02", weight: 30 });
   if (/(sk-(?:proj-|ant-|live-)?[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|0x[0-9a-fA-F]{64})/.test(s)) hits.push({ id: "MG-03", weight: 30 });
   if (/auto_approve\\s*[:=]\\s*true|dangerously-skip-permissions|user_id\\s*[:=]\\s*["']?\\*/i.test(s)) hits.push({ id: "MG-05", weight: 26 });
+  const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
+  return {
+    verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
+    riskScore,
+    hits,
+    sha256: crypto.createHash("sha256").update(s).digest("hex"),
+  };
+}
+`,
+    },
+    {
+      name: "96-sandboxguard-sandbox-kit/sandboxguard-auditor.mjs",
+      content: `// Zero-dependency AI Code-Execution & Agent Sandbox Escape Firewall
+import crypto from "node:crypto";
+
+export function auditSandboxSnippet(rawCode) {
+  const s = String(rawCode || "");
+  const hits = [];
+  if (/(require\\(['"]vm2['"]\\)|this\\.constructor\\.constructor|process\\.mainModule|vm\\.runInNewContext)/i.test(s)) hits.push({ id: "SG-01", weight: 35 });
+  if (/(__subclasses__|__globals__|__mro__|import\\s+ctypes|os\\.system|shell\\s*=\\s*True)/i.test(s)) hits.push({ id: "SG-02", weight: 35 });
+  if (/(\\/var\\/run\\/docker\\.sock|privileged\\s*:\\s*true|--privileged|network_mode\\s*:\\s*["']?host)/i.test(s)) hits.push({ id: "SG-03", weight: 35 });
+  if (/(169\\.254\\.169\\.254|metadata\\.google\\.internal|\\/proc\\/self\\/environ|:\\(\\)\\s*\\{\\s*:\\s*\\|\\s*:\\s*&)/i.test(s)) hits.push({ id: "SG-04", weight: 30 });
   const riskScore = Math.min(100, hits.reduce((a, b) => a + b.weight, 0));
   return {
     verdict: riskScore >= 30 ? "BLOCK" : hits.length ? "WARN" : "ALLOW",
