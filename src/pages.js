@@ -326,6 +326,7 @@ export function renderHomePage(baseUrl) {
 
 export function renderGuidePage(guide, baseUrl) {
   const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
+  const canonicalUrl = `https://sovereign-ai.psyverse.fun/guides/${guide.slug}`;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -335,7 +336,24 @@ export function renderGuidePage(guide, baseUrl) {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: guide.title,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Any",
+    url: canonicalUrl,
+    description: guide.description,
+    offers: [
+      { "@type": "Offer", name: "Top-5 Starter Pack", price: String(PRICING.starterBundleUsd), priceCurrency: "USD" },
+      { "@type": "Offer", name: `All-${kitCount}-Kit Bundle`, price: String(PRICING.bundleUsd), priceCurrency: "USD" },
+    ],
+  };
 
+  const pitfallsHtml = (guide.pitfalls || []).map((p) => `<li>${esc(p)}</li>`).join("");
+  const tableRowsHtml = (guide.comparisonRows || [])
+    .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
+    .join("");
   const faqHtml = guide.faqs
     .map((f) => `<div class="panel"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`)
     .join("");
@@ -347,19 +365,26 @@ export function renderGuidePage(guide, baseUrl) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(guide.title)} | ${esc(SERVICE_NAME)}</title>
   <meta name="description" content="${esc(guide.description)}" />
-  <link rel="canonical" href="https://sovereign-ai.psyverse.fun/guides/${esc(guide.slug)}" />
+  <meta name="keywords" content="${esc((guide.keywords || []).join(", "))}" />
+  <link rel="canonical" href="${esc(canonicalUrl)}" />
   <meta property="og:site_name" content="Psyverse" />
   <meta property="og:image" content="https://sovereign-ai.psyverse.fun/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://sovereign-ai.psyverse.fun/og.png" />
+  <script type="application/ld+json">${JSON.stringify(pageSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.65; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 52px 20px 64px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 52px 20px 64px; }
     .panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; margin: 16px 0; }
     a { color: #38bdf8; }
-    .btn { display: inline-block; background: #34d399; color: #052e16; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+    .btn { display: inline-block; background: #34d399; color: #052e16; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; margin-right: 8px; margin-top: 8px; border: none; cursor: pointer; }
+    .btn-sec { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid #1e293b; padding: 10px; text-align: left; }
+    th { background: #0b1120; color: #38bdf8; }
+    input { padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0b1120; color: #f8fafc; width: 220px; margin-right: 8px; }
   </style>
 </head>
 <body>
@@ -367,13 +392,44 @@ export function renderGuidePage(guide, baseUrl) {
     <p><a href="/">← Back to ${esc(SERVICE_NAME)}</a></p>
     <h1>${esc(guide.title)}</h1>
     <p>${esc(guide.description)}</p>
+    <div class="panel">
+      <h2>Common Margin Leaks &amp; Production Pitfalls</h2>
+      <ul>${pitfallsHtml}</ul>
+    </div>
+    <div class="panel">
+      <h2>Side-by-Side Architecture &amp; Cost Comparison</h2>
+      <table>
+        <thead><tr><th>Approach / Tool</th><th>Cost / Overhead</th><th>Core Mechanism</th><th>Best Fit</th></tr></thead>
+        <tbody>${tableRowsHtml}</tbody>
+      </table>
+      <p><strong>Honest Trade-Off:</strong> ${esc(guide.tradeoffNote || "")}</p>
+    </div>
+    <div class="panel">
+      <h2>Interactive Monthly Savings Estimator</h2>
+      <label for="guideInput">${esc(guide.calcLabel || "Monthly Volume")}</label>
+      <div style="margin-top:8px;">
+        <input id="guideInput" type="number" min="1" value="${Number(guide.calcDefault || 100)}" oninput="calcGuideSavings()" />
+        <button class="btn" type="button" onclick="calcGuideSavings()">Calculate Savings</button>
+      </div>
+      <p id="guideOut" style="margin-top:10px;color:#34d399;font-weight:600;"></p>
+    </div>
     ${faqHtml}
     <div class="panel">
       <h3>Ready to eliminate the leakage in 15 minutes?</h3>
-      <p>Get all ${kitCount} production kits across ${LIVE_SUITE.length} live x402 &amp; MCP services for $${PRICING.bundleUsd} (individual total $${PRICING.individualTotalUsd.toLocaleString("en-US")}, saving $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}).</p>
-      <a class="btn" href="/#bundle-checkout">Get the $${PRICING.bundleUsd} All-${kitCount}-Kit Bundle</a>
+      <p>Start with the <strong>$${PRICING.starterBundleUsd} Top-5 Starter Pack</strong> ($${PRICING.starterBundleIndividualUsd} value, saving $${PRICING.starterBundleSavingsUsd}) or unlock all ${kitCount} production kits across ${LIVE_SUITE.length} live x402 &amp; MCP services for <strong>$${PRICING.bundleUsd}</strong> (saving $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}).</p>
+      <a class="btn" href="${esc(PAYPAL_STARTER_URL)}" target="_blank" rel="noopener">Start Small: $${PRICING.starterBundleUsd} Top-5 Starter (PayPal)</a>
+      <a class="btn btn-sec" href="/#bundle-checkout">Unlock All ${kitCount} Kits ($${PRICING.bundleUsd} USDC / PayPal)</a>
     </div>
   </div>
+  <script>
+    function calcGuideSavings() {
+      var val = Math.max(1, Number(document.getElementById('guideInput').value || 0));
+      var rate = ${Number(guide.calcRatePct || 10)};
+      var monthly = Math.round(val * rate * 100) / 100;
+      document.getElementById('guideOut').textContent = 'Estimated monthly savings / time recovered: $' + monthly.toLocaleString('en-US') + ' / mo (Payback on $9 Starter Pack: < 1 day).';
+    }
+    calcGuideSavings();
+  </script>
 </body>
 </html>`;
 }
