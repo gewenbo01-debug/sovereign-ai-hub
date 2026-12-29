@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "quotamint-x402",
+    name: "QuotaMint x402",
+    tagline: "Zero-DB Ed25519-signed API capability keys (QM1), stateless edge rate-limit & LLM USD budget metering, Unkey/Stigg TCO & 10-rule CI gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://quotamint.psyverse.fun",
+    mcpUrl: "https://quotamint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/quotamint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/quota/audit",
+    paidPriceUsd: 0.002,
+    kitName: "QuotaMint Stateless Metering Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "auditmint-x402",
     name: "AuditMint x402",
     tagline: "Zero-DB tamper-evident SHA-256 hash-chained & Ed25519-signed SOC2/AI-agent audit ledger, Merkle verifier, WorkOS TCO calculator & 10-rule CI gate ($0.002–$0.003 Base USDC)",
@@ -1461,11 +1474,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-104-Kit Bundle",
+      name: "Sovereign AI Builder All-105-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "QuotaMint Stateless Metering Kit", individualUsd: 19, folder: "105-quotamint-metering-kit/" },
         { name: "AuditMint SOC2 Compliance Ledger Kit", individualUsd: 19, folder: "104-auditmint-compliance-kit/" },
         { name: "FlagMint Rollout & Signed Flag Kit", individualUsd: 19, folder: "103-flagmint-rollout-kit/" },
         { name: "LicenseMint Ed25519 Licensing Kit", individualUsd: 19, folder: "102-licensemint-licensing-kit/" },
@@ -1645,6 +1659,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "quotamint-x402": "105-quotamint-metering-kit/",
   "auditmint-x402": "104-auditmint-compliance-kit/",
   "flagmint-x402": "103-flagmint-rollout-kit/",
   "licensemint-x402": "102-licensemint-licensing-kit/",

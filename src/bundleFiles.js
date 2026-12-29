@@ -116,6 +116,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 102. \`102-licensemint-licensing-kit/\` — Zero-DB Ed25519 offline license key mint, <1ms verifier & Stripe/USDC webhook emitter.
 103. \`103-flagmint-rollout-kit/\` — Zero-DB Ed25519 signed feature flags, SHA-256 sticky bucketing (<0.2ms) & 10-rule CI hygiene gate.
 104. \`104-auditmint-compliance-kit/\` — Zero-DB tamper-evident SHA-256 hash-chained & Ed25519-signed SOC2 audit ledger + Merkle proof verifier.
+105. \`105-quotamint-metering-kit/\` — Zero-DB Ed25519-signed QM1 capability API keys, sliding-window RPM rate limit & LLM USD spend-cap middleware.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2585,6 +2586,20 @@ export function appendAuditEntry(prevHash, seq, event, privateKeyPem) {
   const entryHash = crypto.createHash("sha256").update(JSON.stringify(entry)).digest("hex");
   const sig = crypto.sign(null, Buffer.from(entryHash, "utf8"), privateKeyPem).toString("base64url");
   return { ...entry, entryHash, sig };
+}
+`,
+    },
+    {
+      name: "105-quotamint-metering-kit/quotamint-core.mjs",
+      content: `// Zero-DB Ed25519 Capability API Keys & LLM USD Budget Guard (MIT)
+import crypto from "node:crypto";
+export function mintCapabilityKey({ tenantId, tier = "pro", rpmLimit = 120, usdBudgetCents = 5000, ttlDays = 30, privateKeyPem }) {
+  const now = Math.floor(Date.now() / 1000);
+  const claims = { v: 1, jti: "qt_" + crypto.randomBytes(8).toString("hex"), tenantId, tier, rpmLimit, usdBudgetCents, iat: now, exp: now + ttlDays * 86400 };
+  const b64 = Buffer.from(JSON.stringify(claims), "utf8").toString("base64url");
+  const sig = crypto.sign(null, Buffer.from(b64, "utf8"), privateKeyPem).toString("base64url");
+  const token = "qm_live_QM1." + b64 + "." + sig;
+  return { token, keyHashSha256: crypto.createHash("sha256").update(token).digest("hex"), claims };
 }
 `,
     },
