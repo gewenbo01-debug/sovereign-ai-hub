@@ -113,6 +113,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 99. \`99-diffguard-pr-kit/\` — Zero-dependency Git Diff, AI Coding Agent Patch & PR Security Firewall catching leaked .env/API keys, DROP TABLE, TLS/CORS downgrades, test.skip tampering & lockfile hijacks.
 100. \`100-evalgate-regression-kit/\` — Zero-dependency AI Output, JSON Schema, Slopsquatting & Cross-Model Migration Regression Gate catching broken JSON, hallucinated packages, fake CVEs & prompt leaks.
 101. \`101-envguard-secret-kit/\` — Zero-dependency .env, NEXT_PUBLIC_/VITE_ Client-Bundle Secret Leak, Fallback Key, .gitignore & Dockerfile ARG Firewall + boot validator.
+102. \`102-licensemint-licensing-kit/\` — Zero-DB Ed25519 offline license key mint, <1ms verifier & Stripe/USDC webhook emitter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2542,6 +2543,23 @@ export function auditEnvSecrets({ envText = "", exampleEnvText = "", sourceText 
     findings.push({ rule: "ENV-01", detail: "Live key in template or source" });
   }
   return { ok: findings.length === 0, verdict: findings.length ? "BLOCK" : "ALLOW", findings };
+}
+`,
+    },
+    {
+      name: "102-licensemint-licensing-kit/licensemint-ed25519.mjs",
+      content: `// Zero-DB Ed25519 Offline License Key Mint & <1ms Verifier (MIT)
+import crypto from "node:crypto";
+export function mintAndVerifyDemo(productId = "my-cli", sub = "buyer@acme.dev") {
+  const { privateKey, publicKey } = crypto.generateKeyPairSync("ed25519", {
+    privateKeyEncoding: { type: "pkcs8", format: "pem" },
+    publicKeyEncoding: { type: "spki", format: "pem" },
+  });
+  const now = Math.floor(Date.now() / 1000);
+  const payload = Buffer.from(JSON.stringify({ v: 1, productId, sub, maxSeats: 3, nbf: now - 30, exp: now + 31536000, jti: "lic_" + crypto.randomBytes(8).toString("hex") }));
+  const sig = crypto.sign(null, payload, privateKey);
+  const ok = crypto.verify(null, payload, publicKey, sig);
+  return { ok, token: "LM1." + payload.toString("base64url") + "." + sig.toString("base64url"), publicKey };
 }
 `,
     },

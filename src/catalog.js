@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "licensemint-x402",
+    name: "LicenseMint x402",
+    tagline: "Zero-DB Ed25519 offline-verifiable license key engine, Gumroad/Keygen fee calculator & 10-rule licensing security firewall ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://licensemint.psyverse.fun",
+    mcpUrl: "https://licensemint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/licensemint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/license/audit",
+    paidPriceUsd: 0.002,
+    kitName: "LicenseMint Ed25519 Licensing Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "envguard-x402",
     name: "EnvGuard x402",
     tagline: "Deterministic sub-5ms .env, NEXT_PUBLIC_/VITE_ Client-Bundle Secret Leak, Fallback Key, .gitignore, Dockerfile ARG & Env-Schema Drift Firewall ($0.002–$0.003 Base USDC)",
@@ -1422,11 +1435,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-101-Kit Bundle",
+      name: "Sovereign AI Builder All-102-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "LicenseMint Ed25519 Licensing Kit", individualUsd: 19, folder: "102-licensemint-licensing-kit/" },
         { name: "EnvGuard Secret & Drift Kit", individualUsd: 19, folder: "101-envguard-secret-kit/" },
         { name: "EvalGate AI Output & Migration Kit", individualUsd: 19, folder: "100-evalgate-regression-kit/" },
         { name: "DiffGuard Git Diff & PR Kit", individualUsd: 19, folder: "99-diffguard-pr-kit/" },
@@ -1603,6 +1617,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "licensemint-x402": "102-licensemint-licensing-kit/",
   "envguard-x402": "101-envguard-secret-kit/",
   "evalgate-x402": "100-evalgate-regression-kit/",
   "diffguard-x402": "99-diffguard-pr-kit/",
