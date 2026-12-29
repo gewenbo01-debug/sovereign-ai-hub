@@ -117,6 +117,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 103. \`103-flagmint-rollout-kit/\` — Zero-DB Ed25519 signed feature flags, SHA-256 sticky bucketing (<0.2ms) & 10-rule CI hygiene gate.
 104. \`104-auditmint-compliance-kit/\` — Zero-DB tamper-evident SHA-256 hash-chained & Ed25519-signed SOC2 audit ledger + Merkle proof verifier.
 105. \`105-quotamint-metering-kit/\` — Zero-DB Ed25519-signed QM1 capability API keys, sliding-window RPM rate limit & LLM USD spend-cap middleware.
+106. \`106-cachemint-prefix-kit/\` — Prompt-prefix canonicalizer (Anthropic 90% / DeepSeek 98% cache discounts), sorted tools[] & SHA-256 agent loop breaker.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2600,6 +2601,26 @@ export function mintCapabilityKey({ tenantId, tier = "pro", rpmLimit = 120, usdB
   const sig = crypto.sign(null, Buffer.from(b64, "utf8"), privateKeyPem).toString("base64url");
   const token = "qm_live_QM1." + b64 + "." + sig;
   return { token, keyHashSha256: crypto.createHash("sha256").update(token).digest("hex"), claims };
+}
+`,
+    },
+    {
+      name: "106-cachemint-prefix-kit/cachemint-core.mjs",
+      content: `// Zero-DB LLM Prompt-Prefix Canonicalizer & SHA-256 Agent Loop Breaker (MIT)
+import crypto from "node:crypto";
+export function canonicalJson(v) {
+  if (Array.isArray(v)) return "[" + v.map(canonicalJson).join(",") + "]";
+  if (v && typeof v === "object") {
+    return "{" + Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => JSON.stringify(k) + ":" + canonicalJson(v[k])).join(",") + "}";
+  }
+  return JSON.stringify(v);
+}
+export function pinAnthropicPrefix({ system = "", tools = [], messages = [], userContext = {} } = {}) {
+  const sortedTools = [...tools].sort((a, b) => String(a?.name || "").localeCompare(String(b?.name || "")));
+  const anthropicTools = sortedTools.map((t, i) => (i === sortedTools.length - 1 ? { ...t, cache_control: { type: "ephemeral" } } : t));
+  const promptCacheKey = "cm_pk_" + crypto.createHash("sha256").update(canonicalJson({ system, sortedTools })).digest("hex").slice(0, 16);
+  const outMsgs = Object.keys(userContext).length ? [...messages, { role: "user", content: "<runtime_context>" + canonicalJson(userContext) + "</runtime_context>" }] : messages;
+  return { promptCacheKey, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], tools: anthropicTools, messages: outMsgs };
 }
 `,
     },

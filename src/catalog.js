@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "cachemint-x402",
+    name: "CacheMint x402",
+    tagline: "Deterministic LLM prompt-prefix canonicalizer (Anthropic 90% / OpenAI 75% / DeepSeek 98% cache discounts), SHA-256 agent loop breaker & 10-rule CI gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://cachemint.psyverse.fun",
+    mcpUrl: "https://cachemint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/cachemint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/cache/audit",
+    paidPriceUsd: 0.002,
+    kitName: "CacheMint Prefix & Loop Breaker Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "quotamint-x402",
     name: "QuotaMint x402",
     tagline: "Zero-DB Ed25519-signed API capability keys (QM1), stateless edge rate-limit & LLM USD budget metering, Unkey/Stigg TCO & 10-rule CI gate ($0.002–$0.003 Base USDC)",
@@ -1474,11 +1487,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-105-Kit Bundle",
+      name: "Sovereign AI Builder All-106-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "CacheMint Prefix & Loop Breaker Kit", individualUsd: 19, folder: "106-cachemint-prefix-kit/" },
         { name: "QuotaMint Stateless Metering Kit", individualUsd: 19, folder: "105-quotamint-metering-kit/" },
         { name: "AuditMint SOC2 Compliance Ledger Kit", individualUsd: 19, folder: "104-auditmint-compliance-kit/" },
         { name: "FlagMint Rollout & Signed Flag Kit", individualUsd: 19, folder: "103-flagmint-rollout-kit/" },
@@ -1659,6 +1673,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "cachemint-x402": "106-cachemint-prefix-kit/",
   "quotamint-x402": "105-quotamint-metering-kit/",
   "auditmint-x402": "104-auditmint-compliance-kit/",
   "flagmint-x402": "103-flagmint-rollout-kit/",
