@@ -4,6 +4,7 @@ import {
   ENS_NAME,
   GUIDE_PAGES,
   PAYPAL_BUNDLE_URL,
+  PAYPAL_STARTER_URL,
   PAYMENT_PORTAL,
   PAY_TO_ADDRESS,
   PRICING,
@@ -122,8 +123,8 @@ export function renderHomePage(baseUrl) {
           <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier1Desc">Connect all 108 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
-          <strong style="color:#34d399;" data-i18n="tier2Title">2. Single Kit ($19–$29) or All-106 Bundle ($59)</strong>
-          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier2Desc">Instant 5-chain USDC/USDT self-checkout ZIP (106 production kits) or PayPal / WeChat / Alipay.</p>
+          <strong style="color:#34d399;" data-i18n="tier2Title">2. $${PRICING.starterBundleUsd} Top-5 Starter or $${PRICING.bundleUsd} All-106 Bundle</strong>
+          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier2Desc">Try our Top-5 core kits for $${PRICING.starterBundleUsd} ($${PRICING.starterBundleIndividualUsd} value) or all 106 kits for $${PRICING.bundleUsd} via 5-chain USDC/USDT or PayPal.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
           <strong style="color:#fbbf24;" data-i18n="tier3Title">3. 1v1 Architecture Setup ($499 / 2hr)</strong>
@@ -132,6 +133,7 @@ export function renderHomePage(baseUrl) {
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#bundle-checkout">Unlock All 106 Kits ($59 — Save $2,155)</a>
+        <a class="btn btn-secondary" href="${esc(PAYPAL_STARTER_URL)}" target="_blank" rel="noopener">Start Small: Top-5 Starter Pack ($9 · Save $86)</a>
         <a class="btn btn-secondary" href="/api/download-sample">Download Free Sample ZIP (6 Files)</a>
         <a class="btn btn-secondary" href="#mcp-config-builder">Copy Cursor / Claude MCP Config</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
@@ -191,13 +193,21 @@ export function renderHomePage(baseUrl) {
         <pre style="margin-top:10px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
       </details>
       <div class="cta-row" style="margin-bottom:14px;">
-        <a class="btn btn-primary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
+        <a class="btn btn-primary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal (All 106 Kits)</a>
+        <a class="btn btn-secondary" href="${esc(PAYPAL_STARTER_URL)}" target="_blank" rel="noopener">Pay $9 via PayPal (Top-5 Starter Pack: CacheMint + TokenMargin + PayRail + ShipGuard + SkillGuard)</a>
         <a class="btn btn-secondary" href="/api/download-sample">Test Free 6-File Sample ZIP First</a>
         <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
       </div>
       <p style="font-size:13px;"><strong>Verified Live Proof:</strong> Official MCP Registry (${LIVE_SUITE.length} live servers) · PayAPI Market (Base USDC settlement-verified) · 0 external npm deps. PayPal / WeChat / Alipay buyers receive the ZIP link immediately via <code>gewenbo888@gmail.com</code> or <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">psyverse.fun/payment</a>.</p>
-      <p><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.bundleUsd} USDC or USDT</code> on <strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Ethereum</strong>, or <strong>Optimism</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
+      <p><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.starterBundleUsd} USDC/USDT</code> (Top-5 Starter Pack) or <code>$${PRICING.bundleUsd} USDC/USDT</code> (All-106-Kit Bundle) on <strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Ethereum</strong>, or <strong>Optimism</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
       <div class="form-grid">
+        <div>
+          <label for="checkoutTier">Package Tier</label>
+          <select id="checkoutTier">
+            <option value="bundle">$${PRICING.bundleUsd} All-106-Kit Bundle ($${PRICING.individualTotalUsd} value)</option>
+            <option value="starter">$${PRICING.starterBundleUsd} Top-5 Starter Pack (CacheMint + TokenMargin + PayRail + ShipGuard + SkillGuard)</option>
+          </select>
+        </div>
         <div>
           <label for="chain">Network (USDC / USDT)</label>
           <select id="chain">
@@ -267,7 +277,11 @@ export function renderHomePage(baseUrl) {
     async function verifyBundleTx() {
       const el = document.getElementById('verifyResult');
       el.textContent = 'Checking transaction receipt on-chain...';
-      const res = await fetch('/api/verify-bundle-tx', {
+      const tierEl = document.getElementById('checkoutTier');
+      const isStarter = tierEl && tierEl.value === 'starter';
+      const endpoint = isStarter ? '/api/verify-starter-tx' : '/api/verify-bundle-tx';
+      const zipLabel = isStarter ? 'sovereign-ai-top5-starter-v1.0.zip' : 'sovereign-ai-builder-bundle-v1.0.zip';
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -277,7 +291,7 @@ export function renderHomePage(baseUrl) {
       });
       const data = await res.json();
       if (data.ok && data.downloadUrl) {
-        el.innerHTML = 'VERIFIED! Paid: $' + data.paidUsdc + ' ' + (data.tokenSymbol || 'USDC') + ' (' + data.chain + '). <a href="' + data.downloadUrl + '" style="color:#34d399;font-weight:bold;">Download sovereign-ai-builder-bundle-v1.0.zip</a>';
+        el.innerHTML = 'VERIFIED! Paid: $' + data.paidUsdc + ' ' + (data.tokenSymbol || 'USDC') + ' (' + data.chain + '). <a href="' + data.downloadUrl + '" style="color:#34d399;font-weight:bold;">Download ' + zipLabel + '</a>';
       } else {
         el.textContent = JSON.stringify(data, null, 2);
       }
@@ -287,10 +301,10 @@ export function renderHomePage(baseUrl) {
     const ZH_COPY = {
       badge: '${LIVE_SUITE.length} 款在线 x402 + MCP 工具 · ${kitCount} 套生产级零依赖源码 · 零月租平台抽成',
       heroTitle: '别再让 12% 平台抽成与无缓存 AI 死循环每月烧掉 $400+',
-      heroLead: '多数独立 AI 开发者每月在无缓存大模型循环与 Gumroad/Stripe 高手续费上白白损失 $400–$900。经过 29 天 180 轮真实端到端压测，我们把全部 ${LIVE_SUITE.length} 款诊断工具免费开放 MCP/CLI，并将 ${kitCount} 套零依赖生产源码（单买总值 $${PRICING.individualTotalUsd.toLocaleString("en-US")}）打包为 $${PRICING.bundleUsd}（约 ¥399）全家桶。',
+      heroLead: '多数独立 AI 开发者每月在无缓存大模型循环与 Gumroad/Stripe 高手续费上白白损失 $400–$900。经过 29 天 180 轮真实端到端压测，我们把全部 ${LIVE_SUITE.length} 款诊断工具免费开放 MCP/CLI，提供 $9 核心 5 件套体验包（CacheMint+TokenMargin+PayRail+ShipGuard+SkillGuard）及 $${PRICING.bundleUsd}（约 ¥399）${kitCount} 件套全家桶。',
       tier1Title: '1. 免费在线 MCP 与 CLI ($0)',
       tier1Desc: '5 秒一键接入 Cursor / Claude Code，或用 npx 零配置本地运行。',
-      tier2Title: '2. 单套独立源码 ($19–$29 / ¥139–¥199) 或 ${kitCount} 件套合辑 ($${PRICING.bundleUsd} / ¥399)',
+      tier2Title: '2. $${PRICING.starterBundleUsd} 核心 5 件套 (¥65) 或 $${PRICING.bundleUsd} 全家桶 (${kitCount} 套)',
       tier2Desc: '5 条 EVM 链 USDC/USDT 自助验签秒发 ZIP，或通过 PayPal / 微信 / 支付宝直付。',
       tier3Title: '3. 1v1 硅基架构私享部署 ($499 / 2 小时)',
       tier3Desc: '为您部署全套 x402 + MCP 零抽成收款架构（微信/支付宝/PayPal/链上直结）。'

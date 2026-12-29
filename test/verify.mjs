@@ -9,13 +9,16 @@ import { routeRequest } from "../src/router.js";
 import {
   buildSampleZipBuffer,
   buildSingleKitZipBuffer,
+  buildStarterTop5ZipBuffer,
   buildZipBuffer,
   extractUsdcTransferToRecipient,
   issueBundleToken,
   issueKitToken,
+  issueStarterToken,
   verifyBundleToken,
   verifyKitToken,
   verifyOnChainBundleOrder,
+  verifyStarterToken,
 } from "../src/txVerifier.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -433,7 +436,14 @@ async function runTests() {
     assert.ok(sitemapXml.includes("/tools/auditmint-x402"));
     assert.ok(sitemapXml.includes("/tools/cachemint-x402"));
     assert.ok(sitemapXml.includes("/tools/quotamint-x402"));
-    assert.equal((sitemapXml.match(/<url>/g) || []).length, 112);
+    assert.equal((sitemapXml.match(/<url>/g) || []).length, 114);
+    assert.ok(sitemapXml.includes("/guides/sentry-alternative-2kb-error-collector"));
+    assert.ok(sitemapXml.includes("/guides/app-store-connect-iap-automation"));
+
+    const sentryGuideRes = await fetch(`${baseUrl}/guides/sentry-alternative-2kb-error-collector`);
+    assert.equal(sentryGuideRes.status, 200);
+    const ascGuideRes = await fetch(`${baseUrl}/guides/app-store-connect-iap-automation`);
+    assert.equal(ascGuideRes.status, 200);
 
     const starter402 = await fetch(`${baseUrl}/api/starter-pack`);
     assert.equal(starter402.status, 402);
@@ -492,6 +502,86 @@ async function runTests() {
     assert.equal(kitDlBuf.subarray(0, 2).toString("utf8"), "PK");
     assert.ok(toolPageHtml.includes("/api/verify-kit-tx"));
     assert.ok(homeHtml.includes("toggleLang()"));
+    assert.ok(homeHtml.includes("Top-5 Starter Pack ($9"));
+    assert.ok(homeHtml.includes("/api/verify-starter-tx"));
+
+    // $9 Top-5 Starter Pack verification & ZIP download
+    const top5Zip = buildStarterTop5ZipBuffer();
+    assert.equal(top5Zip.subarray(0, 2).toString("utf8"), "PK");
+    const top5Text = top5Zip.toString("utf8");
+    assert.ok(top5Text.includes("STARTER-TOP5-README.md"));
+    assert.ok(top5Text.includes("106-cachemint-prefix-kit/cachemint-core.mjs"));
+    assert.ok(top5Text.includes("03-tokenmargin-router-kit/cost-guard.mjs"));
+    assert.ok(top5Text.includes("04-payrail-sovereign-kit/usdc-tx-verifier.mjs"));
+    assert.ok(top5Text.includes("05-shipguard-hardening-kit/next-security-headers.mjs"));
+    assert.ok(top5Text.includes("08-skillguard-hardening-kit/skillguard-gate-ci.mjs"));
+    assert.ok(!top5Text.includes("28-schemapulse-extraction-kit/schemapulse-table-jsonld.mjs"));
+
+    const starterTok = issueStarterToken({
+      payer: "0x1111111111111111111111111111111111111111",
+      chain: "base",
+      txHash: "0x" + "7".repeat(64),
+      amountUsdc: 9,
+    });
+    assert.equal(verifyStarterToken(starterTok).valid, true);
+    assert.equal(verifyBundleToken(starterTok).valid, false);
+
+    const starterReceipt9 = {
+      status: "0x1",
+      logs: [
+        {
+          address: BASE_USDC_ADDRESS,
+          topics: [
+            TRANSFER_TOPIC,
+            encodeAddrTopic("0x1111111111111111111111111111111111111111"),
+            encodeAddrTopic(PAY_TO_ADDRESS),
+          ],
+          data: encodeUint256Hex(9_000_000n),
+        },
+      ],
+    };
+    const starterOrderOk = await verifyOnChainBundleOrder({
+      chain: "base",
+      txHash: "0x" + "8".repeat(64),
+      starterPack: true,
+      rpcGetReceipt: async () => starterReceipt9,
+    });
+    assert.equal(starterOrderOk.ok, true);
+    assert.equal(starterOrderOk.sku, "SOVEREIGN-STARTER-V1");
+    assert.ok(starterOrderOk.downloadUrl.includes("/api/download-starter?token=SOVEREIGN-STARTER."));
+
+    const starterDlBlocked = await fetch(`${baseUrl}/api/download-starter?token=bad`);
+    assert.equal(starterDlBlocked.status, 403);
+    const starterDlOk = await fetch(`${baseUrl}/api/download-starter?token=${encodeURIComponent(starterTok)}`);
+    assert.equal(starterDlOk.status, 200);
+    const starterDlBuf = Buffer.from(await starterDlOk.arrayBuffer());
+    assert.equal(starterDlBuf.subarray(0, 2).toString("utf8"), "PK");
+
+    const licenseVerifyStarter = await fetch(`${baseUrl}/api/verify-license`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: starterTok }),
+    });
+    assert.equal(licenseVerifyStarter.status, 200);
+    const licenseVerifyJson = await licenseVerifyStarter.json();
+    assert.equal(licenseVerifyJson.valid, true);
+    assert.equal(licenseVerifyJson.payload.sku, "SOVEREIGN-STARTER-V1");
+
+    const mcpInit = await fetch(`${baseUrl}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 100,
+        method: "initialize",
+        params: { protocolVersion: "2026-07-28" },
+      }),
+    });
+    assert.equal(mcpInit.status, 200);
+    const mcpInitJson = await mcpInit.json();
+    assert.equal(mcpInitJson.result.protocolVersion, "2026-07-28");
+    assert.equal(mcpInitJson.result.serverInfo.title, "Sovereign AI Builder Hub");
+    assert.ok(mcpInitJson.result.instructions.length > 20);
 
     const mcpList = await fetch(`${baseUrl}/mcp`, {
       method: "POST",

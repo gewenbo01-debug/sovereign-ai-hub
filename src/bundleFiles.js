@@ -2664,9 +2664,10 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **48 production kits** (69 files, 0 external npm deps, $1,112 individual value) for **$59**?
-- Instant 5-chain USDC/USDT or PayPal checkout: https://sovereign-ai.psyverse.fun/#bundle-checkout
-- PayPal direct: ${PAYPAL_BUNDLE_URL}
+Want all **106 production kits** (zero external npm deps, $2,214 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-106 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+- PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
+- PayPal direct ($59 All-106 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
 `,
     },
@@ -2770,4 +2771,39 @@ export function buildSingleKitFiles(kitFolder) {
   const kitModules = matched.length ? matched : all.filter((f) => f.name.startsWith("01-x402-mcp-launch-kit/"));
   const rootDocs = all.filter((f) => f.name === "README.md" || f.name === "QUICKSTART.md");
   return [...rootDocs, ...kitModules];
+}
+
+const TOP5_STARTER_FOLDERS = [
+  "106-cachemint-prefix-kit/",
+  "03-tokenmargin-router-kit/",
+  "04-payrail-sovereign-kit/",
+  "05-shipguard-hardening-kit/",
+  "08-skillguard-hardening-kit/",
+];
+
+/**
+ * Package the 5 highest-ROI production kits ($95 individual value) into the $9 Top-5 Starter Pack.
+ */
+export function buildStarterTop5Files() {
+  const all = buildAll4BundleFiles();
+  const kitModules = all.filter((f) => TOP5_STARTER_FOLDERS.some((prefix) => f.name.startsWith(prefix)));
+  const rootDocs = all.filter((f) => f.name === "README.md" || f.name === "QUICKSTART.md");
+  return [
+    {
+      name: "STARTER-TOP5-README.md",
+      content: `# Sovereign AI Top-5 Builder Starter Pack ($9 · $95 Individual Value)
+
+Included production modules (0 external npm dependencies):
+1. \`106-cachemint-prefix-kit/\` ($19) — Prompt-prefix canonicalizer (Anthropic 90% / DeepSeek 98% cache discounts) & runaway agent loop breaker.
+2. \`03-tokenmargin-router-kit/\` ($19) — Node.js & Python LLM token cost guard, daily USD circuit breaker & 12-model router.
+3. \`04-payrail-sovereign-kit/\` ($19) — 7-rail fee comparator & 5-chain EVM USDC/USDT receipt verifier + HMAC-SHA256 license issuer.
+4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
+5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
+
+Upgrade anytime to the full **All-106-Kit Bundle ($59, $2,214 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+`,
+    },
+    ...rootDocs,
+    ...kitModules,
+  ];
 }

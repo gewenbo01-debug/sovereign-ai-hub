@@ -6,7 +6,7 @@
 import crypto from "node:crypto";
 import { findToolById, TOOL_TO_KIT_FOLDER } from "./catalog.js";
 import { EVM_PAYMENT_CHAINS, LICENSE_SIGNING_SECRET, PAY_TO_ADDRESS, PRICING } from "./config.js";
-import { buildAll4BundleFiles, buildSingleKitFiles, buildStarterSampleFiles } from "./bundleFiles.js";
+import { buildAll4BundleFiles, buildSingleKitFiles, buildStarterSampleFiles, buildStarterTop5Files } from "./bundleFiles.js";
 
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
@@ -97,6 +97,10 @@ export function buildSampleZipBuffer() {
   return buildZipBuffer(buildStarterSampleFiles(), "sovereign-ai-starter-sample/");
 }
 
+export function buildStarterTop5ZipBuffer() {
+  return buildZipBuffer(buildStarterTop5Files(), "sovereign-ai-top5-starter/");
+}
+
 export function buildSingleKitZipBuffer(kitId) {
   const folder = TOOL_TO_KIT_FOLDER[String(kitId || "").trim().toLowerCase()] || "01-x402-mcp-launch-kit/";
   const slug = String(kitId || "sovereign-kit").trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
@@ -174,6 +178,21 @@ export function issueBundleToken({ payer, chain, txHash, amountUsdc }) {
 
 export function verifyBundleToken(token) {
   return verifyLicenseToken("SOVEREIGN-BUNDLE", token, true);
+}
+
+export function issueStarterToken({ payer, chain, txHash, amountUsdc }) {
+  return signLicenseToken("SOVEREIGN-STARTER", {
+    sku: "SOVEREIGN-STARTER-V1",
+    payer: String(payer || "").toLowerCase(),
+    chain,
+    txHash: String(txHash || "").toLowerCase(),
+    amountUsdc,
+    issuedAt: new Date().toISOString(),
+  });
+}
+
+export function verifyStarterToken(token) {
+  return verifyLicenseToken("SOVEREIGN-STARTER", token, false);
 }
 
 export function issueKitToken({ payer, chain, txHash, amountUsdc, kitId }) {
@@ -269,10 +288,11 @@ export async function verifyOnChainBundleOrder({
   txHash,
   minUsdc = PRICING.bundleUsd,
   kitId = null,
+  starterPack = false,
   rpcGetReceipt = defaultRpcGetReceipt,
 }) {
   let targetTool = null;
-  let requiredUsd = minUsdc;
+  let requiredUsd = starterPack ? PRICING.starterBundleUsd : minUsdc;
   if (kitId) {
     targetTool = findToolById(kitId);
     if (!targetTool) {
@@ -331,6 +351,28 @@ export async function verifyOnChainBundleOrder({
         paidUsdc: parsed.amountUsd,
         token,
         downloadUrl: `/api/download-kit?kit=${encodeURIComponent(targetTool.id)}&token=${encodeURIComponent(token)}`,
+      };
+    }
+
+    if (starterPack) {
+      const token = issueStarterToken({
+        payer: parsed.sender,
+        chain: chainKey,
+        txHash: txHash.trim(),
+        amountUsdc: parsed.amountUsd,
+      });
+      return {
+        ok: true,
+        status: 200,
+        sku: "SOVEREIGN-STARTER-V1",
+        chain: cfg.name,
+        tokenSymbol: parsed.tokenSymbol,
+        txHash: txHash.trim(),
+        explorerUrl: `${cfg.explorer}${txHash.trim()}`,
+        payer: parsed.sender,
+        paidUsdc: parsed.amountUsd,
+        token,
+        downloadUrl: `/api/download-starter?token=${encodeURIComponent(token)}`,
       };
     }
 

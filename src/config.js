@@ -9,6 +9,7 @@ export const BASE_USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const FACILITATOR_URL = process.env.X402_FACILITATOR_URL || "https://facilitator.payai.network";
 
 export const PAYMENT_PORTAL = "https://psyverse.fun/payment";
+export const PAYPAL_STARTER_URL = "https://paypal.me/gewenbo888/9";
 export const PAYPAL_BUNDLE_URL = "https://paypal.me/gewenbo888/59";
 export const GITHUB_PROFILE_URL = "https://github.com/gewenbo01-debug";
 
@@ -22,6 +23,9 @@ export const PRICING = {
   stackBriefAtomic: "10000", // 0.01 USDC (6 decimals)
   starterPackUsd: 0.5,
   starterPackAtomic: "500000", // 0.50 USDC (6 decimals)
+  starterBundleUsd: 9,
+  starterBundleIndividualUsd: 95,
+  starterBundleSavingsUsd: 86,
   bundleUsd: 59,
   individualTotalUsd: 2214,
   bundleSavingsUsd: 2155,
@@ -145,6 +149,40 @@ export const GUIDE_PAGES = [
       {
         q: "What MCP tool annotations do directories and clients check?",
         a: "Directories and safety scanners inspect readOnlyHint, destructiveHint, idempotentHint, and openWorldHint, alongside hidden instruction tags in descriptions.",
+      },
+    ],
+  },
+  {
+    slug: "sentry-alternative-2kb-error-collector",
+    title: "Stop Paying $80/mo for Sentry: Ship a 2KB Zero-Dep JS Error Collector + Source-Map Stack Parser",
+    description:
+      "Replace bloated SaaS error trackers with a self-hosted 2KB fetch beacon, PII redactor, and error-spike deduplicator in 10 minutes.",
+    keywords: ["Sentry alternative JavaScript", "lightweight JS error tracking", "zero dependency error collector"],
+    faqs: [
+      {
+        q: "How much bundle weight and monthly SaaS cost does a 2KB error collector save?",
+        a: "Traditional SDKs add 30-90KB gzipped and charge $26-$80+/mo at moderate event spikes. A stateless 2KB navigator.sendBeacon + stack-frame fingerprinter runs on any serverless route for $0/mo.",
+      },
+      {
+        q: "How do I test error deduplication and source-map parsing before deploying?",
+        a: "Use our free live ErrorPulse sandbox (/tools/errorpulse-x402) or unlock the $9 Top-5 Starter Pack / $59 All-106-Kit Bundle for the standalone Node/TS source module.",
+      },
+    ],
+  },
+  {
+    slug: "app-store-connect-iap-automation",
+    title: "Automate App Store Connect IAP, Subscriptions & Metadata Without Fastlane Bloat",
+    description:
+      "Deterministic App Store Connect preflight, ES256 JWT signing, subscription localization diffing, and rejection prevention for solo iOS builders.",
+    keywords: ["automate App Store Connect IAP", "App Store Connect metadata CLI", "Apple IAP validation"],
+    faqs: [
+      {
+        q: "Why do App Store Connect IAP and subscription submissions fail silently or stall review?",
+        a: "Mismatched product IDs, missing localized review screenshots, expired ES256 JWT claims, and unlinked StoreKit configuration files cause most automated release failures.",
+      },
+      {
+        q: "Can I validate StoreKit and App Store Connect payloads locally before upload?",
+        a: "Yes — run our free ASC Config MCP/API tool (/tools/asc-config-x402) or grab the zero-dependency production modules in the $9 Starter Pack or $59 Sovereign Bundle.",
       },
     ],
   },

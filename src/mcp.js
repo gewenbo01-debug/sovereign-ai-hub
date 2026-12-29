@@ -3,7 +3,7 @@
  */
 
 import { LIVE_SUITE, buildFullCatalog, calculateStackRoi, routePortfolioApis } from "./catalog.js";
-import { PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
+import { PRICING, SERVICE_ID, SERVICE_NAME, SERVICE_VERSION } from "./config.js";
 import { buildPaymentRequiredBody, extractPaymentHeader, verifyAndSettleX402 } from "./x402.js";
 
 const _CATALOG_SUMMARY = buildFullCatalog("https://sovereign-ai.psyverse.fun");
@@ -85,15 +85,19 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        monthlyGmvUsd: { type: "number" },
-        monthlyInputTokensM: { type: "number" },
-        monthlyOutputTokensM: { type: "number" },
-        currentRail: { type: "string" },
+        monthlyGmvUsd: { type: "number", description: "Monthly sales volume in USD" },
+        monthlyInputTokensM: { type: "number", description: "Monthly LLM input tokens in millions" },
+        monthlyOutputTokensM: { type: "number", description: "Monthly LLM output tokens in millions" },
+        currentRail: { type: "string", description: "Current payment rail: gumroad | stripe | paddle | lemonsqueezy | paypal" },
       },
       additionalProperties: false,
     },
   },
 ];
+
+const SUPPORTED_PROTOCOL_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const SERVER_INSTRUCTIONS =
+  "Use FREE read-only tools list_sovereign_tools, route_sovereign_apis, and calculate_stack_leakage first to discover live Psyverse x402/MCP services and quantify payment-rail or LLM token leakage. audit_stack_brief requires an x402 Base USDC payment signature ($0.01).";
 
 function okJsonRpc(id, result) {
   return { status: 200, body: { jsonrpc: "2.0", id: id ?? null, result } };
@@ -118,10 +122,13 @@ export async function handleMcpRequest({ body, headers, baseUrl }) {
   const { id, method, params } = body;
 
   if (method === "initialize") {
+    const requested = typeof params?.protocolVersion === "string" ? params.protocolVersion.trim() : "";
+    const negotiated = SUPPORTED_PROTOCOL_VERSIONS.includes(requested) ? requested : SUPPORTED_PROTOCOL_VERSIONS[0];
     return okJsonRpc(id, {
-      protocolVersion: "2024-11-05",
+      protocolVersion: negotiated,
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: SERVICE_ID, version: SERVICE_VERSION },
+      serverInfo: { name: SERVICE_ID, title: SERVICE_NAME, version: SERVICE_VERSION },
+      instructions: SERVER_INSTRUCTIONS,
     });
   }
 

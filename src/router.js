@@ -17,11 +17,13 @@ import { renderGuidePage, renderHomePage, renderToolPage } from "./pages.js";
 import {
   buildSampleZipBuffer,
   buildSingleKitZipBuffer,
+  buildStarterTop5ZipBuffer,
   buildZipBuffer,
   getBundleManifest,
   verifyBundleToken,
   verifyKitToken,
   verifyOnChainBundleOrder,
+  verifyStarterToken,
 } from "./txVerifier.js";
 import {
   buildPaymentRequiredBody,
@@ -387,7 +389,10 @@ export async function routeRequest(req, res) {
     );
   }
 
-  if ((pathname === "/api/verify-bundle-tx" || pathname === "/api/verify-kit-tx") && rawMethod === "POST") {
+  if (
+    (pathname === "/api/verify-bundle-tx" || pathname === "/api/verify-kit-tx" || pathname === "/api/verify-starter-tx") &&
+    rawMethod === "POST"
+  ) {
     let body = {};
     try {
       body = await readJsonBody(req);
@@ -397,11 +402,13 @@ export async function routeRequest(req, res) {
     if (pathname === "/api/verify-kit-tx" && !body.kitId) {
       return sendJson(res, 400, { ok: false, reason: "missing_kit_id" });
     }
+    const isStarter = pathname === "/api/verify-starter-tx";
     const result = await verifyOnChainBundleOrder({
       chain: body.chain || "base",
       txHash: body.txHash,
-      minUsdc: PRICING.bundleUsd,
-      kitId: body.kitId || null,
+      minUsdc: isStarter ? PRICING.starterBundleUsd : PRICING.bundleUsd,
+      kitId: isStarter ? null : body.kitId || null,
+      starterPack: isStarter,
     });
     return sendJson(res, result.status || 400, result);
   }
@@ -414,10 +421,29 @@ export async function routeRequest(req, res) {
       return sendJson(res, 400, { valid: false, reason: "invalid_json_body" });
     }
     const tok = body.token || body.licenseKey;
-    const verified = String(tok || "").startsWith("SOVEREIGN-KIT.")
+    const rawTok = String(tok || "");
+    const verified = rawTok.startsWith("SOVEREIGN-KIT.")
       ? verifyKitToken(tok, body.kitId || null)
+      : rawTok.startsWith("SOVEREIGN-STARTER.")
+      ? verifyStarterToken(tok)
       : verifyBundleToken(tok);
     return sendJson(res, verified.valid ? 200 : 400, verified);
+  }
+
+  if (pathname === "/api/download-starter" && method === "GET") {
+    const verified = verifyStarterToken(query.token);
+    if (!verified.valid) {
+      return sendJson(res, 403, { error: "unauthorized_download", reason: verified.reason }, {}, isHead);
+    }
+    const zipBuf = buildStarterTop5ZipBuffer();
+    return send(
+      res,
+      200,
+      "application/zip",
+      zipBuf,
+      { "Content-Disposition": 'attachment; filename="sovereign-ai-top5-starter-v1.0.zip"' },
+      isHead
+    );
   }
 
   if (pathname === "/api/download-kit" && method === "GET") {
