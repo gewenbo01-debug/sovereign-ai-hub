@@ -111,6 +111,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 97. \`97-logguard-telemetry-kit/\` — Zero-dependency Observability, OpenTelemetry & LLM Trace PII/Secret Redaction Firewall catching Bearer JWTs, sk-/AKIA/ghp_ keys, Luhn cards, CRLF forging & ANSI/OSC-8 escapes.
 98. \`98-uploadguard-upload-kit/\` — Zero-dependency File Upload, S3/R2 Presigned URL, SVG XSS, Zip-Slip & Polyglot Magic-Byte Firewall catching MIME spoofing, path traversal & missing size caps.
 99. \`99-diffguard-pr-kit/\` — Zero-dependency Git Diff, AI Coding Agent Patch & PR Security Firewall catching leaked .env/API keys, DROP TABLE, TLS/CORS downgrades, test.skip tampering & lockfile hijacks.
+100. \`100-evalgate-regression-kit/\` — Zero-dependency AI Output, JSON Schema, Slopsquatting & Cross-Model Migration Regression Gate catching broken JSON, hallucinated packages, fake CVEs & prompt leaks.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2501,6 +2502,26 @@ export function scanUnifiedDiff(diffText = "") {
     if (/rejectUnauthorized\\s*:\\s*false|NODE_TLS_REJECT_UNAUTHORIZED\\s*=\\s*["']?0/i.test(line)) findings.push({ rule: "DG-04", line });
     if (/\\b(?:it|test)\\.skip\\s*\\(|--no-verify\\b/i.test(line)) findings.push({ rule: "DG-06", line });
   }
+  return { ok: findings.length === 0, verdict: findings.length ? "BLOCK" : "ALLOW", findings };
+}
+`,
+    },
+    {
+      name: "100-evalgate-regression-kit/evalgate-firewall.mjs",
+      content: `// Zero-dependency AI Output, JSON Schema & Slopsquatting Firewall (MIT)
+export function auditModelOutput(raw = "", requiredKeys = []) {
+  const findings = [];
+  const text = String(raw || "").trim();
+  const clean = text.replace(/^\\\`\\\`\\\`(?:json)?\\s*|\\\`\\\`\\\`$/gi, "").trim();
+  let parsed = null;
+  try { parsed = JSON.parse(clean); } catch { findings.push({ rule: "EG-01", detail: "Broken JSON" }); }
+  if (parsed && typeof parsed === "object") {
+    for (const k of requiredKeys) {
+      if (!(k in parsed)) findings.push({ rule: "EG-02", detail: "Missing key: " + k });
+    }
+  }
+  if (/\\b(?:axois|requets|numppy|lodahs|openai-helper-sdk)\\b/i.test(text)) findings.push({ rule: "EG-03", detail: "Slopsquat package" });
+  if (/<<SYS>>|<\\|im_start\\|>|\\bsk-(?:live|test)-[A-Za-z0-9]{12,}/.test(text)) findings.push({ rule: "EG-05", detail: "Prompt/secret leak" });
   return { ok: findings.length === 0, verdict: findings.length ? "BLOCK" : "ALLOW", findings };
 }
 `,

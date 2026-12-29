@@ -45,8 +45,8 @@ async function runTests() {
   assert.ok(roi.summary.paybackDays > 0 && roi.summary.paybackDays < 10);
 
   const cat = buildFullCatalog("https://sovereign-ai.psyverse.fun");
-  assert.equal(cat.services.length, 101);
-  assert.equal(cat.bundle.includedKits.length, 99);
+  assert.equal(cat.services.length, 102);
+  assert.equal(cat.bundle.includedKits.length, 100);
   assert.equal(cat.bundle.priceUsd, 59);
 
   // 2. ZIP builder starts with PK header and includes all 8 kit folders
@@ -142,7 +142,7 @@ async function runTests() {
   assert.ok(zipText.includes("96-sandboxguard-sandbox-kit/sandboxguard-auditor.mjs"));
   assert.ok(zipText.includes("97-logguard-telemetry-kit/logguard-redactor.mjs"));
   assert.ok(zipText.includes("98-uploadguard-upload-kit/uploadguard-firewall.mjs"));
-  assert.ok(zipText.includes("99-diffguard-pr-kit/diffguard-firewall.mjs"));
+  assert.ok(zipText.includes("100-evalgate-regression-kit/evalgate-firewall.mjs"));
   assert.ok(zipText.includes("78-truncguard-ci-kit/truncguard-auditor.mjs"));
 
   // 2b. Free starter sample ZIP contains 6 runnable files
@@ -252,7 +252,7 @@ async function runTests() {
     const home = await fetch(`${baseUrl}/`);
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Sovereign AI Builder All-99-Kit Bundle"));
+    assert.ok(homeHtml.includes("Sovereign AI Builder All-100-Kit Bundle"));
     assert.ok(homeHtml.includes("mcpConfigOut"));
     assert.ok(homeHtml.includes("1v1 Architecture Setup"));
     assert.ok(homeHtml.includes("/api/download-sample"));
@@ -279,7 +279,7 @@ async function runTests() {
     const mcpCfgAll = await fetch(`${baseUrl}/api/mcp-config?tools=all&client=claude_code`);
     assert.equal(mcpCfgAll.status, 200);
     const mcpCfgAllJson = await mcpCfgAll.json();
-    assert.equal(mcpCfgAllJson.serverCount, 102);
+    assert.equal(mcpCfgAllJson.serverCount, 103);
 
     const headHome = await fetch(`${baseUrl}/`, { method: "HEAD" });
     assert.equal(headHome.status, 200);
@@ -307,11 +307,11 @@ async function runTests() {
     const body402 = await brief402.json();
     assert.equal(body402.x402Version, 2);
     assert.equal(body402.accepts[0].payTo, PAY_TO_ADDRESS);
-    assert.ok(body402.human_fallback.note.includes("$2,081 value, save $2,022"));
+    assert.ok(body402.human_fallback.note.includes("$2,100 value, save $2,041"));
 
     // Portfolio router (API Acre style aggregate discovery)
     const routedLocal = routePortfolioApis({ q: "base usdc", maxPriceUsd: 0.01, limit: 5 });
-    assert.equal(routedLocal.totalLiveApis, 101);
+    assert.equal(routedLocal.totalLiveApis, 102);
     assert.ok(routedLocal.matchedCount >= 3);
     assert.ok(routedLocal.routes.every((r) => r.paidPriceUsd <= 0.01));
 
@@ -423,8 +423,8 @@ async function runTests() {
     assert.ok(sitemapXml.includes("/tools/sandboxguard-x402"));
     assert.ok(sitemapXml.includes("/tools/logguard-x402"));
     assert.ok(sitemapXml.includes("/tools/uploadguard-x402"));
-    assert.ok(sitemapXml.includes("/tools/diffguard-x402"));
-    assert.equal((sitemapXml.match(/<url>/g) || []).length, 105);
+    assert.ok(sitemapXml.includes("/tools/evalgate-x402"));
+    assert.equal((sitemapXml.match(/<url>/g) || []).length, 106);
 
     const starter402 = await fetch(`${baseUrl}/api/starter-pack`);
     assert.equal(starter402.status, 402);
@@ -495,8 +495,8 @@ async function runTests() {
     assert.equal(mcpJson.result.tools[0].annotations.readOnlyHint, true);
     assert.equal(mcpJson.result.tools[1].name, "route_sovereign_apis");
     assert.equal(mcpJson.result.tools[1].annotations.readOnlyHint, true);
-    assert.ok(mcpJson.result.tools[0].description.includes("101 live Sovereign AI Builder tools"));
-    assert.ok(mcpJson.result.tools[0].description.includes("All-99-Kit Bundle"));
+    assert.ok(mcpJson.result.tools[0].description.includes("102 live Sovereign AI Builder tools"));
+    assert.ok(mcpJson.result.tools[0].description.includes("All-100-Kit Bundle"));
     assert.ok(!mcpJson.result.tools[0].description.includes("All-5-Kit"));
 
     const mcpRouteCall = await fetch(`${baseUrl}/mcp`, {
