@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "auditmint-x402",
+    name: "AuditMint x402",
+    tagline: "Zero-DB tamper-evident SHA-256 hash-chained & Ed25519-signed SOC2/AI-agent audit ledger, Merkle verifier, WorkOS TCO calculator & 10-rule CI gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://auditmint.psyverse.fun",
+    mcpUrl: "https://auditmint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/auditmint-x402",
+    freeEndpoint: "/api/sample/lint",
+    paidEndpoint: "/api/audit/lint",
+    paidPriceUsd: 0.002,
+    kitName: "AuditMint SOC2 Compliance Ledger Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "flagmint-x402",
     name: "FlagMint x402",
     tagline: "Zero-DB Ed25519 signed feature flags, SHA-256 sticky bucketing (<0.2ms), LaunchDarkly TCO calculator & 10-rule CI gate ($0.002–$0.003 Base USDC)",
@@ -1448,11 +1461,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-103-Kit Bundle",
+      name: "Sovereign AI Builder All-104-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "AuditMint SOC2 Compliance Ledger Kit", individualUsd: 19, folder: "104-auditmint-compliance-kit/" },
         { name: "FlagMint Rollout & Signed Flag Kit", individualUsd: 19, folder: "103-flagmint-rollout-kit/" },
         { name: "LicenseMint Ed25519 Licensing Kit", individualUsd: 19, folder: "102-licensemint-licensing-kit/" },
         { name: "EnvGuard Secret & Drift Kit", individualUsd: 19, folder: "101-envguard-secret-kit/" },
@@ -1631,6 +1645,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "auditmint-x402": "104-auditmint-compliance-kit/",
   "flagmint-x402": "103-flagmint-rollout-kit/",
   "licensemint-x402": "102-licensemint-licensing-kit/",
   "envguard-x402": "101-envguard-secret-kit/",

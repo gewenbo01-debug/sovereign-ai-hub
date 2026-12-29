@@ -115,6 +115,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 101. \`101-envguard-secret-kit/\` — Zero-dependency .env, NEXT_PUBLIC_/VITE_ Client-Bundle Secret Leak, Fallback Key, .gitignore & Dockerfile ARG Firewall + boot validator.
 102. \`102-licensemint-licensing-kit/\` — Zero-DB Ed25519 offline license key mint, <1ms verifier & Stripe/USDC webhook emitter.
 103. \`103-flagmint-rollout-kit/\` — Zero-DB Ed25519 signed feature flags, SHA-256 sticky bucketing (<0.2ms) & 10-rule CI hygiene gate.
+104. \`104-auditmint-compliance-kit/\` — Zero-DB tamper-evident SHA-256 hash-chained & Ed25519-signed SOC2 audit ledger + Merkle proof verifier.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2572,6 +2573,18 @@ export function evaluateStickyFlag({ key, salt = "v1", subjectId = "anon", rollo
   if (killSwitch) return { enabled: false, reason: "kill_switch" };
   const bp = crypto.createHash("sha256").update(key + ":" + salt + ":" + subjectId).digest().readUInt32BE(0) % 10000;
   return { enabled: bp < Math.round(rolloutPct * 100), basisPoints: bp };
+}
+`,
+    },
+    {
+      name: "104-auditmint-compliance-kit/auditmint-core.mjs",
+      content: `// Zero-DB SHA-256 Hash-Chained & Ed25519 Signed SOC2 Audit Ledger (MIT)
+import crypto from "node:crypto";
+export function appendAuditEntry(prevHash, seq, event, privateKeyPem) {
+  const entry = { seq, prevHash, actorId: event.actorId, action: event.action, resource: event.resource, ts: event.ts || new Date().toISOString() };
+  const entryHash = crypto.createHash("sha256").update(JSON.stringify(entry)).digest("hex");
+  const sig = crypto.sign(null, Buffer.from(entryHash, "utf8"), privateKeyPem).toString("base64url");
+  return { ...entry, entryHash, sig };
 }
 `,
     },
