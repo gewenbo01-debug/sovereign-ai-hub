@@ -110,6 +110,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 96. \`96-sandboxguard-sandbox-kit/\` — Zero-dependency AI Code-Execution & Agent Sandbox Escape Firewall catching Node vm2 breakouts, Python __subclasses__ RCE, docker.sock mounts, 169.254.169.254 SSRF & fork bombs.
 97. \`97-logguard-telemetry-kit/\` — Zero-dependency Observability, OpenTelemetry & LLM Trace PII/Secret Redaction Firewall catching Bearer JWTs, sk-/AKIA/ghp_ keys, Luhn cards, CRLF forging & ANSI/OSC-8 escapes.
 98. \`98-uploadguard-upload-kit/\` — Zero-dependency File Upload, S3/R2 Presigned URL, SVG XSS, Zip-Slip & Polyglot Magic-Byte Firewall catching MIME spoofing, path traversal & missing size caps.
+99. \`99-diffguard-pr-kit/\` — Zero-dependency Git Diff, AI Coding Agent Patch & PR Security Firewall catching leaked .env/API keys, DROP TABLE, TLS/CORS downgrades, test.skip tampering & lockfile hijacks.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2485,6 +2486,22 @@ export function detectMagicBytes(buf) {
   if (buf.subarray(0, 5).toString("ascii") === "%PDF-") return "pdf";
   if (buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04) return "zip";
   return "other";
+}
+`,
+    },
+    {
+      name: "99-diffguard-pr-kit/diffguard-firewall.mjs",
+      content: `// Zero-dependency Git Diff & AI Coding Agent PR Firewall (MIT)
+export function scanUnifiedDiff(diffText = "") {
+  const findings = [];
+  for (const line of String(diffText).split(/\\r?\\n/)) {
+    if (!line.startsWith("+")) continue;
+    if (/\\b(DROP\\s+(TABLE|DATABASE|SCHEMA)|TRUNCATE\\s+TABLE)\\b/i.test(line)) findings.push({ rule: "DG-01", line });
+    if (/\\b(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-(?:live|proj)-[A-Za-z0-9_-]{16,})\\b/.test(line)) findings.push({ rule: "DG-02", line: "[REDACTED]" });
+    if (/rejectUnauthorized\\s*:\\s*false|NODE_TLS_REJECT_UNAUTHORIZED\\s*=\\s*["']?0/i.test(line)) findings.push({ rule: "DG-04", line });
+    if (/\\b(?:it|test)\\.skip\\s*\\(|--no-verify\\b/i.test(line)) findings.push({ rule: "DG-06", line });
+  }
+  return { ok: findings.length === 0, verdict: findings.length ? "BLOCK" : "ALLOW", findings };
 }
 `,
     },

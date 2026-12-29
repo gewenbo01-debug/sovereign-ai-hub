@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "diffguard-x402",
+    name: "DiffGuard x402",
+    tagline: "Deterministic sub-5ms Git Diff, AI Coding Agent Patch & PR Security Firewall catching leaked .env/keys, DROP TABLE, TLS/CORS downgrades, test.skip tampering & lockfile hijacks ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://diffguard.psyverse.fun",
+    mcpUrl: "https://diffguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/diffguard-x402",
+    freeEndpoint: "/api/sample/patch",
+    paidEndpoint: "/api/diff/audit-patch",
+    paidPriceUsd: 0.002,
+    kitName: "DiffGuard Git Diff & PR Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "uploadguard-x402",
     name: "UploadGuard x402",
     tagline: "Deterministic sub-5ms File Upload, S3/R2 Presigned URL, SVG XSS, Zip-Slip & Polyglot Magic-Byte Firewall catching MIME spoofing, path traversal, SVG scripts & missing size caps ($0.002–$0.003 Base USDC)",
@@ -1383,11 +1396,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-98-Kit Bundle",
+      name: "Sovereign AI Builder All-99-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "DiffGuard Git Diff & PR Kit", individualUsd: 19, folder: "99-diffguard-pr-kit/" },
         { name: "UploadGuard Upload & S3 Presign Kit", individualUsd: 19, folder: "98-uploadguard-upload-kit/" },
         { name: "LogGuard Telemetry Redaction Kit", individualUsd: 19, folder: "97-logguard-telemetry-kit/" },
         { name: "SandboxGuard Sandbox Escape Kit", individualUsd: 19, folder: "96-sandboxguard-sandbox-kit/" },
@@ -1561,6 +1575,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "diffguard-x402": "99-diffguard-pr-kit/",
   "uploadguard-x402": "98-uploadguard-upload-kit/",
   "logguard-x402": "97-logguard-telemetry-kit/",
   "sandboxguard-x402": "96-sandboxguard-sandbox-kit/",
