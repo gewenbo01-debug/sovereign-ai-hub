@@ -109,6 +109,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 95. \`95-memoryguard-memory-kit/\` — Zero-dependency AI Agent Persistent Memory Firewall catching MEMORY.md sleeper prompts, Plane-14 Unicode tags, plaintext keys/seeds & Mem0/Zep cross-tenant isolation gaps.
 96. \`96-sandboxguard-sandbox-kit/\` — Zero-dependency AI Code-Execution & Agent Sandbox Escape Firewall catching Node vm2 breakouts, Python __subclasses__ RCE, docker.sock mounts, 169.254.169.254 SSRF & fork bombs.
 97. \`97-logguard-telemetry-kit/\` — Zero-dependency Observability, OpenTelemetry & LLM Trace PII/Secret Redaction Firewall catching Bearer JWTs, sk-/AKIA/ghp_ keys, Luhn cards, CRLF forging & ANSI/OSC-8 escapes.
+98. \`98-uploadguard-upload-kit/\` — Zero-dependency File Upload, S3/R2 Presigned URL, SVG XSS, Zip-Slip & Polyglot Magic-Byte Firewall catching MIME spoofing, path traversal & missing size caps.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2452,6 +2453,38 @@ export function auditTelemetryLine(rawText) {
     hits,
     sha256: crypto.createHash("sha256").update(s).digest("hex"),
   };
+}
+`,
+    },
+    {
+      name: "98-uploadguard-upload-kit/uploadguard-firewall.mjs",
+      content: `// Zero-dependency File Upload, Zip-Slip, SVG XSS & Magic-Byte Firewall (MIT)
+import path from "node:path";
+
+export function safeArchiveJoin(destDir, entryName) {
+  const base = path.resolve(destDir);
+  const target = path.resolve(base, String(entryName || ""));
+  if (!target.startsWith(base + path.sep)) {
+    throw new Error("Blocked Zip-Slip traversal entry: " + entryName);
+  }
+  return target;
+}
+
+export function sanitizeSvgText(svg = "") {
+  return String(svg || "")
+    .replace(/<script\\b[\\s\\S]*?<\\/script>/gi, "")
+    .replace(/<foreignObject\\b[\\s\\S]*?<\\/foreignObject>/gi, "")
+    .replace(/\\s+on[a-z]+\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s>]+)/gi, "")
+    .replace(/javascript\\s*:/gi, "blocked:");
+}
+
+export function detectMagicBytes(buf) {
+  if (!buf || buf.length < 4) return "unknown";
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return "png";
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "jpeg";
+  if (buf.subarray(0, 5).toString("ascii") === "%PDF-") return "pdf";
+  if (buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04) return "zip";
+  return "other";
 }
 `,
     },

@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "uploadguard-x402",
+    name: "UploadGuard x402",
+    tagline: "Deterministic sub-5ms File Upload, S3/R2 Presigned URL, SVG XSS, Zip-Slip & Polyglot Magic-Byte Firewall catching MIME spoofing, path traversal, SVG scripts & missing size caps ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://uploadguard.psyverse.fun",
+    mcpUrl: "https://uploadguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/uploadguard-x402",
+    freeEndpoint: "/api/sample/handler",
+    paidEndpoint: "/api/upload/audit-handler",
+    paidPriceUsd: 0.002,
+    kitName: "UploadGuard Upload & S3 Presign Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "logguard-x402",
     name: "LogGuard x402",
     tagline: "Deterministic sub-5ms Observability, OpenTelemetry & LLM Trace PII/Secret Redaction & Log Injection Firewall catching Bearer JWTs, sk-/AKIA/ghp_ keys, Luhn cards, CRLF forging & ANSI/OSC-8 escapes ($0.002–$0.003 Base USDC)",
@@ -1370,11 +1383,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-97-Kit Bundle",
+      name: "Sovereign AI Builder All-98-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "UploadGuard Upload & S3 Presign Kit", individualUsd: 19, folder: "98-uploadguard-upload-kit/" },
         { name: "LogGuard Telemetry Redaction Kit", individualUsd: 19, folder: "97-logguard-telemetry-kit/" },
         { name: "SandboxGuard Sandbox Escape Kit", individualUsd: 19, folder: "96-sandboxguard-sandbox-kit/" },
         { name: "MemoryGuard Memory & Mem0 Security Kit", individualUsd: 19, folder: "95-memoryguard-memory-kit/" },
@@ -1547,6 +1561,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "uploadguard-x402": "98-uploadguard-upload-kit/",
   "logguard-x402": "97-logguard-telemetry-kit/",
   "sandboxguard-x402": "96-sandboxguard-sandbox-kit/",
   "memoryguard-x402": "95-memoryguard-memory-kit/",
