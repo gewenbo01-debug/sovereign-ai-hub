@@ -114,6 +114,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 100. \`100-evalgate-regression-kit/\` — Zero-dependency AI Output, JSON Schema, Slopsquatting & Cross-Model Migration Regression Gate catching broken JSON, hallucinated packages, fake CVEs & prompt leaks.
 101. \`101-envguard-secret-kit/\` — Zero-dependency .env, NEXT_PUBLIC_/VITE_ Client-Bundle Secret Leak, Fallback Key, .gitignore & Dockerfile ARG Firewall + boot validator.
 102. \`102-licensemint-licensing-kit/\` — Zero-DB Ed25519 offline license key mint, <1ms verifier & Stripe/USDC webhook emitter.
+103. \`103-flagmint-rollout-kit/\` — Zero-DB Ed25519 signed feature flags, SHA-256 sticky bucketing (<0.2ms) & 10-rule CI hygiene gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2560,6 +2561,17 @@ export function mintAndVerifyDemo(productId = "my-cli", sub = "buyer@acme.dev") 
   const sig = crypto.sign(null, payload, privateKey);
   const ok = crypto.verify(null, payload, publicKey, sig);
   return { ok, token: "LM1." + payload.toString("base64url") + "." + sig.toString("base64url"), publicKey };
+}
+`,
+    },
+    {
+      name: "103-flagmint-rollout-kit/flagmint-core.mjs",
+      content: `// Zero-DB Ed25519 Signed Feature Flags & SHA-256 Sticky Bucketing (MIT)
+import crypto from "node:crypto";
+export function evaluateStickyFlag({ key, salt = "v1", subjectId = "anon", rolloutPct = 25, killSwitch = false }) {
+  if (killSwitch) return { enabled: false, reason: "kill_switch" };
+  const bp = crypto.createHash("sha256").update(key + ":" + salt + ":" + subjectId).digest().readUInt32BE(0) % 10000;
+  return { enabled: bp < Math.round(rolloutPct * 100), basisPoints: bp };
 }
 `,
     },

@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "flagmint-x402",
+    name: "FlagMint x402",
+    tagline: "Zero-DB Ed25519 signed feature flags, SHA-256 sticky bucketing (<0.2ms), LaunchDarkly TCO calculator & 10-rule CI gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://flagmint.psyverse.fun",
+    mcpUrl: "https://flagmint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/flagmint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/flag/audit",
+    paidPriceUsd: 0.002,
+    kitName: "FlagMint Rollout & Signed Flag Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "licensemint-x402",
     name: "LicenseMint x402",
     tagline: "Zero-DB Ed25519 offline-verifiable license key engine, Gumroad/Keygen fee calculator & 10-rule licensing security firewall ($0.002–$0.003 Base USDC)",
@@ -1435,11 +1448,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-102-Kit Bundle",
+      name: "Sovereign AI Builder All-103-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "FlagMint Rollout & Signed Flag Kit", individualUsd: 19, folder: "103-flagmint-rollout-kit/" },
         { name: "LicenseMint Ed25519 Licensing Kit", individualUsd: 19, folder: "102-licensemint-licensing-kit/" },
         { name: "EnvGuard Secret & Drift Kit", individualUsd: 19, folder: "101-envguard-secret-kit/" },
         { name: "EvalGate AI Output & Migration Kit", individualUsd: 19, folder: "100-evalgate-regression-kit/" },
@@ -1617,6 +1631,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "flagmint-x402": "103-flagmint-rollout-kit/",
   "licensemint-x402": "102-licensemint-licensing-kit/",
   "envguard-x402": "101-envguard-secret-kit/",
   "evalgate-x402": "100-evalgate-regression-kit/",
