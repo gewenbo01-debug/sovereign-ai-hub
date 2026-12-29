@@ -274,6 +274,16 @@ export function renderHomePage(baseUrl) {
       document.getElementById('roiResult').textContent = JSON.stringify(data, null, 2);
     }
 
+    (function syncCheckoutTierFromUrl() {
+      try {
+        const tier = new URLSearchParams(window.location.search).get('tier');
+        if (tier === 'starter') {
+          const sel = document.getElementById('checkoutTier');
+          if (sel) sel.value = 'starter';
+        }
+      } catch {}
+    })();
+
     async function verifyBundleTx() {
       const el = document.getElementById('verifyResult');
       el.textContent = 'Checking transaction receipt on-chain...';
