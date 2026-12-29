@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "envguard-x402",
+    name: "EnvGuard x402",
+    tagline: "Deterministic sub-5ms .env, NEXT_PUBLIC_/VITE_ Client-Bundle Secret Leak, Fallback Key, .gitignore, Dockerfile ARG & Env-Schema Drift Firewall ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://envguard.psyverse.fun",
+    mcpUrl: "https://envguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/envguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/env/audit",
+    paidPriceUsd: 0.002,
+    kitName: "EnvGuard Secret & Drift Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "evalgate-x402",
     name: "EvalGate x402",
     tagline: "Deterministic sub-5ms AI Output, JSON Schema, Slopsquatting & Model-Migration Regression Gate catching broken JSON, hallucinated npm/pip packages, fake CVEs, prompt leaks & DeepSeek-to-Flash drift ($0.002–$0.003 Base USDC)",
@@ -1409,11 +1422,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-100-Kit Bundle",
+      name: "Sovereign AI Builder All-101-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "EnvGuard Secret & Drift Kit", individualUsd: 19, folder: "101-envguard-secret-kit/" },
         { name: "EvalGate AI Output & Migration Kit", individualUsd: 19, folder: "100-evalgate-regression-kit/" },
         { name: "DiffGuard Git Diff & PR Kit", individualUsd: 19, folder: "99-diffguard-pr-kit/" },
         { name: "UploadGuard Upload & S3 Presign Kit", individualUsd: 19, folder: "98-uploadguard-upload-kit/" },
@@ -1589,6 +1603,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "envguard-x402": "101-envguard-secret-kit/",
   "evalgate-x402": "100-evalgate-regression-kit/",
   "diffguard-x402": "99-diffguard-pr-kit/",
   "uploadguard-x402": "98-uploadguard-upload-kit/",

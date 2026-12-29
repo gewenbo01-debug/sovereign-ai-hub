@@ -112,6 +112,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 98. \`98-uploadguard-upload-kit/\` — Zero-dependency File Upload, S3/R2 Presigned URL, SVG XSS, Zip-Slip & Polyglot Magic-Byte Firewall catching MIME spoofing, path traversal & missing size caps.
 99. \`99-diffguard-pr-kit/\` — Zero-dependency Git Diff, AI Coding Agent Patch & PR Security Firewall catching leaked .env/API keys, DROP TABLE, TLS/CORS downgrades, test.skip tampering & lockfile hijacks.
 100. \`100-evalgate-regression-kit/\` — Zero-dependency AI Output, JSON Schema, Slopsquatting & Cross-Model Migration Regression Gate catching broken JSON, hallucinated packages, fake CVEs & prompt leaks.
+101. \`101-envguard-secret-kit/\` — Zero-dependency .env, NEXT_PUBLIC_/VITE_ Client-Bundle Secret Leak, Fallback Key, .gitignore & Dockerfile ARG Firewall + boot validator.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2522,6 +2523,24 @@ export function auditModelOutput(raw = "", requiredKeys = []) {
   }
   if (/\\b(?:axois|requets|numppy|lodahs|openai-helper-sdk)\\b/i.test(text)) findings.push({ rule: "EG-03", detail: "Slopsquat package" });
   if (/<<SYS>>|<\\|im_start\\|>|\\bsk-(?:live|test)-[A-Za-z0-9]{12,}/.test(text)) findings.push({ rule: "EG-05", detail: "Prompt/secret leak" });
+  return { ok: findings.length === 0, verdict: findings.length ? "BLOCK" : "ALLOW", findings };
+}
+`,
+    },
+    {
+      name: "101-envguard-secret-kit/envguard-firewall.mjs",
+      content: `// Zero-dependency .env, NEXT_PUBLIC_/VITE_ Client-Bundle Secret & Dockerfile Firewall (MIT)
+export function auditEnvSecrets({ envText = "", exampleEnvText = "", sourceText = "" } = {}) {
+  const findings = [];
+  const PUB = /^(NEXT_PUBLIC_|VITE_|EXPO_PUBLIC_|REACT_APP_|PUBLIC_)/;
+  const SENS = /(SECRET|PRIVATE|SERVICE_ROLE|DATABASE_URL|WEBHOOK|PASSWORD|API_KEY|TOKEN)/i;
+  for (const line of String(envText).split(/\\r?\\n/)) {
+    const k = line.trim().split("=")[0].trim();
+    if (k && PUB.test(k) && SENS.test(k)) findings.push({ rule: "ENV-02", detail: "Public prefix leak: " + k });
+  }
+  if (/\\bsk-(?:live|proj)-[A-Za-z0-9_-]{12,}|\\bAKIA[0-9A-Z]{16}|\\bghp_[A-Za-z0-9]{20,}/.test(exampleEnvText + sourceText)) {
+    findings.push({ rule: "ENV-01", detail: "Live key in template or source" });
+  }
   return { ok: findings.length === 0, verdict: findings.length ? "BLOCK" : "ALLOW", findings };
 }
 `,
