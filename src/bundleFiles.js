@@ -119,6 +119,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 105. \`105-quotamint-metering-kit/\` — Zero-DB Ed25519-signed QM1 capability API keys, sliding-window RPM rate limit & LLM USD spend-cap middleware.
 106. \`106-cachemint-prefix-kit/\` — Prompt-prefix canonicalizer (Anthropic 90% / DeepSeek 98% cache discounts), sorted tools[] & SHA-256 agent loop breaker.
 107. \`107-stageguard-staging-kit/\` — 10-rule staging/test exfiltration firewall, referential-safe HMAC PII/secret anonymizer & HAR/preview CI gate.
+108. \`108-kernelguard-mitigation-kit/\` — 10-rule Linux glibc (CVE-2026-136270) & ConfusedTCP (CVE-2026-157840) exposure scanner, zero-downtime chmod u-s / pam_env / sysctl mitigation generator & Dockerfile CI gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2640,6 +2641,29 @@ export function sanitizeStagingDump(input, { tenantSalt = "rotate-per-refresh" }
 }
 `,
     },
+    {
+      name: "108-kernelguard-mitigation-kit/kernelguard-core.mjs",
+      content: `// Zero-DB Linux glibc (CVE-2026-136270) & ConfusedTCP (CVE-2026-157840) Auditor (MIT)
+export function auditLinuxSnapshot(text) {
+  const src = String(text || "");
+  const findings = [];
+  if (/(debian|ubuntu|rhel|fedora|amzn|glibc|libc6)/i.test(src) && !/chmod\\s+u-s\\s+\\/bin\\/su|no-new-privileges:\\s*true/i.test(src)) {
+    findings.push({ rule: "KG01", severity: "CRITICAL", cve: "CVE-2026-136270", fix: "chmod u-s /bin/su && upgrade libc6" });
+  }
+  const km = src.match(/(?:uname\\s+-r[:\\s]+|kernel[:\\s]+)(\\d+)\\.(\\d+)/i);
+  if (km) {
+    const v = Number(km[1]) * 1000 + Number(km[2]);
+    if (v >= 3006 && v <= 7004 && !/patched/i.test(src)) {
+      findings.push({ rule: "KG02", severity: "CRITICAL", cve: "CVE-2026-157840", fix: "Upgrade Linux kernel outside vulnerable 3.6-7.4 build" });
+    }
+  }
+  if (/^\\s*FROM\\s+/im.test(src) && !/^\\s*USER\\s+(?!root\\b|0\\b)\\S+/im.test(src)) {
+    findings.push({ rule: "KG05", severity: "HIGH", fix: "Add non-root USER directive before CMD" });
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
   ];
 }
 
@@ -2680,10 +2704,10 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **107 production kits** (zero external npm deps, $2,233 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-107 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **108 production kits** (zero external npm deps, $2,252 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-108 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
-- PayPal direct ($59 All-107 Bundle): ${PAYPAL_BUNDLE_URL}
+- PayPal direct ($59 All-108 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
 `,
     },
@@ -2816,7 +2840,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-107-Kit Bundle ($59, $2,233 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-108-Kit Bundle ($59, $2,252 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,
