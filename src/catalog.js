@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "rlsguard-x402",
+    name: "RLSGuard x402",
+    tagline: "Zero-DB 10-rule Postgres & Supabase Row-Level Security (RLS), SECURITY DEFINER RPC & multi-tenant policy firewall, SQL hardener & CI gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://rlsguard.psyverse.fun",
+    mcpUrl: "https://rlsguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/rlsguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/rls/audit",
+    paidPriceUsd: 0.002,
+    kitName: "RLSGuard Postgres & Supabase RLS Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "kernelguard-x402",
     name: "KernelGuard x402",
     tagline: "Zero-DB 10-rule Linux glibc (CVE-2026-136270) & ConfusedTCP (CVE-2026-157840) exposure scanner, Dockerfile/sysctl CI gate & zero-downtime mitigation generator ($0.002–$0.003 Base USDC)",
@@ -1513,11 +1526,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-108-Kit Bundle",
+      name: "Sovereign AI Builder All-109-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "RLSGuard Postgres & Supabase RLS Kit", individualUsd: 19, folder: "109-rlsguard-rls-kit/" },
         { name: "KernelGuard Mitigation & CI Hardening Kit", individualUsd: 19, folder: "108-kernelguard-mitigation-kit/" },
         { name: "StageGuard Staging & Anonymizer Kit", individualUsd: 19, folder: "107-stageguard-staging-kit/" },
         { name: "CacheMint Prefix & Loop Breaker Kit", individualUsd: 19, folder: "106-cachemint-prefix-kit/" },
@@ -1701,6 +1715,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "rlsguard-x402": "109-rlsguard-rls-kit/",
   "kernelguard-x402": "108-kernelguard-mitigation-kit/",
   "stageguard-x402": "107-stageguard-staging-kit/",
   "cachemint-x402": "106-cachemint-prefix-kit/",

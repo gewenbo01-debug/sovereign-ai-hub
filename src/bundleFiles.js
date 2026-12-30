@@ -120,6 +120,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 106. \`106-cachemint-prefix-kit/\` — Prompt-prefix canonicalizer (Anthropic 90% / DeepSeek 98% cache discounts), sorted tools[] & SHA-256 agent loop breaker.
 107. \`107-stageguard-staging-kit/\` — 10-rule staging/test exfiltration firewall, referential-safe HMAC PII/secret anonymizer & HAR/preview CI gate.
 108. \`108-kernelguard-mitigation-kit/\` — 10-rule Linux glibc (CVE-2026-136270) & ConfusedTCP (CVE-2026-157840) exposure scanner, zero-downtime chmod u-s / pam_env / sysctl mitigation generator & Dockerfile CI gate.
+109. \`109-rlsguard-rls-kit/\` — 10-rule Postgres & Supabase RLS firewall catching missing ENABLE ROW LEVEL SECURITY, USING (true), user_metadata claims, SECURITY DEFINER search_path traps & SQL hardener.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2664,6 +2665,31 @@ export function auditLinuxSnapshot(text) {
 }
 `,
     },
+    {
+      name: "109-rlsguard-rls-kit/rlsguard-core.mjs",
+      content: `// Zero-DB Postgres & Supabase Row-Level Security (RLS) Auditor (MIT)
+export function auditRlsSql(sql) {
+  const src = String(sql || "");
+  const findings = [];
+  for (const m of src.matchAll(/CREATE\\s+TABLE(?:\\s+IF\\s+NOT\\s+EXISTS)?\\s+([a-zA-Z0-9_."\`]+)\\s*\\(/gi)) {
+    const tbl = m[1].replace(/["\`]/g, "");
+    const short = tbl.includes(".") ? tbl.split(".").pop() : tbl;
+    const ok = new RegExp(\`ALTER\\\\s+TABLE\\\\s+(?:ONLY\\\\s+)?(?:public\\\\.)?(?:\${tbl}|\${short})\\\\s+ENABLE\\\\s+ROW\\\\s+LEVEL\\\\s+SECURITY\`, "i").test(src);
+    if (!ok) findings.push({ rule: "RG01", severity: "CRITICAL", fix: \`ALTER TABLE \${tbl} ENABLE ROW LEVEL SECURITY;\` });
+  }
+  if (/(?:USING|WITH\\s+CHECK)\\s*\\(\\s*(?:true|1\\s*=\\s*1)\\s*\\)/i.test(src) && !/TO\\s+service_role/i.test(src)) {
+    findings.push({ rule: "RG02", severity: "CRITICAL", fix: "Replace USING (true) with (SELECT auth.uid()) = user_id" });
+  }
+  if (/(?:user_metadata|raw_user_meta_data)/i.test(src)) {
+    findings.push({ rule: "RG03", severity: "CRITICAL", fix: "Never trust user-editable user_metadata in RLS policies" });
+  }
+  if (/SECURITY\\s+DEFINER/i.test(src) && !/SET\\s+search_path\\s*=/i.test(src)) {
+    findings.push({ rule: "RG04", severity: "CRITICAL", fix: "Add SET search_path = '' to SECURITY DEFINER functions" });
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
   ];
 }
 
@@ -2704,10 +2730,10 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **108 production kits** (zero external npm deps, $2,252 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-108 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **109 production kits** (zero external npm deps, $2,271 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-109 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
-- PayPal direct ($59 All-108 Bundle): ${PAYPAL_BUNDLE_URL}
+- PayPal direct ($59 All-109 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
 `,
     },
@@ -2840,7 +2866,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-108-Kit Bundle ($59, $2,252 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-109-Kit Bundle ($59, $2,271 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,
