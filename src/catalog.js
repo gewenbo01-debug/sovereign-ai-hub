@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "planmint-x402",
+    name: "PlanMint x402",
+    tagline: "Zero-DB Postgres & Supabase EXPLAIN (ANALYZE, BUFFERS) JSON/text bottleneck parser, CREATE INDEX CONCURRENTLY DDL synthesizer & pganalyze ($149/mo) TCO alternative ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://planmint.psyverse.fun",
+    mcpUrl: "https://planmint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/planmint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/plan/audit",
+    paidPriceUsd: 0.002,
+    kitName: "PlanMint Postgres EXPLAIN & Index Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "rlsguard-x402",
     name: "RLSGuard x402",
     tagline: "Zero-DB 10-rule Postgres & Supabase Row-Level Security (RLS), SECURITY DEFINER RPC & multi-tenant policy firewall, SQL hardener & CI gate ($0.002–$0.003 Base USDC)",
@@ -1526,11 +1539,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-109-Kit Bundle",
+      name: "Sovereign AI Builder All-110-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PlanMint Postgres EXPLAIN & Index Kit", individualUsd: 19, folder: "110-planmint-query-kit/" },
         { name: "RLSGuard Postgres & Supabase RLS Kit", individualUsd: 19, folder: "109-rlsguard-rls-kit/" },
         { name: "KernelGuard Mitigation & CI Hardening Kit", individualUsd: 19, folder: "108-kernelguard-mitigation-kit/" },
         { name: "StageGuard Staging & Anonymizer Kit", individualUsd: 19, folder: "107-stageguard-staging-kit/" },
@@ -1715,6 +1729,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "planmint-x402": "110-planmint-query-kit/",
   "rlsguard-x402": "109-rlsguard-rls-kit/",
   "kernelguard-x402": "108-kernelguard-mitigation-kit/",
   "stageguard-x402": "107-stageguard-staging-kit/",
