@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "zoneguard-x402",
+    name: "ZoneGuard x402",
+    tagline: "Live DNS dangling CNAME subdomain takeover probe (14 cloud providers), crt.sh CT monitor & SPF/DMARC/CAA zonefile firewall ($0.01-$0.015 Base USDC)",
+    liveUrl: "https://zoneguard.psyverse.fun",
+    mcpUrl: "https://zoneguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/zoneguard-x402",
+    freeEndpoint: "/api/sample/probe",
+    paidEndpoint: "/api/zone/probe",
+    paidPriceUsd: 0.01,
+    kitName: "ZoneGuard DNS & Takeover Watchdog Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "termguard-x402",
     name: "TermGuard x402",
     tagline: "Terminal fingerprinting (DA1/XTVERSION/OSC 10-12), OSC 52 clipboard hijack, OSC 8 spoofing & SSH SendEnv firewall + sanitizer ($0.002–$0.003 Base USDC)",
@@ -1617,11 +1630,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-116-Kit Bundle",
+      name: "Sovereign AI Builder All-117-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ZoneGuard DNS & Takeover Watchdog Kit", individualUsd: 19, folder: "117-zoneguard-dns-kit/" },
         { name: "TermGuard Terminal, OSC & SSH Privacy Kit", individualUsd: 19, folder: "116-termguard-terminal-kit/" },
         { name: "StreamGuard SSE & WebSocket Resilience Kit", individualUsd: 19, folder: "115-streamguard-streaming-kit/" },
         { name: "TccGuard macOS TCC & Seatbelt Kit", individualUsd: 19, folder: "114-tccguard-macos-kit/" },
@@ -1813,6 +1827,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "zoneguard-x402": "117-zoneguard-dns-kit/",
   "termguard-x402": "116-termguard-terminal-kit/",
   "streamguard-x402": "115-streamguard-streaming-kit/",
   "tccguard-x402": "114-tccguard-macos-kit/",

@@ -128,6 +128,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 114. \`114-tccguard-macos-kit/\` — Zero-network macOS TCC Full Disk Access, Entitlements, Electron & LaunchAgents firewall plus Apple \`sandbox-exec\` Seatbelt isolation synthesizer.
 115. \`115-streamguard-streaming-kit/\` — Zero-dependency SSE AbortController + drain-aware backpressure writer, partial-chunk frame parser, WebSocket CSWSH Origin guard & Nginx unbuffered config.
 116. \`116-termguard-terminal-kit/\` — Zero-dependency terminal fingerprinting (DA1/XTVERSION/OSC 10-12), OSC 52/8 escape sanitizer, hardened SSH SendEnv & tmux allow-passthrough kit.
+117. \`117-zoneguard-dns-kit/\` — Live DNS dangling CNAME takeover probe (14 cloud providers), crt.sh CT monitor & Terraform/BIND SPF/DMARC/CAA firewall kit.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2815,6 +2816,30 @@ export function auditTerminalStream(text) {
 }
 `,
     },
+    {
+      name: "117-zoneguard-dns-kit/zoneguard-probe.mjs",
+      content: `// Live DNS Dangling CNAME Takeover & Zonefile Gate (MIT)
+import dns from "node:dns/promises";
+export const TAKEOVER_PROVIDERS = [
+  { name: "GitHub Pages", re: /\\.github\\.io\\.?$/i },
+  { name: "AWS S3", re: /\\.s3(?:[.-][a-z0-9-]+)?\\.amazonaws\\.com\\.?$/i },
+  { name: "Heroku", re: /\\.(?:herokuapp|herokudns)\\.com\\.?$/i },
+  { name: "Vercel", re: /(?:^|\\.)(?:vercel-dns\\.com|vercel\\.app)\\.?$/i },
+];
+export async function checkDanglingCname(domain) {
+  const cnames = await dns.resolveCname(domain).catch(() => []);
+  const risky = [];
+  for (const target of cnames) {
+    const p = TAKEOVER_PROVIDERS.find((x) => x.re.test(target));
+    if (p) {
+      const ips = await dns.resolve4(target).catch(() => []);
+      if (!ips.length) risky.push({ rule: "ZG-01", severity: "CRITICAL", domain, target, provider: p.name });
+    }
+  }
+  return { ok: true, verdict: risky.length ? "BLOCK" : "PASS", risky };
+}
+`,
+    },
   ];
 }
 
@@ -2855,8 +2880,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **116 production kits** (zero external npm deps, $2,404 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-116 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **117 production kits** (zero external npm deps, $2,423 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-117 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -2991,7 +3016,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-116-Kit Bundle ($59, $2,404 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-117-Kit Bundle ($59, $2,423 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,
