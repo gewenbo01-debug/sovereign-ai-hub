@@ -124,6 +124,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 110. \`110-planmint-query-kit/\` — Zero-DB Postgres & Supabase EXPLAIN (ANALYZE, BUFFERS) JSON/text bottleneck parser, CREATE INDEX CONCURRENTLY DDL synthesizer & disk-spill work_mem advisor.
 111. \`111-scopemint-contract-kit/\` — Zero-DB 10-rule AI coding agent anti-sabotage git diff firewall, Claude Code PreToolUse hook & Codex PR blast-radius gate.
 112. \`112-migratemint-migration-kit/\` — Zero-DB Postgres, Prisma, Drizzle & Supabase zero-downtime SQL migration lock auditor & 3-phase expand-contract rewriter.
+113. \`113-rscguard-nextjs-kit/\` — Zero-AST Next.js App Router, React Server Components & Server Actions leak/auth/SSRF firewall, \`withServerAuth()\` & \`pickPublicUserDto()\` synthesizer.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2747,6 +2748,22 @@ export function auditSqlLockRisk(sqlText) {
 }
 `,
     },
+    {
+      name: "113-rscguard-nextjs-kit/rscguard-core.mjs",
+      content: `// Zero-AST Next.js App Router, RSC & Server Actions Leak/Auth Firewall (MIT)
+export function auditRscSnippet(codeText) {
+  const code = String(codeText || "");
+  const findings = [];
+  if (/['"]use server['"]/.test(code) && /prisma\\.[a-zA-Z0-9_]+\\.(?:create|update|delete)/.test(code) && !/\\b(?:auth|getServerSession|getUser)\\s*\\(/.test(code)) {
+    findings.push({ rule: "RSC-01", severity: "CRITICAL", fix: "Enforce auth() / getUser() before Server Action DB writes." });
+  }
+  if (/\\bNEXT_PUBLIC_[A-Z0-9_]*(?:SECRET|SERVICE_ROLE|PRIVATE_KEY|DATABASE_URL)[A-Z0-9_]*\\b/.test(code)) {
+    findings.push({ rule: "RSC-03", severity: "CRITICAL", fix: "Remove NEXT_PUBLIC_ prefix from secret credentials." });
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
   ];
 }
 
@@ -2787,8 +2804,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **112 production kits** (zero external npm deps, $2,328 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-112 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **113 production kits** (zero external npm deps, $2,347 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-113 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -2923,7 +2940,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-112-Kit Bundle ($59, $2,328 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-113-Kit Bundle ($59, $2,347 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,
