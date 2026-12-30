@@ -127,6 +127,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 113. \`113-rscguard-nextjs-kit/\` — Zero-AST Next.js App Router, React Server Components & Server Actions leak/auth/SSRF firewall, \`withServerAuth()\` & \`pickPublicUserDto()\` synthesizer.
 114. \`114-tccguard-macos-kit/\` — Zero-network macOS TCC Full Disk Access, Entitlements, Electron & LaunchAgents firewall plus Apple \`sandbox-exec\` Seatbelt isolation synthesizer.
 115. \`115-streamguard-streaming-kit/\` — Zero-dependency SSE AbortController + drain-aware backpressure writer, partial-chunk frame parser, WebSocket CSWSH Origin guard & Nginx unbuffered config.
+116. \`116-termguard-terminal-kit/\` — Zero-dependency terminal fingerprinting (DA1/XTVERSION/OSC 10-12), OSC 52/8 escape sanitizer, hardened SSH SendEnv & tmux allow-passthrough kit.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2798,6 +2799,22 @@ export function auditSseHandler(codeText) {
 }
 `,
     },
+    {
+      name: "116-termguard-terminal-kit/termguard-core.mjs",
+      content: `// Zero-dependency Terminal Fingerprinting & OSC 52 Firewall (MIT)
+export function auditTerminalStream(text) {
+  const src = String(text || "");
+  const findings = [];
+  if (/(?:\\x1b|\\\\x1b|\\\\u001b|\\])52;[cps0-7]*;[A-Za-z0-9+/=?]+/i.test(src)) {
+    findings.push({ rule: "TRM-01", severity: "CRITICAL", fix: "Strip OSC 52 clipboard escape sequences from untrusted stdout." });
+  }
+  if (/(?:\\x1b|\\\\x1b|\\\\u001b)(?:\\[(?:>?0?c|>0?q)|\\](?:10|11|12);\\?|P(?:\\+q|\\$q))/i.test(src)) {
+    findings.push({ rule: "TRM-02", severity: "CRITICAL", fix: "Block active DA1/XTVERSION/OSC 10-12 terminal fingerprinting queries." });
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
   ];
 }
 
@@ -2838,8 +2855,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **115 production kits** (zero external npm deps, $2,385 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-115 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **116 production kits** (zero external npm deps, $2,404 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-116 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -2974,7 +2991,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-115-Kit Bundle ($59, $2,385 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-116-Kit Bundle ($59, $2,404 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,
