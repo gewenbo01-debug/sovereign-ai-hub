@@ -123,6 +123,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 109. \`109-rlsguard-rls-kit/\` — 10-rule Postgres & Supabase RLS firewall catching missing ENABLE ROW LEVEL SECURITY, USING (true), user_metadata claims, SECURITY DEFINER search_path traps & SQL hardener.
 110. \`110-planmint-query-kit/\` — Zero-DB Postgres & Supabase EXPLAIN (ANALYZE, BUFFERS) JSON/text bottleneck parser, CREATE INDEX CONCURRENTLY DDL synthesizer & disk-spill work_mem advisor.
 111. \`111-scopemint-contract-kit/\` — Zero-DB 10-rule AI coding agent anti-sabotage git diff firewall, Claude Code PreToolUse hook & Codex PR blast-radius gate.
+112. \`112-migratemint-migration-kit/\` — Zero-DB Postgres, Prisma, Drizzle & Supabase zero-downtime SQL migration lock auditor & 3-phase expand-contract rewriter.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2727,6 +2728,25 @@ export function auditDiffSnippet(diffText, forbidden = [".github/", "src/auth/",
 }
 `,
     },
+    {
+      name: "112-migratemint-migration-kit/migratemint-core.mjs",
+      content: `// Zero-DB Postgres, Prisma & Drizzle Zero-Downtime SQL Migration Lock Auditor (MIT)
+export function auditSqlLockRisk(sqlText) {
+  const sql = String(sqlText || "");
+  const findings = [];
+  if (/CREATE\\s+(?:UNIQUE\\s+)?INDEX\\b(?![^;]*CONCURRENTLY)/i.test(sql)) {
+    findings.push({ rule: "MIG-01", severity: "HIGH", fix: "Use CREATE INDEX CONCURRENTLY outside transactions." });
+  }
+  if (/ALTER\\s+TABLE[^;]*ALTER\\s+COLUMN[^;]*TYPE\\b/i.test(sql)) {
+    findings.push({ rule: "MIG-03", severity: "HIGH", fix: "Use shadow column expand-contract + batched backfill." });
+  }
+  if (!/SET\\s+(?:LOCAL\\s+)?lock_timeout/i.test(sql)) {
+    findings.push({ rule: "MIG-05", severity: "HIGH", fix: "Prepend SET lock_timeout = '2s'; SET statement_timeout = '15s';" });
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
   ];
 }
 
@@ -2767,8 +2787,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **111 production kits** (zero external npm deps, $2,309 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-111 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **112 production kits** (zero external npm deps, $2,328 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-112 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -2903,7 +2923,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-111-Kit Bundle ($59, $2,309 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-112-Kit Bundle ($59, $2,328 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

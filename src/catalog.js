@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "migratemint-x402",
+    name: "MigrateMint x402",
+    tagline: "Zero-DB Postgres, Prisma, Drizzle & Supabase zero-downtime SQL migration lock auditor, 3-phase expand-contract rollout rewriter & CI gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://migratemint.psyverse.fun",
+    mcpUrl: "https://migratemint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/migratemint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/migrate/audit",
+    paidPriceUsd: 0.002,
+    kitName: "MigrateMint Zero-Downtime SQL Migration Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "scopemint-x402",
     name: "ScopeMint x402",
     tagline: "Zero-DB 10-rule AI coding agent anti-sabotage git diff firewall, Claude Code PreToolUse hook & Codex PR blast-radius gate ($0.002–$0.003 Base USDC)",
@@ -1552,11 +1565,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-111-Kit Bundle",
+      name: "Sovereign AI Builder All-112-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "MigrateMint Zero-Downtime SQL Migration Kit", individualUsd: 19, folder: "112-migratemint-migration-kit/" },
         { name: "ScopeMint Anti-Sabotage & Contract Kit", individualUsd: 19, folder: "111-scopemint-contract-kit/" },
         { name: "PlanMint Postgres EXPLAIN & Index Kit", individualUsd: 19, folder: "110-planmint-query-kit/" },
         { name: "RLSGuard Postgres & Supabase RLS Kit", individualUsd: 19, folder: "109-rlsguard-rls-kit/" },
@@ -1743,6 +1757,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "migratemint-x402": "112-migratemint-migration-kit/",
   "scopemint-x402": "111-scopemint-contract-kit/",
   "planmint-x402": "110-planmint-query-kit/",
   "rlsguard-x402": "109-rlsguard-rls-kit/",
