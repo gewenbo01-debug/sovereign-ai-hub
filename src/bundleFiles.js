@@ -2817,6 +2817,26 @@ export function auditTerminalStream(text) {
 `,
     },
     {
+      name: "118-linkguard-affiliate-kit/linkguard-probe.mjs",
+      content: `// Live Multi-Hop Affiliate Redirect & ?ref= Stripping Probe (MIT)
+export async function traceAffiliateHops(startUrl, maxHops = 8) {
+  let url = startUrl;
+  const hops = [];
+  for (let i = 0; i < maxHops; i++) {
+    const res = await fetch(url, { method: "GET", redirect: "manual" });
+    const loc = res.headers.get("location");
+    hops.push({ hop: i + 1, url, status: res.status, location: loc || null });
+    if (![301, 302, 303, 307, 308].includes(res.status) || !loc) break;
+    url = new URL(loc, url).toString();
+  }
+  const startKeys = [...new URL(startUrl).searchParams.keys()];
+  const endUrl = new URL(hops[hops.length - 1].url);
+  const dropped = startKeys.filter((k) => !endUrl.searchParams.has(k));
+  return { ok: dropped.length === 0 && hops[hops.length - 1].status < 400, dropped, hops };
+}
+`,
+    },
+    {
       name: "117-zoneguard-dns-kit/zoneguard-probe.mjs",
       content: `// Live DNS Dangling CNAME Takeover & Zonefile Gate (MIT)
 import dns from "node:dns/promises";
@@ -2880,8 +2900,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **117 production kits** (zero external npm deps, $2,423 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-117 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **118 production kits** (zero external npm deps, $2,442 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-118 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3016,7 +3036,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-117-Kit Bundle ($59, $2,423 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-118-Kit Bundle ($59, $2,442 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

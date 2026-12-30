@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "linkguard-x402",
+    name: "LinkGuard x402",
+    tagline: "Live SSRF-hardened affiliate redirect tracer, silent ?ref=/utm_* parameter-stripping detector & FTC rel=sponsored firewall ($0.005-$0.01 Base USDC)",
+    liveUrl: "https://linkguard.psyverse.fun",
+    mcpUrl: "https://linkguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/linkguard-x402",
+    freeEndpoint: "/api/sample/probe",
+    paidEndpoint: "/api/link/probe",
+    paidPriceUsd: 0.01,
+    kitName: "LinkGuard Affiliate & Attribution Hardening Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "zoneguard-x402",
     name: "ZoneGuard x402",
     tagline: "Live DNS dangling CNAME subdomain takeover probe (14 cloud providers), crt.sh CT monitor & SPF/DMARC/CAA zonefile firewall ($0.01-$0.015 Base USDC)",
@@ -1630,11 +1643,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-117-Kit Bundle",
+      name: "Sovereign AI Builder All-118-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "LinkGuard Affiliate & Attribution Hardening Kit", individualUsd: 19, folder: "118-linkguard-affiliate-kit/" },
         { name: "ZoneGuard DNS & Takeover Watchdog Kit", individualUsd: 19, folder: "117-zoneguard-dns-kit/" },
         { name: "TermGuard Terminal, OSC & SSH Privacy Kit", individualUsd: 19, folder: "116-termguard-terminal-kit/" },
         { name: "StreamGuard SSE & WebSocket Resilience Kit", individualUsd: 19, folder: "115-streamguard-streaming-kit/" },
@@ -1827,6 +1841,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "linkguard-x402": "118-linkguard-affiliate-kit/",
   "zoneguard-x402": "117-zoneguard-dns-kit/",
   "termguard-x402": "116-termguard-terminal-kit/",
   "streamguard-x402": "115-streamguard-streaming-kit/",
