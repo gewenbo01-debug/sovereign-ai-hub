@@ -122,6 +122,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 108. \`108-kernelguard-mitigation-kit/\` — 10-rule Linux glibc (CVE-2026-136270) & ConfusedTCP (CVE-2026-157840) exposure scanner, zero-downtime chmod u-s / pam_env / sysctl mitigation generator & Dockerfile CI gate.
 109. \`109-rlsguard-rls-kit/\` — 10-rule Postgres & Supabase RLS firewall catching missing ENABLE ROW LEVEL SECURITY, USING (true), user_metadata claims, SECURITY DEFINER search_path traps & SQL hardener.
 110. \`110-planmint-query-kit/\` — Zero-DB Postgres & Supabase EXPLAIN (ANALYZE, BUFFERS) JSON/text bottleneck parser, CREATE INDEX CONCURRENTLY DDL synthesizer & disk-spill work_mem advisor.
+111. \`111-scopemint-contract-kit/\` — Zero-DB 10-rule AI coding agent anti-sabotage git diff firewall, Claude Code PreToolUse hook & Codex PR blast-radius gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2707,6 +2708,25 @@ export function analyzePlanSnippet(raw) {
 }
 `,
     },
+    {
+      name: "111-scopemint-contract-kit/scopemint-core.mjs",
+      content: `// Zero-DB AI Coding Agent Anti-Sabotage & Scope Contract Diff Firewall (MIT)
+export function auditDiffSnippet(diffText, forbidden = [".github/", "src/auth/", "src/billing/"]) {
+  const raw = String(diffText || "");
+  const findings = [];
+  for (const pathPrefix of forbidden) {
+    if (raw.includes("+++ b/" + pathPrefix)) findings.push({ rule: "SCP-01", severity: "HIGH", pathPrefix });
+  }
+  if (/^\\+.*(@ts-ignore|@ts-nocheck|eslint-disable|\\|\\|\\s*true)/m.test(raw)) {
+    findings.push({ rule: "SCP-04", severity: "HIGH" });
+  }
+  if (/^-.*\\b(assert|expect)\\s*[.(]/m.test(raw) || /^\\+.*\\.(skip|only)\\s*\\(/m.test(raw)) {
+    findings.push({ rule: "SCP-02", severity: "CRITICAL" });
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
   ];
 }
 
@@ -2747,8 +2767,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **110 production kits** (zero external npm deps, $2,290 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-110 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **111 production kits** (zero external npm deps, $2,309 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-111 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -2883,7 +2903,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-110-Kit Bundle ($59, $2,290 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-111-Kit Bundle ($59, $2,309 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "scopemint-x402",
+    name: "ScopeMint x402",
+    tagline: "Zero-DB 10-rule AI coding agent anti-sabotage git diff firewall, Claude Code PreToolUse hook & Codex PR blast-radius gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://scopemint.psyverse.fun",
+    mcpUrl: "https://scopemint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/scopemint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/scope/audit",
+    paidPriceUsd: 0.002,
+    kitName: "ScopeMint Anti-Sabotage & Contract Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "planmint-x402",
     name: "PlanMint x402",
     tagline: "Zero-DB Postgres & Supabase EXPLAIN (ANALYZE, BUFFERS) JSON/text bottleneck parser, CREATE INDEX CONCURRENTLY DDL synthesizer & pganalyze ($149/mo) TCO alternative ($0.002–$0.003 Base USDC)",
@@ -1539,11 +1552,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-110-Kit Bundle",
+      name: "Sovereign AI Builder All-111-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ScopeMint Anti-Sabotage & Contract Kit", individualUsd: 19, folder: "111-scopemint-contract-kit/" },
         { name: "PlanMint Postgres EXPLAIN & Index Kit", individualUsd: 19, folder: "110-planmint-query-kit/" },
         { name: "RLSGuard Postgres & Supabase RLS Kit", individualUsd: 19, folder: "109-rlsguard-rls-kit/" },
         { name: "KernelGuard Mitigation & CI Hardening Kit", individualUsd: 19, folder: "108-kernelguard-mitigation-kit/" },
@@ -1729,6 +1743,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "scopemint-x402": "111-scopemint-contract-kit/",
   "planmint-x402": "110-planmint-query-kit/",
   "rlsguard-x402": "109-rlsguard-rls-kit/",
   "kernelguard-x402": "108-kernelguard-mitigation-kit/",
