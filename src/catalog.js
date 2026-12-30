@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "stageguard-x402",
+    name: "StageGuard x402",
+    tagline: "Zero-DB 10-rule staging & test environment exfiltration firewall, referential-safe HMAC SQL/JSON PII & secret anonymizer, and preview PR/HAR CI gate ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://stageguard.psyverse.fun",
+    mcpUrl: "https://stageguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/stageguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/stage/audit",
+    paidPriceUsd: 0.002,
+    kitName: "StageGuard Staging & Anonymizer Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "cachemint-x402",
     name: "CacheMint x402",
     tagline: "Deterministic LLM prompt-prefix canonicalizer (Anthropic 90% / OpenAI 75% / DeepSeek 98% cache discounts), SHA-256 agent loop breaker & 10-rule CI gate ($0.002–$0.003 Base USDC)",
@@ -1487,11 +1500,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-106-Kit Bundle",
+      name: "Sovereign AI Builder All-107-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "StageGuard Staging & Anonymizer Kit", individualUsd: 19, folder: "107-stageguard-staging-kit/" },
         { name: "CacheMint Prefix & Loop Breaker Kit", individualUsd: 19, folder: "106-cachemint-prefix-kit/" },
         { name: "QuotaMint Stateless Metering Kit", individualUsd: 19, folder: "105-quotamint-metering-kit/" },
         { name: "AuditMint SOC2 Compliance Ledger Kit", individualUsd: 19, folder: "104-auditmint-compliance-kit/" },
@@ -1673,6 +1687,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "stageguard-x402": "107-stageguard-staging-kit/",
   "cachemint-x402": "106-cachemint-prefix-kit/",
   "quotamint-x402": "105-quotamint-metering-kit/",
   "auditmint-x402": "104-auditmint-compliance-kit/",

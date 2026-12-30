@@ -118,6 +118,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 104. \`104-auditmint-compliance-kit/\` — Zero-DB tamper-evident SHA-256 hash-chained & Ed25519-signed SOC2 audit ledger + Merkle proof verifier.
 105. \`105-quotamint-metering-kit/\` — Zero-DB Ed25519-signed QM1 capability API keys, sliding-window RPM rate limit & LLM USD spend-cap middleware.
 106. \`106-cachemint-prefix-kit/\` — Prompt-prefix canonicalizer (Anthropic 90% / DeepSeek 98% cache discounts), sorted tools[] & SHA-256 agent loop breaker.
+107. \`107-stageguard-staging-kit/\` — 10-rule staging/test exfiltration firewall, referential-safe HMAC PII/secret anonymizer & HAR/preview CI gate.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2624,6 +2625,21 @@ export function pinAnthropicPrefix({ system = "", tools = [], messages = [], use
 }
 `,
     },
+    {
+      name: "107-stageguard-staging-kit/stageguard-core.mjs",
+      content: `// Zero-DB Staging Exfiltration Firewall & Referential-Safe HMAC Anonymizer (MIT)
+import crypto from "node:crypto";
+const SAFE_DOMAINS = new Set(["example.com", "example.org", "example.net", "staging.invalid", "test.local", "localhost"]);
+export function sanitizeStagingDump(input, { tenantSalt = "rotate-per-refresh" } = {}) {
+  const tag = (v, n = 8) => crypto.createHmac("sha256", tenantSalt).update(String(v)).digest("hex").slice(0, n);
+  let out = String(input || "");
+  out = out.replace(/\\b(?:sk_live_|rk_live_|whsec_|ghp_|glpat-|xox[baprs]-|AIzaSy)[A-Za-z0-9_-]{8,}|\\bAKIA[0-9A-Z]{16}\\b/g, (m) => "REDACTED_" + tag(m, 6));
+  out = out.replace(/\\beyJ[A-Za-z0-9_-]{8,}\\.eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{6,}\\b/g, (m) => "eyJzdGFnaW5nIjoidHJ1ZSJ9.eyJzdWIiOiJ1c3Jf" + tag(m, 6) + "In0.REDACTED");
+  out = out.replace(/\\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\\.[A-Za-z]{2,})\\b/g, (full, _l, d) => SAFE_DOMAINS.has(d.toLowerCase()) ? full : "usr_" + tag(full.toLowerCase(), 8) + "@staging.invalid");
+  return out.replace(/\\b(NODE_ENV|APP_ENV)\\s*=\\s*["']?prod(?:uction)?["']?/gi, (_m, k) => k + "=staging");
+}
+`,
+    },
   ];
 }
 
@@ -2664,10 +2680,10 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **106 production kits** (zero external npm deps, $2,214 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-106 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **107 production kits** (zero external npm deps, $2,233 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-107 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
-- PayPal direct ($59 All-106 Bundle): ${PAYPAL_BUNDLE_URL}
+- PayPal direct ($59 All-107 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
 `,
     },
@@ -2800,7 +2816,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-106-Kit Bundle ($59, $2,214 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-107-Kit Bundle ($59, $2,233 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

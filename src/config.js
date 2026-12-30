@@ -27,8 +27,8 @@ export const PRICING = {
   starterBundleIndividualUsd: 95,
   starterBundleSavingsUsd: 86,
   bundleUsd: 59,
-  individualTotalUsd: 2214,
-  bundleSavingsUsd: 2155,
+  individualTotalUsd: 2233,
+  bundleSavingsUsd: 2174,
 };
 
 export const EVM_PAYMENT_CHAINS = {
@@ -142,7 +142,7 @@ export const GUIDE_PAGES = [
       },
       {
         q: "Where can I test the exact fee leakage for my ticket size?",
-        a: "Use the interactive calculator above or run our live PayRail Radar tool (/tools/payrail-radar) and unlock the $9 Top-5 Starter Pack or $59 All-106-Kit Bundle.",
+        a: "Use the interactive calculator above or run our live PayRail Radar tool (/tools/payrail-radar) and unlock the $9 Top-5 Starter Pack or $59 All-107-Kit Bundle.",
       },
     ],
   },
@@ -262,7 +262,7 @@ export const GUIDE_PAGES = [
       },
       {
         q: "How do I test error deduplication and source-map parsing before deploying?",
-        a: "Use our free live ErrorPulse sandbox (/tools/errorpulse-x402) or unlock the $9 Top-5 Starter Pack / $59 All-106-Kit Bundle for the standalone Node/TS source module.",
+        a: "Use our free live ErrorPulse sandbox (/tools/errorpulse-x402) or unlock the $9 Top-5 Starter Pack / $59 All-107-Kit Bundle for the standalone Node/TS source module.",
       },
       {
         q: "Does a lightweight sendBeacon collector strip PII like emails and Bearer tokens?",
