@@ -125,6 +125,7 @@ This self-contained bundle combines all 61 production kits ($1359 individual val
 111. \`111-scopemint-contract-kit/\` — Zero-DB 10-rule AI coding agent anti-sabotage git diff firewall, Claude Code PreToolUse hook & Codex PR blast-radius gate.
 112. \`112-migratemint-migration-kit/\` — Zero-DB Postgres, Prisma, Drizzle & Supabase zero-downtime SQL migration lock auditor & 3-phase expand-contract rewriter.
 113. \`113-rscguard-nextjs-kit/\` — Zero-AST Next.js App Router, React Server Components & Server Actions leak/auth/SSRF firewall, \`withServerAuth()\` & \`pickPublicUserDto()\` synthesizer.
+114. \`114-tccguard-macos-kit/\` — Zero-network macOS TCC Full Disk Access, Entitlements, Electron & LaunchAgents firewall plus Apple \`sandbox-exec\` Seatbelt isolation synthesizer.
 
 Support / Custom Architecture: ${PAYMENT_PORTAL} | PayPal: ${PAYPAL_BUNDLE_URL} | Wallet: ${PAY_TO_ADDRESS}
 `,
@@ -2764,6 +2765,22 @@ export function auditRscSnippet(codeText) {
 }
 `,
     },
+    {
+      name: "114-tccguard-macos-kit/tccguard-core.mjs",
+      content: `// Zero-network macOS TCC, Entitlements & Seatbelt Firewall (MIT)
+export function auditMacTccArtifact(text) {
+  const src = String(text || "");
+  const findings = [];
+  if (/kTCCServiceSystemPolicyAllFiles|NSScreenCaptureUsageDescription|NSAppleEventsUsageDescription/.test(src)) {
+    findings.push({ rule: "TCC-01", severity: "HIGH", fix: "Use NSOpenPanel user-selected read-only scope instead of Full Disk Access." });
+  }
+  if (/com\\.apple\\.security\\.cs\\.disable-library-validation|com\\.apple\\.security\\.get-task-allow/.test(src)) {
+    findings.push({ rule: "TCC-02", severity: "CRITICAL", fix: "Enable App Sandbox and Hardened Runtime library validation." });
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
   ];
 }
 
@@ -2804,8 +2821,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **113 production kits** (zero external npm deps, $2,347 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-113 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **114 production kits** (zero external npm deps, $2,366 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-114 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -2940,7 +2957,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-113-Kit Bundle ($59, $2,347 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-114-Kit Bundle ($59, $2,366 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

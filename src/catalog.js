@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "tccguard-x402",
+    name: "TccGuard x402",
+    tagline: "macOS TCC Full Disk Access, entitlements, Electron & LaunchAgents firewall + Apple sandbox-exec Seatbelt generator ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://tccguard.psyverse.fun",
+    mcpUrl: "https://tccguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/tccguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/tcc/audit",
+    paidPriceUsd: 0.002,
+    kitName: "TccGuard macOS TCC & Seatbelt Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "rscguard-x402",
     name: "RscGuard x402",
     tagline: "Zero-AST Next.js App Router, React Server Components & Server Actions leak/auth/SSRF firewall, withServerAuth + DTO hardening synthesizer & CI gate ($0.002–$0.003 Base USDC)",
@@ -1578,11 +1591,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-113-Kit Bundle",
+      name: "Sovereign AI Builder All-114-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TccGuard macOS TCC & Seatbelt Kit", individualUsd: 19, folder: "114-tccguard-macos-kit/" },
         { name: "RscGuard Next.js RSC & Actions Kit", individualUsd: 19, folder: "113-rscguard-nextjs-kit/" },
         { name: "MigrateMint Zero-Downtime SQL Migration Kit", individualUsd: 19, folder: "112-migratemint-migration-kit/" },
         { name: "ScopeMint Anti-Sabotage & Contract Kit", individualUsd: 19, folder: "111-scopemint-contract-kit/" },
@@ -1771,6 +1785,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "tccguard-x402": "114-tccguard-macos-kit/",
   "rscguard-x402": "113-rscguard-nextjs-kit/",
   "migratemint-x402": "112-migratemint-migration-kit/",
   "scopemint-x402": "111-scopemint-contract-kit/",
