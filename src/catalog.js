@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "streamguard-x402",
+    name: "StreamGuard x402",
+    tagline: "SSE, AI token-streaming & WebSocket resilience firewall, SSRF-safe live header buffering probe, and AbortController + backpressure synthesizer ($0.002–$0.003 Base USDC)",
+    liveUrl: "https://streamguard.psyverse.fun",
+    mcpUrl: "https://streamguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/streamguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/stream/audit",
+    paidPriceUsd: 0.002,
+    kitName: "StreamGuard SSE & WebSocket Resilience Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "tccguard-x402",
     name: "TccGuard x402",
     tagline: "macOS TCC Full Disk Access, entitlements, Electron & LaunchAgents firewall + Apple sandbox-exec Seatbelt generator ($0.002–$0.003 Base USDC)",
@@ -1591,11 +1604,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-114-Kit Bundle",
+      name: "Sovereign AI Builder All-115-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "StreamGuard SSE & WebSocket Resilience Kit", individualUsd: 19, folder: "115-streamguard-streaming-kit/" },
         { name: "TccGuard macOS TCC & Seatbelt Kit", individualUsd: 19, folder: "114-tccguard-macos-kit/" },
         { name: "RscGuard Next.js RSC & Actions Kit", individualUsd: 19, folder: "113-rscguard-nextjs-kit/" },
         { name: "MigrateMint Zero-Downtime SQL Migration Kit", individualUsd: 19, folder: "112-migratemint-migration-kit/" },
@@ -1785,6 +1799,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "streamguard-x402": "115-streamguard-streaming-kit/",
   "tccguard-x402": "114-tccguard-macos-kit/",
   "rscguard-x402": "113-rscguard-nextjs-kit/",
   "migratemint-x402": "112-migratemint-migration-kit/",
