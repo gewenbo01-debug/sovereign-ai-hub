@@ -2825,6 +2825,17 @@ export function auditTerminalStream(text) {
 `,
     },
     {
+      name: "126-repoguard-supply-kit/repoguard-firewall.mjs",
+      content: `// Zero-dependency APT/Docker/pip/npm Repo-Trust Bypass Firewall (MIT)
+export function auditRepoBypass(src) {
+  const s = String(src || "");
+  const aptBypass = /\\[[^\\]]*trusted\\s*=\\s*yes[^\\]]*\\]|Verify-(?:Peer|Host)\\s+["']?false|AllowInsecureRepositories\\s+["']?true|Check-Valid-Until\\s+["']?false/i.test(s);
+  const pkgBypass = /--allow-untrusted|--nogpgcheck|--trusted-host|strict-ssl\\s+(?:false|=false)|NODE_TLS_REJECT_UNAUTHORIZED=0|\\bapt-key\\s+add\\b/i.test(s);
+  return { verdict: aptBypass || pkgBypass ? "BLOCK" : "PASS", aptBypass, pkgBypass };
+}
+`,
+    },
+    {
       name: "125-macinfer-apple-silicon-kit/macinfer-guard.mjs",
       content: `// Apple Silicon Unified Memory Headroom & Swap-Thrashing Guard (MIT)
 export function checkMacUnifiedMemory({ totalRamGb = 64, totalParamsB = 35, bpw = 4.5, contextTokens = 32768, kvQuant = "q8_0" } = {}) {
@@ -2991,8 +3002,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **125 production kits** (zero external npm deps, $2,575 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-125 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **126 production kits** (zero external npm deps, $2,594 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-126 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3127,7 +3138,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-125-Kit Bundle ($59, $2,575 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-126-Kit Bundle ($59, $2,594 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

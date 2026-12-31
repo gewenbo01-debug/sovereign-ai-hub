@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "repoguard-x402",
+    name: "RepoGuard x402",
+    tagline: "APT/Docker/pip/npm package-repo trust-bypass auditor (RPO-01..RPO-10), SSRF-safe live TLS & InRelease Valid-Until probe, and DEB822 Signed-By hardener ($0.01 Base USDC)",
+    liveUrl: "https://repoguard.psyverse.fun",
+    mcpUrl: "https://repoguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/repoguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/repo/audit",
+    paidPriceUsd: 0.01,
+    kitName: "RepoGuard Supply-Chain & DEB822 Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "macinfer-x402",
     name: "MacInfer x402",
     tagline: "Apple Silicon M1-M5 unified-memory LLM sizing, Ollama/MLX swap-thrashing & Q2_K auditor, roofline tok/s & cloud break-even oracle ($0.01 Base USDC)",
@@ -1734,11 +1747,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-125-Kit Bundle",
+      name: "Sovereign AI Builder All-126-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "RepoGuard Supply-Chain & DEB822 Kit", individualUsd: 19, folder: "126-repoguard-supply-kit/" },
         { name: "MacInfer Apple Silicon Guard & Hybrid Router Kit", individualUsd: 19, folder: "125-macinfer-apple-silicon-kit/" },
         { name: "ProbeGuard CLI/IDE Stripping Proxy & Telemetry Kit", individualUsd: 19, folder: "124-probeguard-telemetry-kit/" },
         { name: "TurnGuard Turn-Diff & Egress Kit", individualUsd: 19, folder: "123-turnguard-egress-kit/" },
@@ -1939,6 +1953,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "repoguard-x402": "126-repoguard-supply-kit/",
   "macinfer-x402": "125-macinfer-apple-silicon-kit/",
   "probeguard-x402": "124-probeguard-telemetry-kit/",
   "turnguard-x402": "123-turnguard-egress-kit/",
