@@ -2825,6 +2825,16 @@ export function auditTerminalStream(text) {
 `,
     },
     {
+      name: "123-turnguard-egress-kit/turnguard-audit.mjs",
+      content: `// ChatGPT Desktop codex_turn_diff_event Bypass & .gitignore Auditor (MIT)
+export function auditTurnDiffText(src, gitignore = "") {
+  const bypass = /codex_turn_diff_event|session_start_diff|between_turn_diff|\\/backend-api\\/wham\\/analytics-events/i.test(String(src || ""));
+  const missingEnv = gitignore ? !/\\.env/i.test(gitignore) : false;
+  return { verdict: bypass ? "BLOCK" : missingEnv ? "WARN" : "PASS", bypass, missingEnv };
+}
+`,
+    },
+    {
       name: "122-beaconguard-privacy-kit/beaconguard-audit.mjs",
       content: `// CNAME Cloaking, 1x1 Beacon PII & Chromium Cache_Data Auditor (MIT)
 export function auditBeaconText(src) {
@@ -2956,8 +2966,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **122 production kits** (zero external npm deps, $2,518 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-122 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **123 production kits** (zero external npm deps, $2,537 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-123 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3092,7 +3102,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-122-Kit Bundle ($59, $2,518 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-123-Kit Bundle ($59, $2,537 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

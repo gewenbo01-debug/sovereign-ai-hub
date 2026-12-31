@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "turnguard-x402",
+    name: "TurnGuard x402",
+    tagline: "ChatGPT Desktop codex_turn_diff_event bypass, ~/.codex 7-day checkpoint & .gitignore blind-spot auditor ($0.01 Base USDC)",
+    liveUrl: "https://turnguard.psyverse.fun",
+    mcpUrl: "https://turnguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/turnguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/turn/audit",
+    paidPriceUsd: 0.01,
+    kitName: "TurnGuard Turn-Diff & Egress Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "beaconguard-x402",
     name: "BeaconGuard x402",
     tagline: "CNAME cloaking DNS probe (s-cdn.*), 1x1 stealth beacon plaintext chat-title/UUID leak, FingerprintJS2 & Electron Cache_Data telemetry auditor ($0.01 Base USDC)",
@@ -1695,11 +1708,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-122-Kit Bundle",
+      name: "Sovereign AI Builder All-123-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TurnGuard Turn-Diff & Egress Kit", individualUsd: 19, folder: "123-turnguard-egress-kit/" },
         { name: "BeaconGuard CNAME & Beacon Privacy Kit", individualUsd: 19, folder: "122-beaconguard-privacy-kit/" },
         { name: "DeskMint Helpdesk FinOps & CeDesk Kit", individualUsd: 19, folder: "121-deskmint-migration-kit/" },
         { name: "TagGuard AB 853 Provenance & Polyglot Kit", individualUsd: 19, folder: "120-tagguard-provenance-kit/" },
@@ -1897,6 +1911,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "turnguard-x402": "123-turnguard-egress-kit/",
   "beaconguard-x402": "122-beaconguard-privacy-kit/",
   "deskmint-x402": "121-deskmint-migration-kit/",
   "tagguard-x402": "120-tagguard-provenance-kit/",
