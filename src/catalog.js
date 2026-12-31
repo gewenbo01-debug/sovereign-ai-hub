@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "tagguard-x402",
+    name: "TagGuard x402",
+    tagline: "CA AB 853 / SB 942 / SB 1000 AI image provenance (C2PA / IPTC / XMP) compliance auditor, PNG/JPEG/SVG polyglot skimmer detector & metadata injector ($0.01 Base USDC)",
+    liveUrl: "https://tagguard.psyverse.fun",
+    mcpUrl: "https://tagguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/tagguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/tag/audit",
+    paidPriceUsd: 0.01,
+    kitName: "TagGuard AB 853 Provenance & Polyglot Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "pqcguard-x402",
     name: "PQCGuard x402",
     tagline: "Post-Quantum Cryptography (NIST IR 8547 / CNSA 2.0) readiness auditor, live TLS X25519MLKEM768 hybrid KEX probe & CycloneDX 1.6 CBOM generator ($0.01 Base USDC)",
@@ -1656,11 +1669,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-119-Kit Bundle",
+      name: "Sovereign AI Builder All-120-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TagGuard AB 853 Provenance & Polyglot Kit", individualUsd: 19, folder: "120-tagguard-provenance-kit/" },
         { name: "PQCGuard NIST IR 8547 & CBOM Migration Kit", individualUsd: 19, folder: "119-pqcguard-migration-kit/" },
         { name: "LinkGuard Affiliate & Attribution Hardening Kit", individualUsd: 19, folder: "118-linkguard-affiliate-kit/" },
         { name: "ZoneGuard DNS & Takeover Watchdog Kit", individualUsd: 19, folder: "117-zoneguard-dns-kit/" },
@@ -1855,6 +1869,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "tagguard-x402": "120-tagguard-provenance-kit/",
   "pqcguard-x402": "119-pqcguard-migration-kit/",
   "linkguard-x402": "118-linkguard-affiliate-kit/",
   "zoneguard-x402": "117-zoneguard-dns-kit/",
