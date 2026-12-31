@@ -259,9 +259,27 @@ async function runTests() {
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
     assert.ok(homeHtml.includes("Sovereign AI Builder All-118-Kit Bundle"));
+    assert.ok(homeHtml.includes("/skill.md"));
+    assert.ok(homeHtml.includes("/.well-known/api-catalog"));
     assert.ok(homeHtml.includes("mcpConfigOut"));
     assert.ok(homeHtml.includes("1v1 Architecture Setup"));
     assert.ok(homeHtml.includes("/api/download-sample"));
+
+    const skillRes = await fetch(`${baseUrl}/skill.md`);
+    assert.equal(skillRes.status, 200);
+    assert.ok(skillRes.headers.get("content-type").includes("text/markdown"));
+    const skillText = await skillRes.text();
+    assert.ok(skillText.includes("/api/portfolio-route"));
+    assert.ok(skillText.includes("120"));
+
+    const apiCatRes = await fetch(`${baseUrl}/.well-known/api-catalog`);
+    assert.equal(apiCatRes.status, 200);
+    assert.ok(apiCatRes.headers.get("content-type").includes("application/linkset+json"));
+    const apiCatJson = await apiCatRes.json();
+    assert.ok(Array.isArray(apiCatJson.linkset) && apiCatJson.linkset.length === 1);
+
+    const mcpCardRes = await fetch(`${baseUrl}/.well-known/mcp/server-card.json`);
+    assert.equal(mcpCardRes.status, 200);
 
     const mcpDiscovery = await fetch(`${baseUrl}/.well-known/mcp.json`);
     assert.equal(mcpDiscovery.status, 200);

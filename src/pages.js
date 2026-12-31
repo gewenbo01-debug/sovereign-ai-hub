@@ -67,6 +67,8 @@ export function renderHomePage(baseUrl) {
   <meta name="twitter:description" content="${LIVE_SUITE.length} production x402/MCP tools and the $${PRICING.bundleUsd} Sovereign AI Builder All-${kitCount}-Kit Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value)." />
   <meta name="twitter:image" content="https://sovereign-ai.psyverse.fun/og.png" />
   <meta name="theme-color" content="#070b14" />
+  <link rel="alternate" type="text/markdown" title="Agent Onboarding Skill" href="https://sovereign-ai.psyverse.fun/skill.md" />
+  <link rel="api-catalog" type="application/linkset+json" href="https://sovereign-ai.psyverse.fun/.well-known/api-catalog" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sovereign AI Builder Hub","url":"https://sovereign-ai.psyverse.fun/","publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}</script>
   <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>

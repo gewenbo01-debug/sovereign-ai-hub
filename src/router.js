@@ -5,11 +5,13 @@ import { LIVE_SUITE, buildFullCatalog, buildMcpClientConfig, calculateStackRoi, 
 import { GUIDE_PAGES, PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import {
   buildAgentCard,
+  buildApiCatalog,
   buildLlmsTxt,
   buildMcpDiscovery,
   buildOpenApiSpec,
   buildRobotsTxt,
   buildSitemapXml,
+  buildSkillMd,
   buildX402Discovery,
 } from "./discovery.js";
 import { handleMcpRequest } from "./mcp.js";
@@ -245,8 +247,12 @@ export async function routeRequest(req, res) {
     return sendJson(res, 200, buildX402Discovery(baseUrl), {}, isHead);
   }
 
-  if (pathname === "/.well-known/mcp.json" && method === "GET") {
+  if ((pathname === "/.well-known/mcp.json" || pathname === "/.well-known/mcp/server-card.json") && method === "GET") {
     return sendJson(res, 200, buildMcpDiscovery(baseUrl), {}, isHead);
+  }
+
+  if (pathname === "/.well-known/api-catalog" && method === "GET") {
+    return sendJson(res, 200, buildApiCatalog(baseUrl), { "Content-Type": "application/linkset+json; charset=utf-8" }, isHead);
   }
 
   if ((pathname === "/.well-known/agent.json" || pathname === "/.well-known/agent-card.json") && method === "GET") {
@@ -259,6 +265,10 @@ export async function routeRequest(req, res) {
 
   if (pathname === "/llms.txt" && method === "GET") {
     return send(res, 200, "text/plain; charset=utf-8", buildLlmsTxt(baseUrl), {}, isHead);
+  }
+
+  if (pathname === "/skill.md" && method === "GET") {
+    return send(res, 200, "text/markdown; charset=utf-8", buildSkillMd(baseUrl), {}, isHead);
   }
 
   if (pathname === "/robots.txt" && method === "GET") {

@@ -254,6 +254,8 @@ export function buildLlmsTxt(baseUrl) {
 
 ## Key Links
 - Storefront & Calculator: ${baseUrl}/
+- Agent Onboarding Skill (Markdown): ${baseUrl}/skill.md
+- API Catalog (RFC 9727): ${baseUrl}/.well-known/api-catalog
 - Full Tool Catalog (JSON): ${baseUrl}/api/catalog
 - Free Portfolio Router Sample (GET): ${baseUrl}/api/sample/portfolio-route?q=base+usdc
 - Paid x402 ${LIVE_SUITE.length}-API Portfolio Router ($0.002 Base USDC): ${baseUrl}/api/portfolio-route
@@ -266,11 +268,85 @@ export function buildLlmsTxt(baseUrl) {
 - A2A Agent Card: ${baseUrl}/.well-known/agent.json
 - MCP Streamable HTTP: ${baseUrl}/mcp
 - MCP Discovery: ${baseUrl}/.well-known/mcp.json
+- MCP Server Card: ${baseUrl}/.well-known/mcp/server-card.json
 - OpenAPI 3.1 Spec: ${baseUrl}/openapi.json
 - x402 Discovery: ${baseUrl}/.well-known/x402.json
 - Sitemap XML: ${baseUrl}/sitemap.xml
 - Sovereign Payment Portal: ${PAYMENT_PORTAL}
 `;
+}
+
+export function buildSkillMd(baseUrl) {
+  const kitCount = LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length;
+  return `---
+name: sovereign-ai-hub
+description: Discover, sample, and call ${LIVE_SUITE.length} account-free x402 v2 & MCP developer/security/data APIs via one router, or unlock ${kitCount} self-hosted kits ($${PRICING.starterBundleUsd} Starter / $${PRICING.bundleUsd} Bundle).
+---
+
+# Sovereign AI Builder Hub — Agent Onboarding Skill
+
+> Zero-signup, zero-KYC, account-free access to **${LIVE_SUITE.length} live x402 v2 + Streamable HTTP MCP services** across Security, FinOps, DeFi, Public Records, and DevTools.
+
+## 1. Free Instant Discovery (No Payment Required)
+
+- **Catalog JSON:** \`GET ${baseUrl}/api/catalog\`
+- **Free Portfolio Router Sample:** \`GET ${baseUrl}/api/sample/portfolio-route?q=base+usdc&limit=5\`
+- **Free Stack ROI Calculator:** \`POST ${baseUrl}/api/roi-calc\` (\`{"monthlyGmvUsd":3000,"monthlyInputTokensM":50,"currentRail":"gumroad"}\`)
+- **Free 1-Click MCP Client Config:** \`GET ${baseUrl}/api/mcp-config?tools=core&client=cursor\`
+- **RFC 9727 API Catalog:** \`GET ${baseUrl}/.well-known/api-catalog\`
+- **OpenAPI 3.1 Spec:** \`GET ${baseUrl}/openapi.json\`
+
+## 2. Paid x402 Endpoints (Base Mainnet \`eip155:8453\` USDC)
+
+1. **Portfolio Router (\`$${PRICING.portfolioRouteUsd}\`):** \`GET ${baseUrl}/api/portfolio-route?q=security&maxPriceUsd=0.01&limit=10\`
+2. **AI Stack ROI & Rollout Brief (\`$${PRICING.stackBriefUsd}\`):** \`GET ${baseUrl}/api/stack-brief\`
+3. **All-${LIVE_SUITE.length} MCP Client Config Pack (\`$${PRICING.starterPackUsd.toFixed(2)}\`):** \`GET ${baseUrl}/api/starter-pack\`
+
+Pay via standard x402 \`PAYMENT-SIGNATURE\` / \`X-PAYMENT\` header against the \`PAYMENT-REQUIRED\` response.
+
+## 3. Streamable HTTP MCP & Local CLI
+
+\`\`\`json
+{
+  "mcpServers": {
+    "sovereign-ai-hub": {
+      "url": "${baseUrl}/mcp"
+    }
+  }
+}
+\`\`\`
+
+Or run locally via zero-dependency \`stdio\`:
+
+\`\`\`bash
+npx -y github:gewenbo01-debug/sovereign-ai-hub --stdio
+\`\`\`
+
+## 4. Self-Hosted Source Bundles (5-Chain USDC/USDT or PayPal)
+
+- **$${PRICING.starterBundleUsd} Top-5 Starter Pack** ($${PRICING.starterBundleIndividualUsd} value): \`${baseUrl}/?tier=starter#bundle-checkout\`
+- **$${PRICING.bundleUsd} All-${kitCount}-Kit Bundle** ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value, save $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}): \`${baseUrl}/#bundle-checkout\`
+- **Sovereign Payment Portal:** ${PAYMENT_PORTAL}
+`;
+}
+
+export function buildApiCatalog(baseUrl) {
+  return {
+    linkset: [
+      {
+        anchor: `${baseUrl}/`,
+        "service-desc": [{ href: `${baseUrl}/openapi.json`, type: "application/openapi+json" }],
+        "service-doc": [{ href: `${baseUrl}/llms.txt`, type: "text/plain" }],
+        "service-meta": [{ href: `${baseUrl}/.well-known/x402.json`, type: "application/json" }],
+        "status": [{ href: `${baseUrl}/api/health`, type: "application/json" }],
+        "describedby": [
+          { href: `${baseUrl}/skill.md`, type: "text/markdown" },
+          { href: `${baseUrl}/.well-known/mcp/server-card.json`, type: "application/json" },
+          { href: `${baseUrl}/.well-known/agent-card.json`, type: "application/json" },
+        ],
+      },
+    ],
+  };
 }
 
 export function buildAgentCard(baseUrl) {
