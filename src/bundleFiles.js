@@ -295,6 +295,9 @@ export function isDeepSeekPeakUtc(date = new Date()) {
 
 const RATES = {
   "gemini-2.5-flash": { in: 0.15, cached: 0.0375, out: 0.6 },
+  "gemini-3.5-flash-lite": { in: 0.3, cached: 0.03, out: 2.5 },
+  "gemini-3.8-flash": { in: 1.5, cached: 0.15, out: 7.5 },
+  "gemini-3.6-flash": { in: 1.5, cached: 0.15, out: 7.5 },
   "deepseek-flash": { in: 0.15, cached: 0.003, out: 0.6, peakIn: 0.3, peakCached: 0.006, peakOut: 1.2 },
   "deepseek-v4-pro": { in: 0.66, cached: 0.022, out: 1.98, peakIn: 1.32, peakCached: 0.044, peakOut: 3.96 },
   "deepseek-chat": { in: 0.15, cached: 0.003, out: 0.6, peakIn: 0.3, peakCached: 0.006, peakOut: 1.2 },
@@ -318,11 +321,13 @@ export class CostGuardRouter {
     const outRate = peak ? r.peakOut : r.out;
     return Number((((inTok * (1 - cachedRatio) * inRate) + (inTok * cachedRatio * cachedRate) + (outTok * outRate)) / 1e6).toFixed(6));
   }
-  selectModel({ complexity = "routine", preferred = "gpt-4.1" } = {}) {
+  selectModel({ complexity = "routine", preferred = "gpt-4.1", avoidGemini2027Hike = true } = {}) {
     const spent = this.spendByDay.get(this._day()) || 0;
     if (spent >= this.dailyBudgetUsd) throw new BudgetExceededError("Daily LLM budget reached");
     if (spent >= this.dailyBudgetUsd * 0.85 || complexity === "routine") return isDeepSeekPeakUtc() ? "gemini-2.5-flash" : "deepseek-flash";
-    return complexity === "critical" ? "claude-opus-4" : preferred;
+    if (complexity === "critical") return "claude-opus-4";
+    if (avoidGemini2027Hike && (preferred === "gemini-3.8-flash" || preferred === "gemini-3.6-flash")) return isDeepSeekPeakUtc() ? "gemini-3.5-flash-lite" : "deepseek-flash";
+    return preferred;
   }
 }
 `,
@@ -336,6 +341,9 @@ class BudgetExceededError(RuntimeError):
 
 RATES_PER_1M = {
     "gemini-2.5-flash": (0.15, 0.0375, 0.60),
+    "gemini-3.5-flash-lite": (0.30, 0.03, 2.50),
+    "gemini-3.8-flash": (1.50, 0.15, 7.50),
+    "gemini-3.6-flash": (1.50, 0.15, 7.50),
     "deepseek-flash": (0.15, 0.003, 0.60),
     "deepseek-flash-peak": (0.30, 0.006, 1.20),
     "deepseek-v4-pro": (0.66, 0.022, 1.98),
