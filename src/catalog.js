@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "probeguard-x402",
+    name: "ProbeGuard x402",
+    tagline: "AI coding CLI & IDE opt-out bypass auditor (Codex stableID/git-remote, Claude user_id, IDE machineId, cross-agent snooping) & stripping proxy generator ($0.01 Base USDC)",
+    liveUrl: "https://probeguard.psyverse.fun",
+    mcpUrl: "https://probeguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/probeguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/probe/audit",
+    paidPriceUsd: 0.01,
+    kitName: "ProbeGuard CLI/IDE Stripping Proxy & Telemetry Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "turnguard-x402",
     name: "TurnGuard x402",
     tagline: "ChatGPT Desktop codex_turn_diff_event bypass, ~/.codex 7-day checkpoint & .gitignore blind-spot auditor ($0.01 Base USDC)",
@@ -1708,11 +1721,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-123-Kit Bundle",
+      name: "Sovereign AI Builder All-124-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ProbeGuard CLI/IDE Stripping Proxy & Telemetry Kit", individualUsd: 19, folder: "124-probeguard-telemetry-kit/" },
         { name: "TurnGuard Turn-Diff & Egress Kit", individualUsd: 19, folder: "123-turnguard-egress-kit/" },
         { name: "BeaconGuard CNAME & Beacon Privacy Kit", individualUsd: 19, folder: "122-beaconguard-privacy-kit/" },
         { name: "DeskMint Helpdesk FinOps & CeDesk Kit", individualUsd: 19, folder: "121-deskmint-migration-kit/" },
@@ -1911,6 +1925,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "probeguard-x402": "124-probeguard-telemetry-kit/",
   "turnguard-x402": "123-turnguard-egress-kit/",
   "beaconguard-x402": "122-beaconguard-privacy-kit/",
   "deskmint-x402": "121-deskmint-migration-kit/",

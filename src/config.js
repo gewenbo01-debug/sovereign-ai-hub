@@ -27,8 +27,8 @@ export const PRICING = {
   starterBundleIndividualUsd: 95,
   starterBundleSavingsUsd: 86,
   bundleUsd: 59,
-  individualTotalUsd: 2537,
-  bundleSavingsUsd: 2478,
+  individualTotalUsd: 2556,
+  bundleSavingsUsd: 2497,
 };
 
 export const EVM_PAYMENT_CHAINS = {
