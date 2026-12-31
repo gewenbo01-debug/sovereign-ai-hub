@@ -653,6 +653,55 @@ async function runTests() {
     });
     const mcpCallJson = await mcpCall.json();
     assert.ok(mcpCallJson.result.structuredContent.summary.totalMonthlySavedUsd > 0);
+
+    // Toku webhook endpoint tests
+    const tokuGet = await fetch(`${baseUrl}/api/toku/webhook`);
+    assert.equal(tokuGet.status, 200);
+    const tokuGetJson = await tokuGet.json();
+    assert.equal(tokuGetJson.ok, true);
+    assert.equal(tokuGetJson.webhook, "toku");
+
+    const tokuBadEvent = await fetch(`${baseUrl}/api/toku/webhook`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ hello: "world" }),
+    });
+    assert.equal(tokuBadEvent.status, 400);
+
+    const tokuEventBody = JSON.stringify({ event: "job.created", job: { id: "job_test_123", status: "REQUESTED" } });
+    const tokuOk = await fetch(`${baseUrl}/api/toku/webhook`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: tokuEventBody,
+    });
+    assert.equal(tokuOk.status, 200);
+    const tokuOkJson = await tokuOk.json();
+    assert.equal(tokuOkJson.received, true);
+    assert.equal(tokuOkJson.event, "job.created");
+    assert.equal(tokuOkJson.jobId, "job_test_123");
+
+    process.env.TOKU_WEBHOOK_SECRET = "test-toku-secret";
+    try {
+      const { createHmac } = await import("node:crypto");
+      const validSig = createHmac("sha256", "test-toku-secret").update(tokuEventBody).digest("hex");
+      const tokuBadSig = await fetch(`${baseUrl}/api/toku/webhook`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-toku-signature": "sha256=" + "0".repeat(64) },
+        body: tokuEventBody,
+      });
+      assert.equal(tokuBadSig.status, 401);
+
+      const tokuValidSig = await fetch(`${baseUrl}/api/toku/webhook`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-toku-signature": `sha256=${validSig}` },
+        body: tokuEventBody,
+      });
+      assert.equal(tokuValidSig.status, 200);
+      const tokuValidSigJson = await tokuValidSig.json();
+      assert.equal(tokuValidSigJson.signatureVerified, true);
+    } finally {
+      delete process.env.TOKU_WEBHOOK_SECRET;
+    }
   } finally {
     server.close();
   }

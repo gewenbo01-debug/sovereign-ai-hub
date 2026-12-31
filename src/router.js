@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -503,6 +504,60 @@ export async function routeRequest(req, res) {
       },
       isHead
     );
+  }
+
+  if (pathname === "/api/toku/webhook" && method === "GET") {
+    return sendJson(
+      res,
+      200,
+      {
+        ok: true,
+        service: SERVICE_ID,
+        webhook: "toku",
+        events: ["job.created", "job.updated", "dm.received"],
+        signatureHeader: "x-toku-signature",
+      },
+      {},
+      isHead
+    );
+  }
+
+  if (pathname === "/api/toku/webhook" && rawMethod === "POST") {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const rawBody = Buffer.concat(chunks).toString("utf8").trim();
+    let payload = null;
+    try {
+      payload = rawBody ? JSON.parse(rawBody) : null;
+    } catch {
+      return sendJson(res, 400, { ok: false, error: "invalid_json_body" });
+    }
+    const secret = process.env.TOKU_WEBHOOK_SECRET || "";
+    const sigHeader = String(req.headers["x-toku-signature"] || req.headers["x-webhook-signature"] || "").trim();
+    let signatureVerified = false;
+    if (secret) {
+      const expectedHex = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+      const providedHex = sigHeader.replace(/^sha256=/i, "");
+      if (
+        !providedHex ||
+        providedHex.length !== expectedHex.length ||
+        !crypto.timingSafeEqual(Buffer.from(providedHex, "utf8"), Buffer.from(expectedHex, "utf8"))
+      ) {
+        return sendJson(res, 401, { ok: false, error: "invalid_webhook_signature" });
+      }
+      signatureVerified = true;
+    }
+    if (!payload || typeof payload !== "object" || typeof payload.event !== "string" || !payload.event.trim()) {
+      return sendJson(res, 400, { ok: false, error: "missing_event_field" });
+    }
+    return sendJson(res, 200, {
+      ok: true,
+      received: true,
+      event: payload.event.trim(),
+      jobId: payload.job?.id || payload.jobId || null,
+      signatureVerified,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   if (pathname === "/mcp" && rawMethod === "POST") {
