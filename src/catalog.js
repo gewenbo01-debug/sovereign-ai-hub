@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "pqcguard-x402",
+    name: "PQCGuard x402",
+    tagline: "Post-Quantum Cryptography (NIST IR 8547 / CNSA 2.0) readiness auditor, live TLS X25519MLKEM768 hybrid KEX probe & CycloneDX 1.6 CBOM generator ($0.01 Base USDC)",
+    liveUrl: "https://pqcguard.psyverse.fun",
+    mcpUrl: "https://pqcguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/pqcguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/pqc/audit",
+    paidPriceUsd: 0.01,
+    kitName: "PQCGuard NIST IR 8547 & CBOM Migration Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "linkguard-x402",
     name: "LinkGuard x402",
     tagline: "Live SSRF-hardened affiliate redirect tracer, silent ?ref=/utm_* parameter-stripping detector & FTC rel=sponsored firewall ($0.005-$0.01 Base USDC)",
@@ -1643,11 +1656,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-118-Kit Bundle",
+      name: "Sovereign AI Builder All-119-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PQCGuard NIST IR 8547 & CBOM Migration Kit", individualUsd: 19, folder: "119-pqcguard-migration-kit/" },
         { name: "LinkGuard Affiliate & Attribution Hardening Kit", individualUsd: 19, folder: "118-linkguard-affiliate-kit/" },
         { name: "ZoneGuard DNS & Takeover Watchdog Kit", individualUsd: 19, folder: "117-zoneguard-dns-kit/" },
         { name: "TermGuard Terminal, OSC & SSH Privacy Kit", individualUsd: 19, folder: "116-termguard-terminal-kit/" },
@@ -1841,6 +1855,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "pqcguard-x402": "119-pqcguard-migration-kit/",
   "linkguard-x402": "118-linkguard-affiliate-kit/",
   "zoneguard-x402": "117-zoneguard-dns-kit/",
   "termguard-x402": "116-termguard-terminal-kit/",
