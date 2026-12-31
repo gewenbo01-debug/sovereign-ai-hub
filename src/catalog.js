@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "macinfer-x402",
+    name: "MacInfer x402",
+    tagline: "Apple Silicon M1-M5 unified-memory LLM sizing, Ollama/MLX swap-thrashing & Q2_K auditor, roofline tok/s & cloud break-even oracle ($0.01 Base USDC)",
+    liveUrl: "https://macinfer.psyverse.fun",
+    mcpUrl: "https://macinfer.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/macinfer-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/mac/audit",
+    paidPriceUsd: 0.01,
+    kitName: "MacInfer Apple Silicon Guard & Hybrid Router Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "probeguard-x402",
     name: "ProbeGuard x402",
     tagline: "AI coding CLI & IDE opt-out bypass auditor (Codex stableID/git-remote, Claude user_id, IDE machineId, cross-agent snooping) & stripping proxy generator ($0.01 Base USDC)",
@@ -1721,11 +1734,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-124-Kit Bundle",
+      name: "Sovereign AI Builder All-125-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "MacInfer Apple Silicon Guard & Hybrid Router Kit", individualUsd: 19, folder: "125-macinfer-apple-silicon-kit/" },
         { name: "ProbeGuard CLI/IDE Stripping Proxy & Telemetry Kit", individualUsd: 19, folder: "124-probeguard-telemetry-kit/" },
         { name: "TurnGuard Turn-Diff & Egress Kit", individualUsd: 19, folder: "123-turnguard-egress-kit/" },
         { name: "BeaconGuard CNAME & Beacon Privacy Kit", individualUsd: 19, folder: "122-beaconguard-privacy-kit/" },
@@ -1925,6 +1939,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "macinfer-x402": "125-macinfer-apple-silicon-kit/",
   "probeguard-x402": "124-probeguard-telemetry-kit/",
   "turnguard-x402": "123-turnguard-egress-kit/",
   "beaconguard-x402": "122-beaconguard-privacy-kit/",
