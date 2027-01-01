@@ -2825,6 +2825,29 @@ export function auditTerminalStream(text) {
 `,
     },
     {
+      name: "127-perfguard-factory-kit/perfguard-amdahl.mjs",
+      content: `// Zero-dependency AI Performance Prompt & Amdahl Ceiling Gate (MIT)
+export function checkAmdahlCeiling(targetSharePct, claimedSpeedupPct) {
+  const share = Math.max(0.01, Math.min(99.99, Number(targetSharePct) || 0.01));
+  const claimed = Math.max(0, Math.min(99.99, Number(claimedSpeedupPct) || 0));
+  const maxFactor = Number((1 / (1 - share / 100)).toFixed(4));
+  return { verdict: claimed > share + 0.5 ? "IMPOSSIBLE" : "PLAUSIBLE", maxFactor, maxReductionPct: share };
+}
+`,
+    },
+    {
+      name: "128-travismint-migration-kit/travismint-gate.mjs",
+      content: `// Zero-dependency .travis.yml & GitHub Actions SHA-Pinning Gate (MIT)
+export function checkTravisMigrationConfig(text) {
+  const raw = String(text || "");
+  const findings = [];
+  if (/(?:^|\\s)secure\\s*:/im.test(raw)) findings.push("TRV-01: Encrypted Travis secure: blob");
+  if (/^\\s*-?\\s*uses\\s*:\\s*[^@\\s]+@(?!([a-f0-9]{40}|stable)\\b)/im.test(raw)) findings.push("TRV-09: Unpinned GitHub Action tag");
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
+    {
       name: "126-repoguard-supply-kit/repoguard-firewall.mjs",
       content: `// Zero-dependency APT/Docker/pip/npm Repo-Trust Bypass Firewall (MIT)
 export function auditRepoBypass(src) {
@@ -3002,8 +3025,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **126 production kits** (zero external npm deps, $2,594 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-126 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **128 production kits** (zero external npm deps, $2,632 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-128 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3138,7 +3161,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-126-Kit Bundle ($59, $2,594 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-128-Kit Bundle ($59, $2,632 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

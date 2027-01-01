@@ -2,6 +2,32 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "travismint-x402",
+    name: "TravisMint x402",
+    tagline: "Travis CI shutdown migration auditor (TRV-01..TRV-10), deterministic .travis.yml -> SHA-pinned GitHub Actions transpiler & CI runner TCO gate ($0.01 Base USDC)",
+    liveUrl: "https://travismint.psyverse.fun",
+    mcpUrl: "https://travismint.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/travismint-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/travis/audit",
+    paidPriceUsd: 0.01,
+    kitName: "TravisMint CI Migration & Hardening Kit",
+    kitPriceUsd: 19,
+  },
+  {
+    id: "perfguard-x402",
+    name: "PerfGuard x402",
+    tagline: "AI Performance Prompt & Analyzer Grader (PRF-01..PRF-10), folded flamegraph lock/GC auditor & Amdahl speedup PR gate ($0.01 Base USDC)",
+    liveUrl: "https://perfguard.psyverse.fun",
+    mcpUrl: "https://perfguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/perfguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/perf/grade",
+    paidPriceUsd: 0.01,
+    kitName: "PerfGuard Performance Factory & Amdahl Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "repoguard-x402",
     name: "RepoGuard x402",
     tagline: "APT/Docker/pip/npm package-repo trust-bypass auditor (RPO-01..RPO-10), SSRF-safe live TLS & InRelease Valid-Until probe, and DEB822 Signed-By hardener ($0.01 Base USDC)",
@@ -1747,11 +1773,13 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-126-Kit Bundle",
+      name: "Sovereign AI Builder All-128-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "TravisMint CI Migration & Hardening Kit", individualUsd: 19, folder: "128-travismint-migration-kit/" },
+        { name: "PerfGuard Performance Factory & Amdahl Kit", individualUsd: 19, folder: "127-perfguard-factory-kit/" },
         { name: "RepoGuard Supply-Chain & DEB822 Kit", individualUsd: 19, folder: "126-repoguard-supply-kit/" },
         { name: "MacInfer Apple Silicon Guard & Hybrid Router Kit", individualUsd: 19, folder: "125-macinfer-apple-silicon-kit/" },
         { name: "ProbeGuard CLI/IDE Stripping Proxy & Telemetry Kit", individualUsd: 19, folder: "124-probeguard-telemetry-kit/" },
@@ -1953,6 +1981,8 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "travismint-x402": "128-travismint-migration-kit/",
+  "perfguard-x402": "127-perfguard-factory-kit/",
   "repoguard-x402": "126-repoguard-supply-kit/",
   "macinfer-x402": "125-macinfer-apple-silicon-kit/",
   "probeguard-x402": "124-probeguard-telemetry-kit/",
