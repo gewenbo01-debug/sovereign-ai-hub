@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildFullCatalog, calculateStackRoi, routePortfolioApis } from "../src/catalog.js";
 import { BASE_USDC_ADDRESS, EVM_PAYMENT_CHAINS, PAY_TO_ADDRESS, PRICING } from "../src/config.js";
+import { assertSafePublicUrl, isPrivateOrReservedIp, runProductionDossier } from "../src/dossier.js";
 import { routeRequest } from "../src/router.js";
 import {
   buildSampleZipBuffer,
@@ -631,13 +632,80 @@ async function runTests() {
     });
     assert.equal(mcpList.status, 200);
     const mcpJson = await mcpList.json();
-    assert.equal(mcpJson.result.tools.length, 4);
+    assert.equal(mcpJson.result.tools.length, 5);
     assert.equal(mcpJson.result.tools[0].annotations.readOnlyHint, true);
     assert.equal(mcpJson.result.tools[1].name, "route_sovereign_apis");
     assert.equal(mcpJson.result.tools[1].annotations.readOnlyHint, true);
+    assert.equal(mcpJson.result.tools[4].name, "get_production_dossier");
+    assert.equal(mcpJson.result.tools[4].annotations.readOnlyHint, true);
+    assert.equal(mcpJson.result.tools[4].annotations.openWorldHint, true);
     assert.ok(mcpJson.result.tools[0].description.includes("131 live Sovereign AI Builder tools"));
     assert.ok(mcpJson.result.tools[0].description.includes("All-129-Kit Bundle"));
     assert.ok(!mcpJson.result.tools[0].description.includes("All-5-Kit"));
+
+    // Composite Production Dossier ($0.05 Base USDC) tests: sample, 402-first, SSRF block, MCP 402/SSRF
+    const sampleDossierRes = await fetch(`${baseUrl}/api/sample/full-dossier?url=https://example.com`);
+    assert.equal(sampleDossierRes.status, 200);
+    const sampleDossierJson = await sampleDossierRes.json();
+    assert.equal(sampleDossierJson.sample, true);
+    assert.equal(sampleDossierJson.paidPriceUsd, 0.05);
+
+    const dossier402Res = await fetch(`${baseUrl}/api/full-dossier`);
+    assert.equal(dossier402Res.status, 402);
+    assert.ok(dossier402Res.headers.get("payment-required"));
+    const dossier402Json = await dossier402Res.json();
+    assert.equal(dossier402Json.accepts[0].amount, "50000");
+
+    const dossierSsrfRes = await fetch(`${baseUrl}/api/full-dossier?url=http://127.0.0.1:8080/admin`);
+    assert.equal(dossierSsrfRes.status, 400);
+    const dossierSsrfJson = await dossierSsrfRes.json();
+    assert.equal(dossierSsrfJson.error, "SSRF_IP_BLOCKED");
+
+    assert.equal(isPrivateOrReservedIp("169.254.169.254"), true);
+    assert.equal(isPrivateOrReservedIp("1.1.1.1"), false);
+    await assert.rejects(() => assertSafePublicUrl("http://localhost:3000"), { code: "SSRF_HOST_BLOCKED" });
+
+    const mockedDossier = await runProductionDossier("https://mock-target.example", {
+      lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+      probeTls: async () => ({ ok: true, protocol: "TLSv1.3", daysRemaining: 80 }),
+      probeDns: async () => ({ aCount: 1, mxCount: 1, hasSpf: false, hasDmarc: false }),
+      fetch: async (target) => {
+        if (target.endsWith("/.env")) {
+          return new Response("APP_KEY=secret123\n", { status: 200 });
+        }
+        if (target.endsWith("/.git/HEAD")) {
+          return new Response("ref: refs/heads/main\n", { status: 200 });
+        }
+        if (target.endsWith("/llms.txt") || target.endsWith("/privacy") || target.endsWith("/terms")) {
+          return new Response("not found", { status: 404 });
+        }
+        return new Response("<html><head><title>Test</title></head><body>Hello</body></html>", {
+          status: 200,
+          headers: { "content-type": "text/html" },
+        });
+      },
+    });
+    assert.equal(mockedDossier.riskLevel, "CRITICAL");
+    assert.ok(mockedDossier.findings.some((f) => f.code === "ENV_EXPOSED"));
+    assert.ok(mockedDossier.findings.some((f) => f.code === "GIT_EXPOSED"));
+    assert.ok(mockedDossier.remediationTop3.length === 3);
+
+    const mcpDossierSsrf = await fetch(`${baseUrl}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 21,
+        method: "tools/call",
+        params: { name: "get_production_dossier", arguments: { url: "http://169.254.169.254/latest/meta-data/" } },
+      }),
+    });
+    const mcpDossierSsrfJson = await mcpDossierSsrf.json();
+    assert.equal(mcpDossierSsrfJson.error.code, -32602);
+
+    assert.ok(homeHtml.includes('id="cardStarter"'));
+    assert.ok(homeHtml.includes('id="cardBundle"'));
+    assert.ok(homeHtml.includes("selectCheckoutTier('starter'"));
 
     const mcpRouteCall = await fetch(`${baseUrl}/mcp`, {
       method: "POST",
@@ -733,7 +801,7 @@ async function runTests() {
   });
   const lines = stdioOut.trim().split("\n").map((l) => JSON.parse(l));
   assert.equal(lines[0].result.serverInfo.name, "io.github.gewenbo01-debug/sovereign-ai-hub");
-  assert.equal(lines[1].result.tools.length, 4);
+  assert.equal(lines[1].result.tools.length, 5);
 
   console.log("ALL SOVEREIGN AI HUB TESTS PASSED");
 }

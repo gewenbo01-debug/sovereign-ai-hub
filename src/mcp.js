@@ -4,6 +4,7 @@
 
 import { LIVE_SUITE, buildFullCatalog, calculateStackRoi, routePortfolioApis } from "./catalog.js";
 import { PRICING, SERVICE_ID, SERVICE_NAME, SERVICE_VERSION } from "./config.js";
+import { assertSafePublicUrl, runProductionDossier } from "./dossier.js";
 import { buildPaymentRequiredBody, extractPaymentHeader, verifyAndSettleX402 } from "./x402.js";
 
 const _CATALOG_SUMMARY = buildFullCatalog("https://sovereign-ai.psyverse.fun");
@@ -93,11 +94,31 @@ export const MCP_TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: "get_production_dossier",
+    description:
+      "PAID ($0.05 USDC on Base via x402). Run a live 4-probe composite production readiness & counterparty risk dossier (DNS/SPF/DMARC, TLS expiry, /.env & /.git exposure, AI llms.txt/JSON-LD, and Stripe/Paddle compliance).",
+    annotations: {
+      title: "Composite Production Readiness Dossier",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", format: "uri", description: "Public http/https URL to audit (e.g. https://example.com)" },
+      },
+      required: ["url"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 const SUPPORTED_PROTOCOL_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SERVER_INSTRUCTIONS =
-  "Use FREE read-only tools list_sovereign_tools, route_sovereign_apis, and calculate_stack_leakage first to discover live Psyverse x402/MCP services and quantify payment-rail or LLM token leakage. audit_stack_brief requires an x402 Base USDC payment signature ($0.01).";
+  "Use FREE read-only tools list_sovereign_tools, route_sovereign_apis, and calculate_stack_leakage first to discover live Psyverse x402/MCP services and quantify payment-rail or LLM token leakage. audit_stack_brief ($0.01) and get_production_dossier ($0.05) require an x402 Base USDC payment signature.";
 
 function okJsonRpc(id, result) {
   return { status: 200, body: { jsonrpc: "2.0", id: id ?? null, result } };
@@ -207,6 +228,44 @@ export async function handleMcpRequest({ body, headers, baseUrl }) {
         ],
         x402_settlement: settled.settlement,
       };
+      return okJsonRpc(id, {
+        content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+        structuredContent: data,
+      });
+    }
+
+    if (toolName === "get_production_dossier") {
+      try {
+        await assertSafePublicUrl(args.url);
+      } catch (err) {
+        return errJsonRpc(id, -32602, err.message, { code: err.code || "INVALID_URL" }, 200);
+      }
+      const resourceUrl = `${baseUrl}/api/full-dossier`;
+      const paymentPayload = extractPaymentHeader(headers, meta);
+      if (!paymentPayload) {
+        const reqBody = buildPaymentRequiredBody({
+          amountAtomic: PRICING.fullDossierAtomic,
+          resourceUrl,
+          description: "Composite 4-probe production readiness & counterparty risk dossier ($0.05 Base USDC).",
+          queryParams: { url: "https://example.com" },
+          exampleOutput: { ok: true, overallScore: 92, grade: "A", riskLevel: "LOW", findingsCount: 1 },
+        });
+        return errJsonRpc(id, 402, "Payment Required ($0.05 USDC on Base via x402)", reqBody, 200);
+      }
+
+      const settled = await verifyAndSettleX402({
+        paymentPayload,
+        amountAtomic: PRICING.fullDossierAtomic,
+        resourceUrl,
+        description: "Composite 4-probe production readiness & counterparty risk dossier ($0.05 Base USDC).",
+      });
+
+      if (!settled.ok) {
+        return errJsonRpc(id, 402, `Payment settlement failed: ${settled.reason}`, settled.detail, 200);
+      }
+
+      const dossier = await runProductionDossier(args.url);
+      const data = { ...dossier, x402_settlement: settled.settlement };
       return okJsonRpc(id, {
         content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
         structuredContent: data,

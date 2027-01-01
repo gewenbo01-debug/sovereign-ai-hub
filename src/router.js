@@ -15,6 +15,7 @@ import {
   buildSkillMd,
   buildX402Discovery,
 } from "./discovery.js";
+import { assertSafePublicUrl, buildSampleDossier, runProductionDossier } from "./dossier.js";
 import { handleMcpRequest } from "./mcp.js";
 import { renderGuidePage, renderHomePage, renderToolPage } from "./pages.js";
 import {
@@ -336,6 +337,105 @@ export async function routeRequest(req, res) {
         ],
         x402_settlement: settled.settlement,
       },
+      { "PAYMENT-RESPONSE": receiptHeader, "X-PAYMENT-RESPONSE": receiptHeader },
+      isHead
+    );
+  }
+
+  if (pathname === "/api/sample/full-dossier" && method === "GET") {
+    return sendJson(res, 200, buildSampleDossier(query.url), {}, isHead);
+  }
+
+  if (pathname === "/api/full-dossier" && (method === "GET" || rawMethod === "POST")) {
+    const resourceUrl = `${baseUrl}/api/full-dossier`;
+    const description =
+      "Composite 4-probe production readiness & counterparty risk dossier: DNS/SPF/DMARC, TLS expiry, /.env & /.git exposure, AI llms.txt/JSON-LD, and Stripe/Paddle compliance ($0.05 Base USDC).";
+    let bodyParams = {};
+    if (rawMethod === "POST") {
+      try {
+        bodyParams = await readJsonBody(req);
+      } catch {
+        return sendJson(res, 400, { ok: false, error: "invalid_json_body" });
+      }
+    }
+    const rawTargetUrl = query.url || bodyParams.url || "";
+    const dossierQueryParams = { url: "https://example.com" };
+    const dossierExampleOutput = {
+      ok: true,
+      targetUrl: "https://example.com/",
+      overallScore: 92,
+      grade: "A",
+      riskLevel: "LOW",
+      findingsCount: 1,
+    };
+
+    if (rawTargetUrl) {
+      try {
+        await assertSafePublicUrl(rawTargetUrl);
+      } catch (err) {
+        return sendJson(
+          res,
+          400,
+          { ok: false, error: err.code || "invalid_target_url", message: err.message },
+          {},
+          isHead
+        );
+      }
+    }
+
+    const paymentPayload = extractPaymentHeader(req.headers);
+    if (!paymentPayload) {
+      const body402 = buildPaymentRequiredBody({
+        amountAtomic: PRICING.fullDossierAtomic,
+        resourceUrl,
+        description,
+        queryParams: dossierQueryParams,
+        exampleOutput: dossierExampleOutput,
+      });
+      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
+    }
+
+    let parsedTarget;
+    try {
+      parsedTarget = await assertSafePublicUrl(rawTargetUrl);
+    } catch (err) {
+      return sendJson(
+        res,
+        400,
+        { ok: false, error: err.code || "invalid_target_url", message: err.message },
+        {},
+        isHead
+      );
+    }
+
+    const settled = await verifyAndSettleX402({
+      paymentPayload,
+      amountAtomic: PRICING.fullDossierAtomic,
+      resourceUrl,
+      description,
+    });
+
+    if (!settled.ok) {
+      const body402 = {
+        ...buildPaymentRequiredBody({
+          amountAtomic: PRICING.fullDossierAtomic,
+          resourceUrl,
+          description,
+          queryParams: dossierQueryParams,
+          exampleOutput: dossierExampleOutput,
+        }),
+        verificationFailedReason: settled.reason,
+        verificationDetail: settled.detail || null,
+      };
+      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
+    }
+
+    const dossier = await runProductionDossier(parsedTarget.toString());
+    const receiptHeader = encodeBase64Json({ success: true, payer: settled.payer, settlement: settled.settlement });
+    return sendJson(
+      res,
+      200,
+      { ...dossier, x402_settlement: settled.settlement },
       { "PAYMENT-RESPONSE": receiptHeader, "X-PAYMENT-RESPONSE": receiptHeader },
       isHead
     );

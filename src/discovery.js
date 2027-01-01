@@ -13,12 +13,13 @@ import { buildPaymentRequiredBody } from "./x402.js";
 export function buildX402Discovery(baseUrl) {
   const routeUrl = `${baseUrl}/api/portfolio-route`;
   const briefUrl = `${baseUrl}/api/stack-brief`;
+  const dossierUrl = `${baseUrl}/api/full-dossier`;
   const packUrl = `${baseUrl}/api/starter-pack`;
   return {
     version: 2,
     service: SERVICE_NAME,
     description:
-      `Unified Sovereign AI Builder Hub: ${LIVE_SUITE.length} account-free x402 v2 / MCP tools, portfolio router ($0.002), AI stack fee & token leakage calculator, $0.50 MCP starter pack & $${PRICING.bundleUsd} All-${LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length}-Kit Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value).`,
+      `Unified Sovereign AI Builder Hub: ${LIVE_SUITE.length} account-free x402 v2 / MCP tools, portfolio router ($0.002), composite production dossier ($0.05), AI stack fee & token leakage calculator, $0.50 MCP starter pack & $${PRICING.bundleUsd} All-${LIVE_SUITE.filter((s) => Number(s.kitPriceUsd) > 0).length}-Kit Bundle ($${PRICING.individualTotalUsd.toLocaleString("en-US")} value).`,
     wallet: PAY_TO_ADDRESS,
     ens: "gewenbo.eth",
     human_payment_portal: PAYMENT_PORTAL,
@@ -54,6 +55,24 @@ export function buildX402Discovery(baseUrl) {
           amountAtomic: PRICING.stackBriefAtomic,
           resourceUrl: briefUrl,
           description: "Sovereign AI Stack ROI & rollout blueprint ($0.01 Base USDC).",
+        }),
+      },
+      {
+        url: dossierUrl,
+        method: "GET",
+        priceUsd: PRICING.fullDossierUsd,
+        network: "eip155:8453",
+        asset: BASE_USDC_ADDRESS,
+        payTo: PAY_TO_ADDRESS,
+        description:
+          "Composite 4-probe production readiness & counterparty risk dossier: live DNS/SPF/DMARC, TLS expiry, /.env & /.git exposure, AI llms.txt/JSON-LD, and Stripe/Paddle compliance ($0.05 Base USDC).",
+        paymentRequiredSample: buildPaymentRequiredBody({
+          amountAtomic: PRICING.fullDossierAtomic,
+          resourceUrl: dossierUrl,
+          description:
+            "Composite 4-probe production readiness & counterparty risk dossier ($0.05 Base USDC).",
+          queryParams: { url: "https://example.com" },
+          exampleOutput: { ok: true, overallScore: 92, grade: "A", riskLevel: "LOW", findingsCount: 1 },
         }),
       },
       {
@@ -187,6 +206,35 @@ export function buildOpenApiSpec(baseUrl) {
           },
         },
       },
+      "/api/sample/full-dossier": {
+        get: {
+          operationId: "sampleProductionDossier",
+          summary: "Free preview of the 4-probe composite production readiness & counterparty risk dossier",
+          security: [],
+          parameters: [
+            { name: "url", in: "query", required: false, schema: { type: "string", default: "https://sovereign-ai.psyverse.fun" } },
+          ],
+          responses: { "200": { description: "Sample composite dossier JSON" } },
+        },
+      },
+      "/api/full-dossier": {
+        get: {
+          operationId: "getCompositeProductionDossier",
+          summary: "Paid x402 4-probe composite production readiness & counterparty risk dossier ($0.05 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: String(PRICING.fullDossierUsd), currency: "USD" },
+          },
+          parameters: [
+            { name: "url", in: "query", required: true, schema: { type: "string", format: "uri", example: "https://example.com" } },
+          ],
+          responses: {
+            "200": { description: "Composite DNS/TLS/Security/AI/Compliance dossier JSON" },
+            "400": { description: "Invalid or SSRF-blocked URL" },
+            "402": { description: "x402 Payment Required challenge" },
+          },
+        },
+      },
       "/api/starter-pack": {
         get: {
           operationId: "getPaidStarterPack",
@@ -243,7 +291,7 @@ export function buildMcpDiscovery(baseUrl) {
     endpoint: `${baseUrl}/mcp`,
     openapi: `${baseUrl}/openapi.json`,
     x402: `${baseUrl}/.well-known/x402.json`,
-    tools: ["list_sovereign_tools", "route_sovereign_apis", "calculate_stack_leakage", "audit_stack_brief"],
+    tools: ["list_sovereign_tools", "route_sovereign_apis", "calculate_stack_leakage", "audit_stack_brief", "get_production_dossier"],
   };
 }
 
@@ -264,6 +312,8 @@ export function buildLlmsTxt(baseUrl) {
 - Free Runnable 6-File Sample ZIP (GET): ${baseUrl}/api/download-sample
 - Free ROI Calculator (POST): ${baseUrl}/api/roi-calc
 - Paid x402 Stack Brief ($0.01 Base USDC): ${baseUrl}/api/stack-brief
+- Free Composite Dossier Preview (GET): ${baseUrl}/api/sample/full-dossier
+- Paid x402 Composite Production Dossier ($0.05 Base USDC): ${baseUrl}/api/full-dossier?url=https://example.com
 - Paid x402 MCP Starter Pack ($0.50 Base USDC): ${baseUrl}/api/starter-pack
 - A2A Agent Card: ${baseUrl}/.well-known/agent.json
 - MCP Streamable HTTP: ${baseUrl}/mcp
@@ -300,7 +350,8 @@ description: Discover, sample, and call ${LIVE_SUITE.length} account-free x402 v
 
 1. **Portfolio Router (\`$${PRICING.portfolioRouteUsd}\`):** \`GET ${baseUrl}/api/portfolio-route?q=security&maxPriceUsd=0.01&limit=10\`
 2. **AI Stack ROI & Rollout Brief (\`$${PRICING.stackBriefUsd}\`):** \`GET ${baseUrl}/api/stack-brief\`
-3. **All-${LIVE_SUITE.length} MCP Client Config Pack (\`$${PRICING.starterPackUsd.toFixed(2)}\`):** \`GET ${baseUrl}/api/starter-pack\`
+3. **Composite Production Readiness & Counterparty Dossier (\`$${PRICING.fullDossierUsd.toFixed(2)}\`):** \`GET ${baseUrl}/api/full-dossier?url=https://example.com\` (free preview: \`GET ${baseUrl}/api/sample/full-dossier\`)
+4. **All-${LIVE_SUITE.length} MCP Client Config Pack (\`$${PRICING.starterPackUsd.toFixed(2)}\`):** \`GET ${baseUrl}/api/starter-pack\`
 
 Pay via standard x402 \`PAYMENT-SIGNATURE\` / \`X-PAYMENT\` header against the \`PAYMENT-REQUIRED\` response.
 

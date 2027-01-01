@@ -4,6 +4,7 @@
  */
 import readline from "node:readline";
 import { calculateStackRoi, routePortfolioApis } from "../src/catalog.js";
+import { runProductionDossier } from "../src/dossier.js";
 import { handleMcpRequest } from "../src/mcp.js";
 import { getBundleManifest } from "../src/txVerifier.js";
 
@@ -71,10 +72,19 @@ async function main() {
     return;
   }
 
+  if (args.includes("--dossier")) {
+    const idx = args.indexOf("--dossier");
+    const targetUrl = args[idx + 1] || DEFAULT_BASE_URL;
+    const report = await runProductionDossier(targetUrl);
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
   console.log(
     `Sovereign AI Builder Hub CLI\n` +
       `Usage:\n` +
       `  npx -y github:gewenbo01-debug/sovereign-ai-hub --stdio\n` +
+      `  npx -y github:gewenbo01-debug/sovereign-ai-hub --dossier https://example.com\n` +
       `  npx -y github:gewenbo01-debug/sovereign-ai-hub --roi 3000 gumroad 50 10\n` +
       `  npx -y github:gewenbo01-debug/sovereign-ai-hub --manifest\n` +
       `Live Hub: ${DEFAULT_BASE_URL}\n`

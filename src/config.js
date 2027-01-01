@@ -1,7 +1,7 @@
 export const PORT = Number(process.env.PORT || 3000);
 export const SERVICE_ID = "io.github.gewenbo01-debug/sovereign-ai-hub";
 export const SERVICE_NAME = "Sovereign AI Builder Hub";
-export const SERVICE_VERSION = "1.1.0";
+export const SERVICE_VERSION = "1.2.0";
 
 export const PAY_TO_ADDRESS = "0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C";
 export const ENS_NAME = "gewenbo.eth";
@@ -21,6 +21,8 @@ export const PRICING = {
   portfolioRouteAtomic: "2000", // 0.002 USDC (6 decimals)
   stackBriefUsd: 0.01,
   stackBriefAtomic: "10000", // 0.01 USDC (6 decimals)
+  fullDossierUsd: 0.05,
+  fullDossierAtomic: "50000", // 0.05 USDC (6 decimals)
   starterPackUsd: 0.5,
   starterPackAtomic: "500000", // 0.50 USDC (6 decimals)
   starterBundleUsd: 9,

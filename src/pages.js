@@ -103,6 +103,10 @@ export function renderHomePage(baseUrl) {
     pre { background: #0b1120; border: 1px solid var(--border); padding: 14px; border-radius: 10px; overflow-x: auto; font-size: 13px; color: #cbd5e1; }
     code { color: var(--amber); }
     .price-box { border: 1px solid #22c55e55; background: linear-gradient(135deg, #0b1914 0%, #0f172a 100%); }
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 18px; }
+    .tier-card { background: #0b1120; border: 1px solid #334155; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tier-card.selected { border: 2px solid var(--green); box-shadow: 0 0 0 3px rgba(52,211,153,0.18); }
+    .tier-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px; background: rgba(52,211,153,0.16); color: var(--green); margin-bottom: 8px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
     footer a { color: var(--accent); }
   </style>
@@ -188,25 +192,48 @@ export function renderHomePage(baseUrl) {
     <div class="grid">${toolCards}</div>
 
     <section id="bundle-checkout" class="panel price-box">
-      <h2>Sovereign AI Builder All-129-Kit Bundle — $${PRICING.bundleUsd} (Individual Total $${PRICING.individualTotalUsd})</h2>
-      <p>One ZIP file containing zero-dependency Node.js &amp; Python production modules from all 129 paid kits, including <code>LocalGuard *.localhost &amp; Loopback Isolation Kit ($19)</code>, <code>TravisMint CI Migration &amp; Hardening Kit ($19)</code>, <code>PerfGuard Performance Factory &amp; Amdahl Kit ($19)</code>, <code>RepoGuard Supply-Chain &amp; DEB822 Kit ($19)</code>, <code>MacInfer Apple Silicon Guard &amp; Hybrid Router Kit ($19)</code>, <code>ProbeGuard CLI/IDE Stripping Proxy &amp; Telemetry Kit ($19)</code>, <code>TurnGuard Turn-Diff &amp; Egress Kit ($19)</code>, <code>BeaconGuard CNAME &amp; Beacon Privacy Kit ($19)</code>, <code>DeskMint Helpdesk FinOps &amp; CeDesk Kit ($19)</code>, <code>TagGuard AB 853 Provenance &amp; Polyglot Kit ($19)</code>, <code>PQCGuard NIST IR 8547 &amp; CBOM Migration Kit ($19)</code>, <code>LinkGuard Affiliate &amp; Attribution Hardening Kit ($19)</code>, <code>ZoneGuard DNS &amp; Takeover Watchdog Kit ($19)</code>, <code>TermGuard Terminal, OSC &amp; SSH Privacy Kit ($19)</code>, <code>StreamGuard SSE &amp; WebSocket Resilience Kit ($19)</code>, <code>TccGuard macOS TCC &amp; Seatbelt Kit ($19)</code>, <code>RscGuard Next.js RSC &amp; Actions Kit ($19)</code>, <code>MigrateMint Zero-Downtime SQL Migration Kit ($19)</code>, <code>ScopeMint Anti-Sabotage &amp; Contract Kit ($19)</code>, <code>PlanMint Postgres EXPLAIN &amp; Index Kit ($19)</code>, <code>RLSGuard Postgres &amp; Supabase RLS Kit ($19)</code>, <code>KernelGuard Mitigation &amp; CI Hardening Kit ($19)</code>, <code>StageGuard Staging &amp; Anonymizer Kit ($19)</code>, <code>CacheMint Prefix &amp; Loop Breaker Kit ($19)</code>, <code>QuotaMint Stateless Metering Kit ($19)</code>, <code>AuditMint SOC2 Compliance Ledger Kit ($19)</code>, <code>FlagMint Rollout &amp; Signed Flag Kit ($19)</code>, <code>LicenseMint Ed25519 Licensing Kit ($19)</code>, <code>EnvGuard Secret &amp; Drift Kit ($19)</code>, <code>EvalGate AI Output &amp; Migration Kit ($19)</code>, <code>DiffGuard Git Diff &amp; PR Kit ($19)</code>, <code>UploadGuard Upload &amp; S3 Presign Kit ($19)</code>, <code>LogGuard Telemetry Redaction Kit ($19)</code>, <code>SandboxGuard Sandbox Escape Kit ($19)</code>, <code>MemoryGuard Memory &amp; Mem0 Security Kit ($19)</code>, <code>BrowserGuard Playwright &amp; CDP Security Kit ($19)</code>, <code>WebhookGuard Stripe &amp; Svix Security Kit ($19)</code>, <code>RAGGuard RAG &amp; Vector Isolation Kit ($19)</code>, <code>GraphGuard GraphQL &amp; BOLA Kit ($19)</code>, <code>SpendGuard Wallet &amp; x402 Policy Kit ($19)</code>, <code>EdgeGuard Proxy &amp; CORS/CSP Kit ($19)</code>, <code>OpenAPIGuard OpenAPI &amp; x402 Kit ($19)</code>, <code>AuthGuard JWT, OAuth2 &amp; CORS Kit ($19)</code>, <code>TerraGuard Terraform &amp; IAM Kit ($19)</code>, <code>KubeGuard Kubernetes &amp; RBAC Kit ($19)</code>, <code>DockerGuard Container Hardening Kit ($19)</code>, <code>ActionGuard CI Hardening Kit ($19)</code>, <code>SQLGuard Policy &amp; Migration Kit ($19)</code>, <code>BashGuard Policy &amp; Hook Kit ($19)</code>, <code>TLSGuard X.509 &amp; mTLS Hardening Kit ($19)</code>, <code>CronGuard Persistence &amp; Backdoor Hardening Kit ($19)</code>, <code>TruncGuard LLM Output Integrity &amp; CI Kit ($19)</code>, <code>ReplayPulse Workflow Idempotency &amp; Trace Kit ($19)</code>, <code>BaseSignal DeFi &amp; Pre-Pay Audit Kit ($19)</code>, <code>StatementPulse Ledger &amp; Reconciliation Kit ($19)</code>, <code>SprintPulse Ops &amp; DORA Kit ($19)</code>, <code>DocPulse Document &amp; PDF Kit ($19)</code>, <code>TariffPulse Customs &amp; Landed Cost Kit ($19)</code>, <code>CVEPulse SecOps Triage Kit ($19)</code>, <code>VatPulse EU Compliance Kit ($19)</code>, <code>KalshiPulse Quant Kit ($19)</code>, <code>GovPulse GovCon Data Kit ($19)</code>, <code>MedPulse Data Kit ($19)</code>, <code>ChinaPulse Data &amp; Compliance Kit ($19)</code>, <code>BrasilPulse KYB &amp; Settlement Kit ($19)</code>, <code>FxPulse Treasury &amp; FX Ops Kit ($19)</code>, <code>CalendarPulse Settlement Ops Kit ($19)</code>, <code>WeatherPulse Climate Ops Kit ($19)</code>, <code>HazardPulse Geo-Risk Guard Kit ($19)</code>, <code>FundPulse SEC 13F-HR Whale Kit ($19)</code>, <code>WhalePulse Smart-Money Kit ($19)</code>, <code>SearchPulse Agent Search Kit ($19)</code>, <code>TonPulse TON Guard Kit ($19)</code>, <code>AppStorePulse ASO Intel Kit ($19)</code>, <code>A2APulse Preflight Kit ($19)</code>, <code>SolSwap Jupiter Guard Kit ($19)</code>, <code>ModelPulse Ops Kit ($19)</code>, <code>SanctionPulse Compliance Gate Kit ($19)</code>, <code>BridgePulse Router Kit ($19)</code>, <code>QuantPulse Signal Kit ($19)</code>, <code>SwapPulse DEX Execution Kit ($19)</code>, <code>CoinChart Quant Kit ($19)</code>, <code>PlacePulse Geo &amp; Weather Kit ($19)</code>, <code>IpPulse Fraud Shield Kit ($19)</code>, <code>EntityPulse KYB Guard Kit ($19)</code>, <code>SolPulse RPC Guard Kit ($19)</code>, <code>GasPulse RPC Guard Kit ($19)</code>, <code>CanaryHook Trust &amp; Webhook Kit ($19)</code>, <code>ContextDiet Compressor Kit ($19)</code>, <code>ArxivPulse Research &amp; RAG Kit ($19)</code>, <code>ConsentPulse GDPR &amp; Consent Mode Kit ($19)</code>, <code>ReceiptProof 5-Chain Verifier Kit ($19)</code>, <code>BountyPulse Hunter Kit ($19)</code>, <code>SteamPulse Indie Intel Kit ($19)</code>, <code>PromptGate Firewall Kit ($19)</code>, <code>RouterPulse Failover Proxy Kit ($29)</code>, <code>TriagePulse Feedback Triage Kit ($29)</code>, <code>ErrorPulse 2KB Collector Kit ($29)</code>, <code>StoreKit &amp; ASC Automation Kit ($29)</code>, <code>PerpPulse Hyperliquid Quant &amp; Arb Kit ($29)</code>, <code>SchemaPulse Extraction Kit ($19)</code>, <code>CloudPulse Infra &amp; GPU Guard Kit ($19)</code>, <code>OfferPulse Unit Economics &amp; ROAS Kit ($19)</code>, <code>NichePulse Validation Kit ($29)</code>, <code>OddsPulse Quant &amp; Arb Kit ($29)</code>, <code>TokenRisk Bot Guard Kit ($29)</code>, <code>RivalWatch Battlecard Kit ($29)</code>, <code>LeadPulse B2B Enrichment Kit ($29)</code>, <code>TaxNexus Global Compliance Kit ($19)</code>, <code>ChargebackShield Defense Kit ($29)</code>, <code>FilingPulse EDGAR + KYB Kit ($29)</code>, <code>PriceCraft Monetization Kit ($19)</code>, <code>InvoiceMint Billing Kit ($19)</code>, <code>LaunchAtlas Distribution Kit ($29)</code>, <code>MailPulse Deliverability Ops ($19)</code>, <code>SaaSStack pSEO Kit ($29)</code>, <code>YieldPulse Treasury Kit ($29)</code>, <code>ClauseRadar Contract Vault ($29)</code>, <code>DepGuard Supply-Chain Kit ($19)</code>, <code>NameScope Brand Kit ($19)</code>, <code>SkillGuard Hardening Kit ($19)</code>, <code>PolicyPulse Merchant Kit ($19)</code>, <code>GeoPulse AI Citation Kit ($29)</code>, <code>ShipGuard App Hardening ($29)</code>, <code>x402 + MCP Launch Kit ($29)</code>, <code>MCP Security Hardening Kit ($29)</code>, <code>TokenMargin Pro Router ($19)</code>, and <code>PayRail USDC Verifier ($19)</code>.</p>
-      <details style="margin:12px 0 16px;">
-        <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect included production files (${getBundleManifest().totalFiles} files · ${getBundleManifest().totalLines} lines · 0 external npm deps)</summary>
-        <pre style="margin-top:10px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
-      </details>
-      <div class="cta-row" style="margin-bottom:14px;">
-        <a class="btn btn-primary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal (All 129 Kits)</a>
-        <a class="btn btn-secondary" href="${esc(PAYPAL_STARTER_URL)}" target="_blank" rel="noopener">Pay $9 via PayPal (Top-5 Starter Pack: CacheMint + TokenMargin + PayRail + ShipGuard + SkillGuard)</a>
-        <a class="btn btn-secondary" href="/api/download-sample">Test Free 6-File Sample ZIP First</a>
-        <a class="btn btn-secondary" href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">WeChat / Alipay / Multi-Chain Portal</a>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <h2 style="margin:0;">Instant Self-Hosted Checkout · 0% Cut (${kitCount} MIT Kits)</h2>
+        <a class="btn btn-secondary" href="/api/download-sample" style="padding:8px 14px;font-size:13px;">Free 6-File Sample ZIP First</a>
       </div>
+      <div class="tier-grid">
+        <div id="cardStarter" class="tier-card">
+          <div>
+            <span class="tier-tag" id="tagStarter">LOW-FRICTION ENTRY · SAVE $${PRICING.starterBundleSavingsUsd}</span>
+            <h3 style="font-size:20px;margin:0 0 6px;">Top-5 Starter Pack — $${PRICING.starterBundleUsd} <span style="font-size:13px;color:var(--muted);text-decoration:line-through;">$${PRICING.starterBundleIndividualUsd}</span></h3>
+            <p style="font-size:13px;margin:0 0 12px;">Immediate production core: <code>CacheMint</code> (LLM loop breaker) + <code>TokenMargin</code> (cost router) + <code>PayRail</code> (5-chain USDC verifier) + <code>ShipGuard</code> (Next.js security) + <code>SkillGuard</code> (agent rules firewall).</p>
+          </div>
+          <div class="cta-row" style="margin-top:8px;">
+            <a class="btn btn-primary" href="${esc(PAYPAL_STARTER_URL)}" target="_blank" rel="noopener">Pay $9 via PayPal</a>
+            <button class="btn btn-secondary" type="button" onclick="selectCheckoutTier('starter', true)">$9 USDC/USDT On-Chain</button>
+            <a class="btn btn-secondary" href="https://psyverse.fun/pay?sku=sovereign-ai#arsenal" target="_blank" rel="noopener">WeChat / Alipay ¥65</a>
+          </div>
+        </div>
+        <div id="cardBundle" class="tier-card selected">
+          <div>
+            <span class="tier-tag" id="tagBundle">MOST POPULAR · SAVE $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}</span>
+            <h3 style="font-size:20px;margin:0 0 6px;">All-${kitCount}-Kit Master Bundle — $${PRICING.bundleUsd} <span style="font-size:13px;color:var(--muted);text-decoration:line-through;">$${PRICING.individualTotalUsd.toLocaleString("en-US")}</span></h3>
+            <p style="font-size:13px;margin:0 0 12px;">All ${kitCount} zero-dependency Node.js &amp; Python production kits across ${LIVE_SUITE.length} live x402 &amp; MCP services (${getBundleManifest().totalFiles} files · ${getBundleManifest().totalLines} lines · MIT license + updates).</p>
+          </div>
+          <div class="cta-row" style="margin-top:8px;">
+            <a class="btn btn-primary" href="${esc(PAYPAL_BUNDLE_URL)}" target="_blank" rel="noopener">Pay $59 via PayPal</a>
+            <button class="btn btn-secondary" type="button" onclick="selectCheckoutTier('bundle', true)">$59 USDC/USDT On-Chain</button>
+            <a class="btn btn-secondary" href="https://psyverse.fun/pay?sku=sovereign-ai#arsenal" target="_blank" rel="noopener">WeChat / Alipay ¥425</a>
+          </div>
+        </div>
+      </div>
+      <details style="margin:8px 0 14px;">
+        <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect all ${kitCount} included production kits &amp; ${getBundleManifest().totalFiles} source files (${getBundleManifest().totalLines} lines · 0 external npm deps)</summary>
+        <p style="font-size:12px;margin:10px 0;">One ZIP file containing zero-dependency Node.js &amp; Python production modules from all ${kitCount} paid kits, including <code>LocalGuard</code>, <code>TravisMint</code>, <code>PerfGuard</code>, <code>RepoGuard</code>, <code>MacInfer</code>, <code>ProbeGuard</code>, <code>TurnGuard</code>, <code>BeaconGuard</code>, <code>DeskMint</code>, <code>TagGuard</code>, <code>PQCGuard</code>, <code>LinkGuard</code>, <code>ZoneGuard</code>, <code>ShipGuard</code>, <code>GeoPulse</code>, <code>PolicyPulse</code>, <code>SkillGuard</code>, <code>TokenMargin</code>, <code>PayRail</code>, and 110 more MIT kits.</p>
+        <pre style="margin-top:8px;">${esc(getBundleManifest().files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
+      </details>
       <p style="font-size:13px;"><strong>Verified Live Proof:</strong> Official MCP Registry (${LIVE_SUITE.length} live servers) · PayAPI Market (Base USDC settlement-verified) · 0 external npm deps. PayPal / WeChat / Alipay buyers receive the ZIP link immediately via <code>gewenbo888@gmail.com</code> or <a href="${esc(PAYMENT_PORTAL)}" target="_blank" rel="noopener">psyverse.fun/payment</a>.</p>
-      <p><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.starterBundleUsd} USDC/USDT</code> (Top-5 Starter Pack) or <code>$${PRICING.bundleUsd} USDC/USDT</code> (All-129-Kit Bundle) on <strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Ethereum</strong>, or <strong>Optimism</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
+      <p id="cryptoCheckoutAnchor"><strong>Instant Crypto Self-Checkout (0% Fee):</strong> Send <code>$${PRICING.starterBundleUsd} USDC/USDT</code> (Top-5 Starter Pack) or <code>$${PRICING.bundleUsd} USDC/USDT</code> (All-${kitCount}-Kit Bundle) on <strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Ethereum</strong>, or <strong>Optimism</strong> to <code>${esc(PAY_TO_ADDRESS)}</code> (<code>${esc(ENS_NAME)}</code>), then paste your TX hash below for immediate ZIP download:</p>
       <div class="form-grid">
         <div>
           <label for="checkoutTier">Package Tier</label>
-          <select id="checkoutTier">
-            <option value="bundle">$${PRICING.bundleUsd} All-129-Kit Bundle ($${PRICING.individualTotalUsd} value)</option>
+          <select id="checkoutTier" onchange="selectCheckoutTier(this.value, false)">
+            <option value="bundle">$${PRICING.bundleUsd} All-${kitCount}-Kit Bundle ($${PRICING.individualTotalUsd} value)</option>
             <option value="starter">$${PRICING.starterBundleUsd} Top-5 Starter Pack (CacheMint + TokenMargin + PayRail + ShipGuard + SkillGuard)</option>
           </select>
         </div>
@@ -232,7 +259,7 @@ export function renderHomePage(baseUrl) {
     <section class="panel">
       <h2>Engineering Playbooks &amp; Machine Endpoints</h2>
       <ul>${guideLinks}</ul>
-      <p>Agent endpoints: <a href="/llms.txt">/llms.txt</a> · <a href="/openapi.json">/openapi.json</a> · <a href="/.well-known/agent.json">/.well-known/agent.json</a> · <a href="/.well-known/x402.json">/.well-known/x402.json</a> · <a href="/api/catalog">/api/catalog</a> · <a href="/api/sample/portfolio-route">/api/sample/portfolio-route</a> · <a href="/api/mcp-config">/api/mcp-config</a> · <code>POST /mcp</code> · <code>GET /api/portfolio-route</code> ($0.002 Base USDC) · <code>GET /api/stack-brief</code> ($0.01 Base USDC) · <code>GET /api/starter-pack</code> ($0.50 Base USDC)</p>
+      <p>Agent endpoints: <a href="/llms.txt">/llms.txt</a> · <a href="/skill.md">/skill.md</a> · <a href="/openapi.json">/openapi.json</a> · <a href="/.well-known/agent.json">/.well-known/agent.json</a> · <a href="/.well-known/x402.json">/.well-known/x402.json</a> · <a href="/api/catalog">/api/catalog</a> · <a href="/api/sample/portfolio-route">/api/sample/portfolio-route</a> · <a href="/api/sample/full-dossier">/api/sample/full-dossier</a> · <a href="/api/mcp-config">/api/mcp-config</a> · <code>POST /mcp</code> · <code>GET /api/portfolio-route</code> ($0.002 Base USDC) · <code>GET /api/stack-brief</code> ($0.01 Base USDC) · <code>GET /api/full-dossier</code> ($0.05 Base USDC) · <code>GET /api/starter-pack</code> ($0.50 Base USDC)</p>
     </section>
 
     <footer>
@@ -276,12 +303,31 @@ export function renderHomePage(baseUrl) {
       document.getElementById('roiResult').textContent = JSON.stringify(data, null, 2);
     }
 
+    function selectCheckoutTier(tier, scrollToInput) {
+      const sel = document.getElementById('checkoutTier');
+      const cardStarter = document.getElementById('cardStarter');
+      const cardBundle = document.getElementById('cardBundle');
+      const tagStarter = document.getElementById('tagStarter');
+      const tagBundle = document.getElementById('tagBundle');
+      const isStarter = tier === 'starter';
+      if (sel) sel.value = isStarter ? 'starter' : 'bundle';
+      if (cardStarter) cardStarter.classList.toggle('selected', isStarter);
+      if (cardBundle) cardBundle.classList.toggle('selected', !isStarter);
+      if (tagStarter) tagStarter.textContent = isStarter ? 'SELECTED TIER · $9 ENTRY PACK' : 'LOW-FRICTION ENTRY · SAVE $${PRICING.starterBundleSavingsUsd}';
+      if (tagBundle) tagBundle.textContent = isStarter ? 'FULL SUITE · SAVE $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}' : 'SELECTED TIER · SAVE $${PRICING.bundleSavingsUsd.toLocaleString("en-US")}';
+      if (scrollToInput) {
+        const anchor = document.getElementById('cryptoCheckoutAnchor');
+        const txInput = document.getElementById('txHash');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (txInput) txInput.focus();
+      }
+    }
+
     (function syncCheckoutTierFromUrl() {
       try {
         const tier = new URLSearchParams(window.location.search).get('tier');
         if (tier === 'starter') {
-          const sel = document.getElementById('checkoutTier');
-          if (sel) sel.value = 'starter';
+          selectCheckoutTier('starter', false);
         }
       } catch {}
     })();
