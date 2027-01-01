@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "localguard-x402",
+    name: "LocalGuard x402",
+    tagline: "*.localhost subdomain isolation, 0.0.0.0 DNS-rebinding & cookie-jar firewall (LOC-01..LOC-10), and Caddy/Nginx/Node proxy generator ($0.01 Base USDC)",
+    liveUrl: "https://localguard.psyverse.fun",
+    mcpUrl: "https://localguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/localguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/local/audit",
+    paidPriceUsd: 0.01,
+    kitName: "LocalGuard *.localhost & Loopback Isolation Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "travismint-x402",
     name: "TravisMint x402",
     tagline: "Travis CI shutdown migration auditor (TRV-01..TRV-10), deterministic .travis.yml -> SHA-pinned GitHub Actions transpiler & CI runner TCO gate ($0.01 Base USDC)",
@@ -1773,11 +1786,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-128-Kit Bundle",
+      name: "Sovereign AI Builder All-129-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "LocalGuard *.localhost & Loopback Isolation Kit", individualUsd: 19, folder: "129-localguard-loopback-kit/" },
         { name: "TravisMint CI Migration & Hardening Kit", individualUsd: 19, folder: "128-travismint-migration-kit/" },
         { name: "PerfGuard Performance Factory & Amdahl Kit", individualUsd: 19, folder: "127-perfguard-factory-kit/" },
         { name: "RepoGuard Supply-Chain & DEB822 Kit", individualUsd: 19, folder: "126-repoguard-supply-kit/" },
@@ -1981,6 +1995,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "localguard-x402": "129-localguard-loopback-kit/",
   "travismint-x402": "128-travismint-migration-kit/",
   "perfguard-x402": "127-perfguard-factory-kit/",
   "repoguard-x402": "126-repoguard-supply-kit/",
