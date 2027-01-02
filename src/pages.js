@@ -115,22 +115,22 @@ export function renderHomePage(baseUrl) {
   <div class="wrap">
     <section class="hero">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-        <span class="badge" style="margin-bottom:0;" data-i18n="badge">135 Live x402 + MCP Tools · 133 Production Kits · Zero Monthly SaaS Tax</span>
+        <span class="badge" style="margin-bottom:0;" data-i18n="badge">136 Live x402 + MCP Tools · 134 Production Kits · Zero Monthly SaaS Tax</span>
         <button class="btn btn-secondary" type="button" id="langToggle" onclick="toggleLang()" style="padding:6px 12px;font-size:12px;">中文 / EN</button>
       </div>
       <h1 data-i18n="heroTitle">Stop Losing $400+/mo on 12% Platform Fees and Uncached AI Loops</h1>
       <p class="lead" data-i18n="heroLead">
         Most indie AI builders burn $380/mo feeding raw HTML into uncached Opus/Sonnet loops and lose 12.9% on Gumroad, <strong>costing $400–$900/mo in hidden margin leakage</strong>.
-        After 180 live tests across 29 days and 135 production deployments verified end-to-end, we found the exact leakage points — <strong>so</strong> we open-sourced 135 diagnostic MCP/x402 tools and packaged all 133 zero-dependency Node/Python kits ($2,727 value) into one $59 bundle.
+        After 180 live tests across 29 days and 136 production deployments verified end-to-end, we found the exact leakage points — <strong>so</strong> we open-sourced 136 diagnostic MCP/x402 tools and packaged all 134 zero-dependency Node/Python kits ($2,746 value) into one $59 bundle.
       </p>
       <div class="grid" style="margin:18px 0 6px;">
         <div class="card" style="padding:14px 16px;">
           <strong style="color:#38bdf8;" data-i18n="tier1Title">1. Free Live MCP &amp; CLI ($0)</strong>
-          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier1Desc">Connect all 135 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
+          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier1Desc">Connect all 136 diagnostic tools in Cursor or Claude in 5 seconds — or run locally with <code>npx</code>.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
-          <strong style="color:#34d399;" data-i18n="tier2Title">2. $${PRICING.starterBundleUsd} Top-5 Starter or $${PRICING.bundleUsd} All-133 Bundle</strong>
-          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier2Desc">Try our Top-5 core kits for $${PRICING.starterBundleUsd} ($${PRICING.starterBundleIndividualUsd} value) or all 133 kits for $${PRICING.bundleUsd} via 5-chain USDC/USDT or PayPal.</p>
+          <strong style="color:#34d399;" data-i18n="tier2Title">2. $${PRICING.starterBundleUsd} Top-5 Starter or $${PRICING.bundleUsd} All-134 Bundle</strong>
+          <p style="font-size:13px;margin:6px 0 0;" data-i18n="tier2Desc">Try our Top-5 core kits for $${PRICING.starterBundleUsd} ($${PRICING.starterBundleIndividualUsd} value) or all 134 kits for $${PRICING.bundleUsd} via 5-chain USDC/USDT or PayPal.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
           <strong style="color:#fbbf24;" data-i18n="tier3Title">3. 1v1 Architecture Setup ($499 / 2hr)</strong>
@@ -138,7 +138,7 @@ export function renderHomePage(baseUrl) {
         </div>
       </div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 133 Kits ($59 — Save $2,668)</a>
+        <a class="btn btn-primary" href="#bundle-checkout">Unlock All 134 Kits ($59 — Save $2,687)</a>
         <a class="btn btn-secondary" href="${esc(PAYPAL_STARTER_URL)}" target="_blank" rel="noopener">Start Small: Top-5 Starter Pack ($9 · Save $86)</a>
         <a class="btn btn-secondary" href="/api/download-sample">Download Free Sample ZIP (6 Files)</a>
         <a class="btn btn-secondary" href="#mcp-config-builder">Copy Cursor / Claude MCP Config</a>

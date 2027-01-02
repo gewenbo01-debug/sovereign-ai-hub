@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "meshguard-x402",
+    name: "MeshGuard x402",
+    tagline: "Zero-dependency binary GLB/glTF 2.0, TRELLIS.3 VRAM bloat, Draco/KTX2 compression, draw-call & external URI SSRF auditor (MSH-01..MSH-10) ($0.01 Base USDC)",
+    liveUrl: "https://meshguard.psyverse.fun",
+    mcpUrl: "https://meshguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/meshguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/mesh/audit",
+    paidPriceUsd: 0.01,
+    kitName: "MeshGuard 3D GLB/glTF & TRELLIS.3 Pipeline Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "polycluster-x402",
     name: "PolyCluster x402",
     tagline: "10-rule Polymarket fresh-wallet surge (18.6x), 60s block burst, wash-loop & oracle ambiguity forensics (PCL-01..PCL-10) + $0.05 composite dossier ($0.01-$0.05 Base USDC)",
@@ -1838,11 +1851,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-133-Kit Bundle",
+      name: "Sovereign AI Builder All-134-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "MeshGuard 3D GLB/glTF & TRELLIS.3 Pipeline Kit", individualUsd: 19, folder: "134-meshguard-3d-pipeline-kit/" },
         { name: "PolyCluster Polymarket Forensics & Cluster Guard Kit", individualUsd: 19, folder: "133-polycluster-forensics-kit/" },
         { name: "GrantGuard MCP OAuth 2.1 & RFC 9728 Kit", individualUsd: 19, folder: "132-grantguard-oauth-kit/" },
         { name: "LockGuard AI Vendor Lock-In & Harness Portability Kit", individualUsd: 19, folder: "131-lockguard-portability-kit/" },
@@ -2051,6 +2065,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "meshguard-x402": "134-meshguard-3d-pipeline-kit/",
   "polycluster-x402": "133-polycluster-forensics-kit/",
   "grantguard-x402": "132-grantguard-oauth-kit/",
   "lockguard-x402": "131-lockguard-portability-kit/",

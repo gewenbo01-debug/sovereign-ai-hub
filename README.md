@@ -4,7 +4,7 @@
 - **Vercel:** [sovereign-ai-hub.vercel.app](https://sovereign-ai-hub.vercel.app)
 - **GitHub:** [github.com/gewenbo01-debug/sovereign-ai-hub](https://github.com/gewenbo01-debug/sovereign-ai-hub)
 
-Unified storefront, interactive AI stack fee & token leakage calculator, local `stdio` + remote Streamable HTTP MCP server, and instant 5-chain USDC/USDT checkout for the **$59 Sovereign AI Builder All-133-Kit Bundle** ($2,727 value, save $2,668) and **$9 Top-5 Starter Pack** ($95 value, save $86).
+Unified storefront, interactive AI stack fee & token leakage calculator, local `stdio` + remote Streamable HTTP MCP server, and instant 5-chain USDC/USDT checkout for the **$59 Sovereign AI Builder All-134-Kit Bundle** ($2,746 value, save $2,687) and **$9 Top-5 Starter Pack** ($95 value, save $86).
 
 ## Local `stdio` MCP & CLI (Zero External Dependencies)
 

@@ -2836,6 +2836,26 @@ export function checkAmdahlCeiling(targetSharePct, claimedSpeedupPct) {
 `,
     },
     {
+      name: "134-meshguard-3d-pipeline-kit/meshguard-gate.mjs",
+      content: `// Zero-dependency Binary GLB/glTF 2.0 & TRELLIS.3 VRAM/SSRF Gate (MIT)
+export function checkGlbBinaryAndJson(buf) {
+  const b = Buffer.isBuffer(buf) ? buf : Buffer.from(buf);
+  const isGlb = b.length >= 20 && b.readUInt32LE(0) === 0x46546c67 && b.readUInt32LE(4) === 2;
+  let gltf;
+  if (isGlb) {
+    const jsonLen = b.readUInt32LE(12);
+    gltf = JSON.parse(b.subarray(20, 20 + jsonLen).toString("utf8").trim());
+  } else {
+    gltf = JSON.parse(b.toString("utf8"));
+  }
+  const uris = [...(gltf.buffers || []), ...(gltf.images || [])].map((x) => String(x?.uri || ""));
+  const badUri = uris.some((u) => /^(file:|javascript:|data:text\\/html)/i.test(u) || u.includes("..") || u.includes("169.254.169.254"));
+  const ext = new Set(gltf.extensionsUsed || []);
+  return { ok: !badUri, isGlb, badUri, hasDraco: ext.has("KHR_draco_mesh_compression"), hasKtx2: ext.has("KHR_texture_basisu") };
+}
+`,
+    },
+    {
       name: "133-polycluster-forensics-kit/polycluster-gate.mjs",
       content: `// Zero-dependency Polymarket Fresh-Wallet Surge & Oracle Ambiguity Gate (MIT)
 export function checkPolymarketCluster(trades = [], description = "") {
@@ -3115,8 +3135,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **133 production kits** (zero external npm deps, $2,727 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-133 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **134 production kits** (zero external npm deps, $2,746 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-134 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3251,7 +3271,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-133-Kit Bundle ($59, $2,727 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-134-Kit Bundle ($59, $2,746 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,
