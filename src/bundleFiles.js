@@ -2836,6 +2836,22 @@ export function checkAmdahlCeiling(targetSharePct, claimedSpeedupPct) {
 `,
     },
     {
+      name: "130-modeguard-rce-kit/modeguard-gate.mjs",
+      content: `// Zero-dependency Vim CVE-2026-160591 Modeline Keycode & File-Open RCE Gate (MIT)
+export function checkEditorOpenSafety(text) {
+  const raw = String(text || "");
+  const findings = [];
+  if (/(?:vim|vi|ex):\\s*[^\\n]*(?:<(?:F\\d{1,2}|Char-\\d+|t_[^>\\s]+)>|\\bset\\b[^\\n]*<[^>\\n]+>=)/im.test(raw)) {
+    findings.push("MOD-01: Vim/Neovim modeline terminal keycode RCE (CVE-2026-160591)");
+  }
+  if (/"runOn"\\s*:\\s*"folderOpen"/i.test(raw) || /(?:^|\\n)\\s*set\\s+exrc\\b/im.test(raw)) {
+    findings.push("MOD-03/05: Auto-executing folderOpen task or .exrc");
+  }
+  return { ok: true, verdict: findings.length ? "BLOCK" : "PASS", findings };
+}
+`,
+    },
+    {
       name: "129-localguard-loopback-kit/localguard-gate.mjs",
       content: `// Zero-dependency *.localhost DNS-Rebinding & 0.0.0.0 Loopback Gate (MIT)
 export function checkLoopbackIsolation(text) {
@@ -3041,8 +3057,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **129 production kits** (zero external npm deps, $2,651 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-129 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **130 production kits** (zero external npm deps, $2,670 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-130 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3177,7 +3193,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-129-Kit Bundle ($59, $2,651 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-130-Kit Bundle ($59, $2,670 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "modeguard-x402",
+    name: "ModeGuard x402",
+    tagline: "Vim CVE-2026-160591 modeline keycode RCE, VS Code folderOpen, Emacs eval & Git attribute firewall (MOD-01..MOD-10) + hardened config synthesizer ($0.01 Base USDC)",
+    liveUrl: "https://modeguard.psyverse.fun",
+    mcpUrl: "https://modeguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/modeguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/mode/audit",
+    paidPriceUsd: 0.01,
+    kitName: "ModeGuard Editor Modeline & File-Open RCE Firewall Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "localguard-x402",
     name: "LocalGuard x402",
     tagline: "*.localhost subdomain isolation, 0.0.0.0 DNS-rebinding & cookie-jar firewall (LOC-01..LOC-10), and Caddy/Nginx/Node proxy generator ($0.01 Base USDC)",
@@ -1786,11 +1799,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-129-Kit Bundle",
+      name: "Sovereign AI Builder All-130-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "ModeGuard Editor Modeline & File-Open RCE Firewall Kit", individualUsd: 19, folder: "130-modeguard-rce-kit/" },
         { name: "LocalGuard *.localhost & Loopback Isolation Kit", individualUsd: 19, folder: "129-localguard-loopback-kit/" },
         { name: "TravisMint CI Migration & Hardening Kit", individualUsd: 19, folder: "128-travismint-migration-kit/" },
         { name: "PerfGuard Performance Factory & Amdahl Kit", individualUsd: 19, folder: "127-perfguard-factory-kit/" },
@@ -1995,6 +2009,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "modeguard-x402": "130-modeguard-rce-kit/",
   "localguard-x402": "129-localguard-loopback-kit/",
   "travismint-x402": "128-travismint-migration-kit/",
   "perfguard-x402": "127-perfguard-factory-kit/",
