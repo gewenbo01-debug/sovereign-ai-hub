@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "polycluster-x402",
+    name: "PolyCluster x402",
+    tagline: "10-rule Polymarket fresh-wallet surge (18.6x), 60s block burst, wash-loop & oracle ambiguity forensics (PCL-01..PCL-10) + $0.05 composite dossier ($0.01-$0.05 Base USDC)",
+    liveUrl: "https://polycluster.psyverse.fun",
+    mcpUrl: "https://polycluster.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/polycluster-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/poly/dossier",
+    paidPriceUsd: 0.05,
+    kitName: "PolyCluster Polymarket Forensics & Cluster Guard Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "grantguard-x402",
     name: "GrantGuard x402",
     tagline: "10-rule MCP OAuth 2.1, RFC 9728 Protected Resource Metadata, RFC 8707 Confused-Deputy & DCR SSRF firewall (GRT-01..GRT-10) + scaffold generator ($0.01 Base USDC)",
@@ -1825,11 +1838,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-132-Kit Bundle",
+      name: "Sovereign AI Builder All-133-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "PolyCluster Polymarket Forensics & Cluster Guard Kit", individualUsd: 19, folder: "133-polycluster-forensics-kit/" },
         { name: "GrantGuard MCP OAuth 2.1 & RFC 9728 Kit", individualUsd: 19, folder: "132-grantguard-oauth-kit/" },
         { name: "LockGuard AI Vendor Lock-In & Harness Portability Kit", individualUsd: 19, folder: "131-lockguard-portability-kit/" },
         { name: "ModeGuard Editor Modeline & File-Open RCE Firewall Kit", individualUsd: 19, folder: "130-modeguard-rce-kit/" },
@@ -2037,6 +2051,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "polycluster-x402": "133-polycluster-forensics-kit/",
   "grantguard-x402": "132-grantguard-oauth-kit/",
   "lockguard-x402": "131-lockguard-portability-kit/",
   "modeguard-x402": "130-modeguard-rce-kit/",
