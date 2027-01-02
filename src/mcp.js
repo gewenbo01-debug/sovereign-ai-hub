@@ -97,7 +97,7 @@ export const MCP_TOOLS = [
   {
     name: "get_production_dossier",
     description:
-      "PAID ($0.05 USDC on Base via x402). Run a live 4-probe composite production readiness & counterparty risk dossier (DNS/SPF/DMARC, TLS expiry, /.env & /.git exposure, AI llms.txt/JSON-LD, and Stripe/Paddle compliance).",
+      "PAID ($0.05 USDC on Base via x402). Run a live 4-probe composite production readiness & counterparty risk dossier (DNS/SPF/DMARC, TLS expiry, public secret-file & repo-metadata exposure, AI llms.txt/JSON-LD, and Stripe/Paddle compliance).",
     annotations: {
       title: "Composite Production Readiness Dossier",
       readOnlyHint: true,
