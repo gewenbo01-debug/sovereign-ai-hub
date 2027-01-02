@@ -2836,6 +2836,28 @@ export function checkAmdahlCeiling(targetSharePct, claimedSpeedupPct) {
 `,
     },
     {
+      name: "132-grantguard-oauth-kit/grantguard-gate.mjs",
+      content: `// Zero-dependency MCP OAuth 2.1, RFC 9728 & RFC 8707 Confused-Deputy Gate (MIT)
+export function checkMcpOauthCompliance(text, expectedResourceUri) {
+  const raw = String(text || "");
+  const findings = [];
+  if (/code_challenge_method["']?\\s*[:=]\\s*["']plain["']/i.test(raw)) {
+    findings.push("GRT-04: PKCE plain downgrade forbidden (require S256)");
+  }
+  if (/Authorization\\s*:\\s*req\\.headers\\.authorization/i.test(raw)) {
+    findings.push("GRT-06: Upstream MCP token passthrough prohibited");
+  }
+  if (/alg['"]?\\s*[:=]\\s*['"]none['"]|jwt\\.decode\\(/i.test(raw)) {
+    findings.push("GRT-09: Unverified JWT decode or alg:none bypass");
+  }
+  if (expectedResourceUri && !raw.includes(expectedResourceUri)) {
+    findings.push("GRT-05: Missing RFC 8707 canonical aud/resource pin");
+  }
+  return { ok: true, verdict: findings.length ? "VULNERABLE" : "COMPLIANT", findings };
+}
+`,
+    },
+    {
       name: "131-lockguard-portability-kit/lockguard-gate.mjs",
       content: `// Zero-dependency AI Vendor Lock-In & Universal Harness Portability Gate (MIT)
 export function checkAiLockIn(text) {
@@ -3076,8 +3098,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **131 production kits** (zero external npm deps, $2,689 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-131 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **132 production kits** (zero external npm deps, $2,708 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-132 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3212,7 +3234,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-131-Kit Bundle ($59, $2,689 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-132-Kit Bundle ($59, $2,708 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,

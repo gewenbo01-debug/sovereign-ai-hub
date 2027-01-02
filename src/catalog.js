@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "grantguard-x402",
+    name: "GrantGuard x402",
+    tagline: "10-rule MCP OAuth 2.1, RFC 9728 Protected Resource Metadata, RFC 8707 Confused-Deputy & DCR SSRF firewall (GRT-01..GRT-10) + scaffold generator ($0.01 Base USDC)",
+    liveUrl: "https://grantguard.psyverse.fun",
+    mcpUrl: "https://grantguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/grantguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/grant/audit",
+    paidPriceUsd: 0.01,
+    kitName: "GrantGuard MCP OAuth 2.1 & RFC 9728 Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "lockguard-x402",
     name: "LockGuard x402",
     tagline: "10-rule AI vendor lock-in & harness portability auditor (LCK-01..LCK-10) plus universal AGENTS.md -> CLAUDE.md, Cursor, Codex & MCP compiler ($0.01 Base USDC)",
@@ -1812,11 +1825,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-131-Kit Bundle",
+      name: "Sovereign AI Builder All-132-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "GrantGuard MCP OAuth 2.1 & RFC 9728 Kit", individualUsd: 19, folder: "132-grantguard-oauth-kit/" },
         { name: "LockGuard AI Vendor Lock-In & Harness Portability Kit", individualUsd: 19, folder: "131-lockguard-portability-kit/" },
         { name: "ModeGuard Editor Modeline & File-Open RCE Firewall Kit", individualUsd: 19, folder: "130-modeguard-rce-kit/" },
         { name: "LocalGuard *.localhost & Loopback Isolation Kit", individualUsd: 19, folder: "129-localguard-loopback-kit/" },
@@ -2023,6 +2037,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "grantguard-x402": "132-grantguard-oauth-kit/",
   "lockguard-x402": "131-lockguard-portability-kit/",
   "modeguard-x402": "130-modeguard-rce-kit/",
   "localguard-x402": "129-localguard-loopback-kit/",
