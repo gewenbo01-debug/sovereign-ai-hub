@@ -480,7 +480,8 @@ async function runTests() {
     assert.ok(sitemapXml.includes("/tools/scopemint-x402"));
     assert.ok(sitemapXml.includes("/tools/stageguard-x402"));
     assert.ok(sitemapXml.includes("/tools/polycluster-x402"));
-    assert.equal((sitemapXml.match(/<url>/g) || []).length, 141);
+    assert.ok(sitemapXml.includes("/tools/meshguard-x402"));
+    assert.equal((sitemapXml.match(/<url>/g) || []).length, 142);
     assert.ok(sitemapXml.includes("/guides/sentry-alternative-2kb-error-collector"));
     assert.ok(sitemapXml.includes("/guides/app-store-connect-iap-automation"));
 
