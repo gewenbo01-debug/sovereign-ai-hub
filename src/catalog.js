@@ -2,6 +2,19 @@ import { PAYPAL_BUNDLE_URL, PAYMENT_PORTAL, PAY_TO_ADDRESS, PRICING } from "./co
 
 export const LIVE_SUITE = [
   {
+    id: "lockguard-x402",
+    name: "LockGuard x402",
+    tagline: "10-rule AI vendor lock-in & harness portability auditor (LCK-01..LCK-10) plus universal AGENTS.md -> CLAUDE.md, Cursor, Codex & MCP compiler ($0.01 Base USDC)",
+    liveUrl: "https://lockguard.psyverse.fun",
+    mcpUrl: "https://lockguard.psyverse.fun/mcp",
+    repoUrl: "https://github.com/gewenbo01-debug/lockguard-x402",
+    freeEndpoint: "/api/sample/audit",
+    paidEndpoint: "/api/lock/audit",
+    paidPriceUsd: 0.01,
+    kitName: "LockGuard AI Vendor Lock-In & Harness Portability Kit",
+    kitPriceUsd: 19,
+  },
+  {
     id: "modeguard-x402",
     name: "ModeGuard x402",
     tagline: "Vim CVE-2026-160591 modeline keycode RCE, VS Code folderOpen, Emacs eval & Git attribute firewall (MOD-01..MOD-10) + hardened config synthesizer ($0.01 Base USDC)",
@@ -1799,11 +1812,12 @@ export function buildFullCatalog(baseUrl) {
     hub: baseUrl,
     bundle: {
       sku: "SOVEREIGN-BUNDLE-V1",
-      name: "Sovereign AI Builder All-130-Kit Bundle",
+      name: "Sovereign AI Builder All-131-Kit Bundle",
       priceUsd: PRICING.bundleUsd,
       individualTotalUsd: PRICING.individualTotalUsd,
       savingsUsd: PRICING.bundleSavingsUsd,
       includedKits: [
+        { name: "LockGuard AI Vendor Lock-In & Harness Portability Kit", individualUsd: 19, folder: "131-lockguard-portability-kit/" },
         { name: "ModeGuard Editor Modeline & File-Open RCE Firewall Kit", individualUsd: 19, folder: "130-modeguard-rce-kit/" },
         { name: "LocalGuard *.localhost & Loopback Isolation Kit", individualUsd: 19, folder: "129-localguard-loopback-kit/" },
         { name: "TravisMint CI Migration & Hardening Kit", individualUsd: 19, folder: "128-travismint-migration-kit/" },
@@ -2009,6 +2023,7 @@ export function buildMcpClientConfig({ baseUrl, tools = "core", client = "cursor
 }
 
 export const TOOL_TO_KIT_FOLDER = {
+  "lockguard-x402": "131-lockguard-portability-kit/",
   "modeguard-x402": "130-modeguard-rce-kit/",
   "localguard-x402": "129-localguard-loopback-kit/",
   "travismint-x402": "128-travismint-migration-kit/",

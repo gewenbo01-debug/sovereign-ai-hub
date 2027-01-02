@@ -2836,6 +2836,25 @@ export function checkAmdahlCeiling(targetSharePct, claimedSpeedupPct) {
 `,
     },
     {
+      name: "131-lockguard-portability-kit/lockguard-gate.mjs",
+      content: `// Zero-dependency AI Vendor Lock-In & Universal Harness Portability Gate (MIT)
+export function checkAiLockIn(text) {
+  const raw = String(text || "");
+  const findings = [];
+  if (/(?:from\\s+["']@anthropic-ai\\/sdk["']|new\\s+Anthropic\\s*\\(|cache_control\\s*:\\s*\\{\\s*type\\s*:\\s*["']ephemeral["'])/m.test(raw)) {
+    findings.push("LCK-01/03: Direct single-vendor SDK or ephemeral cache coupling");
+  }
+  if (/\\b(?:assistant_id|thread_id|previous_response_id)\\b/i.test(raw)) {
+    findings.push("LCK-09: Stateful vendor thread lock-in");
+  }
+  if (/(?:\\/Users\\/[A-Za-z0-9._-]+|C:\\\\\\\\Users\\\\\\\\)/i.test(raw)) {
+    findings.push("LCK-07: Non-portable hardcoded MCP filesystem path");
+  }
+  return { ok: true, verdict: findings.length ? "LOCKED" : "PORTABLE", findings };
+}
+`,
+    },
+    {
       name: "130-modeguard-rce-kit/modeguard-gate.mjs",
       content: `// Zero-dependency Vim CVE-2026-160591 Modeline Keycode & File-Open RCE Gate (MIT)
 export function checkEditorOpenSafety(text) {
@@ -3057,8 +3076,8 @@ Included in this free sample:
 3. \`03-tokenmargin-router-kit/cost-guard.mjs\` — Daily LLM budget circuit breaker & prompt-cache cost router.
 4. \`.cursor/mcp.json\` — Ready-to-paste config for our 7 core live MCP servers.
 
-Want all **130 production kits** (zero external npm deps, $2,670 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
-- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-130 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
+Want all **131 production kits** (zero external npm deps, $2,689 individual value) for **$59** — or start with our **$9 Top-5 Starter Pack** ($95 value)?
+- Instant 5-chain USDC/USDT or PayPal checkout ($9 Starter or $59 All-131 Bundle): https://sovereign-ai.psyverse.fun/#bundle-checkout
 - PayPal direct ($9 Starter): https://paypal.me/gewenbo888/9
 - PayPal direct ($59 All-110 Bundle): ${PAYPAL_BUNDLE_URL}
 - Multi-chain / WeChat / Alipay / 1v1 Advisory: ${PAYMENT_PORTAL}
@@ -3193,7 +3212,7 @@ Included production modules (0 external npm dependencies):
 4. \`05-shipguard-hardening-kit/\` ($19) — Next.js security headers, Vercel .env/.git deny rules, Supabase RLS audit SQL & secret scanner.
 5. \`08-skillguard-hardening-kit/\` ($19) — Zero-trust CLAUDE.md / AGENTS.md / .cursorrules & CI skill supply-chain gate.
 
-Upgrade anytime to the full **All-130-Kit Bundle ($59, $2,670 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
+Upgrade anytime to the full **All-131-Kit Bundle ($59, $2,689 value)** at https://sovereign-ai.psyverse.fun/#bundle-checkout
 `,
     },
     ...rootDocs,
